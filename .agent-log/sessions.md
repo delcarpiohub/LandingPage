@@ -6565,3 +6565,8 @@ animation-iteration-count: 1 !important; ... } }`) cubre cualquier animación CS
 - Pedido de Christofer sobre la versión local. Guirnalda dorada reemplazada por ampolletas rojas y verdes (SVG); gorros sobre las dos personas de `ContactCTA`.
 - Pidió además restaurar la forma de la sección de cifras ("se agrandó"). Medida en 1910 px: 333 px de alto en la publicada y en la local; igual con y sin rama en 390–1920. No se cambió; falta que precise qué ve distinto.
 - Sin push.
+
+## 2026-11-30 — Claude Code — rojas y verdes solo en /contacto (`exp/navidad`)
+
+- Aclaración de Christofer: el cambio de color era solo para `/contacto`. El resto vuelve a las luces doradas (`guirnalda-luces.webp` restaurada).
+- Verificado en 1440 y 390 px, por carga directa y navegando por el menú; `tsc`, `eslint` y build limpios. Sin push.

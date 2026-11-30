@@ -531,7 +531,9 @@ Se completó en `whatsapp-widget.tsx` una función que había quedado a medias e
 
 **Imágenes (segunda versión, aprobada por Christofer el 2026-11-30).** Fotografías de adornos aportadas por Christofer ("DelCarpio_Adornos_Individuales"), con una lámina de referencia usada solo como guía: no se quita ni cambia contenido existente. Se les borraron restos sueltos del recorte. Viven en `public/navidad/` en WebP. Su dorado y rojo no son colores de marca: excepción temporal propia de la fotografía, que no se extiende a interfaz ni texto.
 
-**Guirnalda (cambiada el 2026-11-30 a pedido de Christofer).** Las luces doradas se veían mal sobre fondos claros. Ahora son ampolletas rojas (`#E5262B`) y verdes (`#1FA23F`) alternadas sobre cable verde, en un dibujo propio (`guirnalda-roja-verde.svg`, mosaico sin costura) bajo la cabecera, en todas las páginas: 40 px de alto desde 768 px y 32 px bajo ese ancho. Rojo y verde de luz navideña: excepción temporal a la paleta, solo en este adorno.
+**Guirnalda.** Reemplaza a la de cuadrados de colores. En todas las páginas salvo `/contacto`: luces doradas (`guirnalda-luces.webp`, mosaico sin costura) bajo la cabecera, de 50 px de alto desde 768 px y 40 px bajo ese ancho.
+
+**Guirnalda de `/contacto` (pedido de Christofer, 2026-11-30).** Allí las doradas se veían mal sobre el fondo claro. Solo en esa ruta exacta (no en sus subpáginas) son ampolletas rojas (`#E5262B`) y verdes (`#1FA23F`) alternadas sobre cable verde (`guirnalda-roja-verde.svg`), de 40 px desde 768 px y 32 px bajo ese ancho. Excepción temporal a la paleta, solo en este adorno.
 
 **Gorros de la ilustración de contacto.** Las dos personas de la franja "Póngase en contacto" de la portada llevan el mismo gorro del logo, superpuesto en SVG sobre `contacto-ayuda-1.png`, que no se modifica.
 
