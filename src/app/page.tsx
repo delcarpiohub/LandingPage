@@ -11,14 +11,20 @@ import { TeamHighlightBanner } from "@/components/sections/team-highlight-banner
 import { Testimonials } from "@/components/sections/testimonials";
 import { ScrollProgress } from "@/components/motion/scroll-progress";
 import { Reveal } from "@/components/motion/reveal";
+import {
+  RamaPortada,
+  SaludoNavidad,
+} from "@/components/seasonal/navidad-portada";
 
 export default function Home() {
   return (
     <div className="min-h-dvh bg-transparent">
       <ScrollProgress />
       <Navigation />
-      <main id="main-content">
+      <main id="main-content" className="relative">
+        <RamaPortada />
         <Hero />
+        <SaludoNavidad />
 
         <Reveal>
           <ExploreSection />
