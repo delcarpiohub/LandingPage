@@ -46,7 +46,6 @@
   left: 0;
   width: 100%;
   height: 32px;
-  margin-top: -2px;
   pointer-events: none;
   transition:
     opacity 300ms ease-out,
@@ -59,14 +58,30 @@
 .guirnalda::after {
   position: absolute;
   inset: 0;
-  background: url("/navidad/guirnalda-roja-verde.svg") repeat-x 0 0 / 288px 32px;
+  background: url("/navidad/guirnalda-luces.webp") repeat-x 0 -8px / 285px 40px;
   content: "";
 }
 
 .guirnalda::after {
-  filter: brightness(1.3) saturate(1.2);
+  filter: brightness(1.45);
   opacity: 0;
   animation: pulso 3.2s ease-in-out infinite;
+}
+
+/* Solo en /contacto: las doradas se pierden sobre su fondo claro. */
+.rojaVerde {
+  margin-top: -2px;
+}
+
+.rojaVerde::before,
+.rojaVerde::after {
+  background-image: url("/navidad/guirnalda-roja-verde.svg");
+  background-position: 0 0;
+  background-size: 288px 32px;
+}
+
+.rojaVerde::after {
+  filter: brightness(1.3) saturate(1.2);
 }
 
 .oculta {
@@ -83,11 +98,20 @@
 
 @media (min-width: 768px) {
   .guirnalda {
-    height: 40px;
+    height: 42px;
   }
 
   .guirnalda::before,
   .guirnalda::after {
+    background-size: 356px 50px;
+  }
+
+  .rojaVerde {
+    height: 40px;
+  }
+
+  .rojaVerde::before,
+  .rojaVerde::after {
     background-size: 360px 40px;
   }
 }

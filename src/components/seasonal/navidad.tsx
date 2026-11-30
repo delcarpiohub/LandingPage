@@ -2,6 +2,7 @@
 
 // Adornos de Navidad 2026 (DESIGN.md sección 24). Temporales: pasado el 24 de
 // diciembre no renderizan nada y esta carpeta puede eliminarse.
+import { usePathname } from "next/navigation";
 import { useSyncExternalStore } from "react";
 import { cn } from "@/lib/utils";
 import styles from "./navidad.module.css";
@@ -115,11 +116,16 @@ export function GorrosContacto() {
 
 /** Cuelga del borde inferior de la cabecera. */
 export function GuirnaldaNavidad({ oculta }: { oculta: boolean }) {
+  const rojaVerde = usePathname() === "/contacto";
   if (!useNavidadVigente()) return null;
 
   return (
     <div
-      className={cn(styles.guirnalda, oculta && styles.oculta)}
+      className={cn(
+        styles.guirnalda,
+        rojaVerde && styles.rojaVerde,
+        oculta && styles.oculta,
+      )}
       aria-hidden="true"
     />
   );
