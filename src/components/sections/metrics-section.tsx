@@ -7,6 +7,7 @@ import {
   Handshake,
 } from "@phosphor-icons/react";
 import { Reveal } from "@/components/motion/reveal";
+import { RamaCifras } from "@/components/seasonal/navidad-portada";
 
 const metrics = [
   {
@@ -38,6 +39,7 @@ export function MetricsSection() {
       aria-labelledby="metrics-section-title"
       className="relative overflow-hidden bg-gradient-to-br from-[#3a4652] via-[#202932] to-[#101820] px-5 py-12 sm:py-14 md:py-[4.5rem] lg:py-20 text-white"
     >
+      <RamaCifras />
       <div className="mx-auto max-w-site">
         <h2 id="metrics-section-title" className="sr-only">
           Métricas de confianza de Del Carpio
