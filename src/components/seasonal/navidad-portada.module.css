@@ -1,0 +1,210 @@
+/* Adornos de Navidad 2026 en la portada (DESIGN.md sección 24). */
+
+.ramaPortada,
+.ramaFrutos,
+.regalo,
+.pina,
+.esferaRoja,
+.esferaDorada,
+.estrella,
+.ramaCifras {
+  position: absolute;
+  max-width: none;
+  height: auto;
+  pointer-events: none;
+}
+
+.ramaPortada {
+  top: 68px;
+  left: -18px;
+  z-index: 5;
+  width: 180px;
+}
+
+/* Franja "Felices Fiestas": apilada hasta 1023 px. */
+.saludo {
+  overflow: hidden;
+  background: #f5f5f5;
+  color: #4a5560;
+}
+
+.lienzo {
+  position: relative;
+  max-width: 1600px;
+  margin: 0 auto;
+}
+
+.texto {
+  position: relative;
+  z-index: 1;
+  padding: 36px 24px 0;
+}
+
+.titulo {
+  margin: 0;
+  font-size: 38px;
+  font-weight: 700;
+  line-height: 1.05;
+}
+
+.mensaje {
+  max-width: 520px;
+  margin: 16px 0 0;
+  font-size: 15px;
+  line-height: 1.65;
+}
+
+.linea {
+  width: 250px;
+  height: auto;
+  margin-top: 14px;
+}
+
+.composicion {
+  position: relative;
+  max-width: 520px;
+  height: 236px;
+  margin-left: auto;
+}
+
+.ramaFrutos {
+  right: -60px;
+  bottom: 50px;
+  width: 290px;
+  transform: scaleX(-1);
+}
+
+.regalo {
+  right: 36px;
+  bottom: 6px;
+  width: 230px;
+}
+
+/* Anclada al regalo (36 px + su ancho), no al borde izquierdo. */
+.pina {
+  right: 232px;
+  bottom: 10px;
+  width: 84px;
+}
+
+.esferaRoja {
+  top: -10px;
+  right: 20px;
+  width: 44px;
+}
+
+.esferaDorada,
+.estrella {
+  display: none;
+}
+
+.ramaCifras {
+  top: -28px;
+  right: -60px;
+  width: 170px;
+  transform: scaleX(-1);
+}
+
+/* En pantallas angostas la esfera tapaba el título. */
+@media (max-width: 379px) {
+  .esferaRoja {
+    display: none;
+  }
+}
+
+@media (min-width: 768px) {
+  .ramaPortada {
+    width: 240px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .ramaPortada {
+    top: 116px;
+    left: -16px;
+    width: clamp(220px, 23.6vw, 340px);
+  }
+
+  .lienzo {
+    min-height: 340px;
+  }
+
+  .texto {
+    width: 46%;
+    margin-left: 10%;
+    padding: 70px 0 32px;
+  }
+
+  .titulo {
+    font-size: 56px;
+  }
+
+  .mensaje {
+    font-size: 17px;
+  }
+
+  .linea {
+    width: 400px;
+  }
+
+  .composicion {
+    position: absolute;
+    inset: 0;
+    max-width: none;
+    height: auto;
+  }
+
+  .ramaFrutos {
+    top: -14px;
+    right: -30px;
+    bottom: auto;
+    width: 460px;
+  }
+
+  .regalo {
+    right: 11%;
+    bottom: 8px;
+    width: 350px;
+  }
+
+  .pina {
+    right: 6%;
+    bottom: 6px;
+    width: 130px;
+  }
+
+  .esferaRoja {
+    top: -26px;
+    right: auto;
+    left: 55.5%;
+    width: 56px;
+  }
+
+  .esferaDorada {
+    display: block;
+    top: -8px;
+    left: 60%;
+    width: 62px;
+  }
+
+  .estrella {
+    display: block;
+    top: -20px;
+    left: 65.5%;
+    width: 70px;
+  }
+
+  .ramaCifras {
+    top: 18px;
+    right: -24px;
+    width: clamp(200px, 22.9vw, 330px);
+  }
+}
+
+@media print {
+  .ramaPortada,
+  .saludo,
+  .ramaCifras {
+    display: none;
+  }
+}
