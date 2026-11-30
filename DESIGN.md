@@ -529,12 +529,19 @@ Se completó en `whatsapp-widget.tsx` una función que había quedado a medias e
 
 **Gorro.** Sobre la punta de la primera "A" del logo del header, con la punta caída a la izquierda. Alto de referencia: ancho igual a 0,85 veces el alto del logo. Terracota `#D6532B`, borde y pompón `#F5F5F5`. No se usa el rojo descartado en "Colors". El archivo del logo no se modifica y el footer queda igual.
 
-**Guirnalda.** Bajo la cabecera: cable `#707E83` en arcos y luces con la forma de los tres cuadrados del logo (amarillo, terracota, verde oliva). Desde 768 px: arcos de 144 px, 3 luces de 12 px. Bajo 768 px: arcos de 98 px, 2 luces de 9 px. Halo corto del color de cada luz: excepción puntual y temporal a "Plano por Defecto".
+**Imágenes (segunda versión, aprobada por Christofer el 2026-11-30).** Fotografías de adornos aportadas por Christofer ("DelCarpio_Adornos_Individuales"), con una lámina de referencia usada solo como guía: no se quita ni cambia contenido existente. Se les borraron restos sueltos del recorte. Viven en `public/navidad/` en WebP. Su dorado y rojo no son colores de marca: excepción temporal propia de la fotografía, que no se extiende a interfaz ni texto.
 
-**Comportamiento.** La guirnalda solo se ve con la página arriba; al bajar se desvanece y sube, para no tapar contenido. El gorro queda siempre. Los menús desplegables se pintan encima. No recibe clics ni foco y es `aria-hidden`.
+**Guirnalda.** Reemplaza a la de cuadrados de colores. Luces doradas (`guirnalda-luces.webp`, mosaico sin costura) bajo la cabecera, en todas las páginas: 50 px de alto desde 768 px y 40 px bajo ese ancho.
 
-**Motion.** Parpadeo lento de opacidad (3,2 s, desfasado por color). Con `prefers-reduced-motion` no hay parpadeo ni transición.
+**Comportamiento.** La guirnalda solo se ve con la página arriba; al bajar se desvanece y sube, para no tapar contenido. El gorro queda siempre. Los menús desplegables se pintan encima. Ningún adorno recibe clics ni foco; las imágenes llevan `alt=""`.
 
-**Fuera de alcance.** Sin nieve, sin saludo en texto, sin cambios en footer, favicon ni correos.
+**Solo en la portada.**
+- Rama de pino con luces en la esquina superior izquierda, bajo la cabecera.
+- Franja "Felices Fiestas" entre la portada y "Sectores que atendemos", fondo `#F5F5F5`. Título en Manrope 700, completo en `#4A5560`, sin filete superior. Texto aprobado: "Gracias por ser parte de nuestros proyectos durante este año. Les deseamos una Navidad llena de bienestar y un 2027 con nuevos desafíos y grandes logros." Bajo el texto, la línea dorada. Composición con regalo, piña, rama con frutos, dos esferas y estrella. Bajo 1024 px se apila (texto arriba, composición abajo) y quedan regalo, piña, rama y una esfera.
+- Rama con luces, reflejada, en el borde derecho de las cifras.
 
-**Retiro.** Pasada la fecha no se ve nada; el código (`src/components/seasonal/`) y sus dos usos en `navigation.tsx` pueden eliminarse.
+**Motion.** Solo la guirnalda: pulso lento de brillo (3,2 s). Con `prefers-reduced-motion` no hay pulso ni transición.
+
+**Fuera de alcance.** Sin nieve; sin cambios en video de portada, cifras, textos existentes, footer, favicon ni correos.
+
+**Retiro.** Pasada la fecha no se ve nada; `src/components/seasonal/`, `public/navidad/` y sus usos en `navigation.tsx`, `page.tsx` y `metrics-section.tsx` pueden eliminarse.
