@@ -1,0 +1,85 @@
+/* Adornos de Navidad 2026 (DESIGN.md sección 24). */
+
+/* Porcentajes respecto del logo: lo siguen en todos los tamaños. */
+.gorro {
+  position: absolute;
+  top: -40%;
+  left: 6.1%;
+  width: 23.2%;
+  height: auto;
+  pointer-events: none;
+  transform: scaleX(-1) rotate(14deg);
+  transform-origin: 50% 80%;
+}
+
+.guirnalda {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  width: 100%;
+  height: 40px;
+  overflow: hidden;
+  pointer-events: none;
+  transition:
+    opacity 300ms ease-out,
+    transform 300ms ease-out,
+    visibility 300ms;
+}
+
+.oculta {
+  opacity: 0;
+  transform: translateY(-8px);
+  visibility: hidden;
+}
+
+.escritorio {
+  display: none;
+}
+
+.movil {
+  display: flex;
+}
+
+.arco {
+  position: relative;
+  flex: none;
+}
+
+.luz {
+  position: absolute;
+  box-shadow: 0 0 6px currentColor;
+  animation: parpadeo 3.2s ease-in-out infinite;
+}
+
+@keyframes parpadeo {
+  50% {
+    opacity: 0.55;
+  }
+}
+
+@media (min-width: 768px) {
+  .escritorio {
+    display: flex;
+  }
+
+  .movil {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .guirnalda {
+    transition: none;
+  }
+
+  .luz {
+    animation: none;
+  }
+}
+
+@media print {
+  .gorro,
+  .guirnalda {
+    display: none;
+  }
+}
