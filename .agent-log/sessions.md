@@ -6552,3 +6552,10 @@ animation-iteration-count: 1 !important; ... } }`) cubre cualquier animación CS
 - Verificado: `tsc`, build, anchos 320–3440 sin scroll horizontal, movimiento reducido, corte de fecha (incluida pestaña abierta) y `check:responsive` dentro de presupuesto.
 - Preexistente, sin corregir: error de hidratación React #418 en `/` con `prefers-reduced-motion` (se reproduce 4/4 también sin los adornos) y error de lint `set-state-in-effect` en `navigation.tsx`.
 - Pendiente: confirmación de Marketing/jefatura sobre el gorro en el logo; `git` sigue fuera del PATH.
+
+## 2026-11-30 — Claude Code — segunda versión de Navidad: adornos fotográficos y saludo (rama `exp/navidad`)
+
+- Aprobado por Christofer sobre maqueta ("autorizo y publicamos"). Luces doradas reemplazan la guirnalda de colores; en la portada se agregan rama con luces, franja "Felices Fiestas" (texto con 2027) y rama en las cifras. Se mantiene el gorro. `DESIGN.md` §24.
+- Imágenes de Christofer, con restos de recorte borrados, en `public/navidad/`.
+- Verificado: `tsc`, `eslint` en archivos tocados, build, anchos 320–3440 sin scroll horizontal, sin imágenes rotas, corte del 24 de diciembre (incluida pestaña abierta), movimiento reducido y `check:responsive` en presupuesto. Persiste el error #418 preexistente con movimiento reducido.
+- Sin push: lo ejecuta Christofer. Pendiente: aprobación de Marketing del gorro y de los colores de las fotos, si corresponde.

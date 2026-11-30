@@ -537,7 +537,7 @@ Se completó en `whatsapp-widget.tsx` una función que había quedado a medias e
 
 **Solo en la portada.**
 - Rama de pino con luces en la esquina superior izquierda, bajo la cabecera.
-- Franja "Felices Fiestas" entre la portada y "Sectores que atendemos", fondo `#F5F5F5`. Título en Manrope 700, completo en `#4A5560`, sin filete superior. Texto aprobado: "Gracias por ser parte de nuestros proyectos durante este año. Les deseamos una Navidad llena de bienestar y un 2027 con nuevos desafíos y grandes logros." Bajo el texto, la línea dorada. Composición con regalo, piña, rama con frutos, dos esferas y estrella. Bajo 1024 px se apila (texto arriba, composición abajo) y quedan regalo, piña, rama y una esfera.
+- Franja "Felices Fiestas" entre la portada y "Sectores que atendemos", fondo `#F5F5F5`. Título en Manrope 700, completo en `#4A5560`, sin filete superior. Texto aprobado: "Gracias por ser parte de nuestros proyectos durante este año. Les deseamos una Navidad llena de bienestar y un 2027 con nuevos desafíos y grandes logros." Bajo el texto, la línea dorada. Composición con regalo, piña, rama con frutos, dos esferas y estrella. Bajo 1024 px se apila (texto arriba, composición abajo) y quedan regalo, piña, rama y una esfera (bajo 380 px, sin esfera: tapaba el título).
 - Rama con luces, reflejada, en el borde derecho de las cifras.
 
 **Motion.** Solo la guirnalda: pulso lento de brillo (3,2 s). Con `prefers-reduced-motion` no hay pulso ni transición.
