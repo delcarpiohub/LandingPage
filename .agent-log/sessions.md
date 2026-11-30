@@ -6559,3 +6559,9 @@ animation-iteration-count: 1 !important; ... } }`) cubre cualquier animación CS
 - Imágenes de Christofer, con restos de recorte borrados, en `public/navidad/`.
 - Verificado: `tsc`, `eslint` en archivos tocados, build, anchos 320–3440 sin scroll horizontal, sin imágenes rotas, corte del 24 de diciembre (incluida pestaña abierta), movimiento reducido y `check:responsive` en presupuesto. Persiste el error #418 preexistente con movimiento reducido.
 - Sin push: lo ejecuta Christofer. Pendiente: aprobación de Marketing del gorro y de los colores de las fotos, si corresponde.
+
+## 2026-11-30 — Claude Code — luces rojas y verdes y gorros en la franja de contacto (`exp/navidad`)
+
+- Pedido de Christofer sobre la versión local. Guirnalda dorada reemplazada por ampolletas rojas y verdes (SVG); gorros sobre las dos personas de `ContactCTA`.
+- Pidió además restaurar la forma de la sección de cifras ("se agrandó"). Medida en 1910 px: 333 px de alto en la publicada y en la local; igual con y sin rama en 390–1920. No se cambió; falta que precise qué ve distinto.
+- Sin push.
