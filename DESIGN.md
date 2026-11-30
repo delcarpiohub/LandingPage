@@ -520,3 +520,21 @@ Se completó en `whatsapp-widget.tsx` una función que había quedado a medias e
 **Tarea cerrada (2026-11-27).** El enlace "Productos" de 40 px a 1024 px desapareció con la miga de pan antigua; con el OK de Christofer, el máximo de la familia bajó de 50 a 49.
 
 **Tarea aparte (pendiente).** El botón de cerrar la burbuja de WhatsApp (`aria-label="Cerrar aviso"` en `whatsapp-widget.tsx`) mide 20×20 a 320 px (`h-5 w-5`): es un target real bajo 44×44, igual que el botón de texto de la burbuja, de 36 px de alto. `check:responsive` los excluye solo del conteo de la familia, porque la burbuja aparece y se oculta por tiempo; no están resueltos. Las rutas base no tienen esa exclusión.
+
+## 24. Adornos de Navidad 2026 en la cabecera (2026-11-30)
+
+**Pedido.** Adornos navideños sutiles pero que se noten, solo hasta el 24 de diciembre. Maqueta sobre el sitio aprobada por Christofer el 2026-11-30, en su segunda versión (más grande). Implementa Claude Code por autorización puntual.
+
+**Vigencia.** Desde que se publica hasta el 24-12-2026 a las 23:59:59, hora de Chile (`2026-12-25T00:00:00-03:00`). Se apagan solos, también en pestañas abiertas, sin volver a publicar. El servidor no los renderiza; los decide el reloj del visitante.
+
+**Gorro.** Sobre la punta de la primera "A" del logo del header, con la punta caída a la izquierda. Alto de referencia: ancho igual a 0,85 veces el alto del logo. Terracota `#D6532B`, borde y pompón `#F5F5F5`. No se usa el rojo descartado en "Colors". El archivo del logo no se modifica y el footer queda igual.
+
+**Guirnalda.** Bajo la cabecera: cable `#707E83` en arcos y luces con la forma de los tres cuadrados del logo (amarillo, terracota, verde oliva). Desde 768 px: arcos de 144 px, 3 luces de 12 px. Bajo 768 px: arcos de 98 px, 2 luces de 9 px. Halo corto del color de cada luz: excepción puntual y temporal a "Plano por Defecto".
+
+**Comportamiento.** La guirnalda solo se ve con la página arriba; al bajar se desvanece y sube, para no tapar contenido. El gorro queda siempre. Los menús desplegables se pintan encima. No recibe clics ni foco y es `aria-hidden`.
+
+**Motion.** Parpadeo lento de opacidad (3,2 s, desfasado por color). Con `prefers-reduced-motion` no hay parpadeo ni transición.
+
+**Fuera de alcance.** Sin nieve, sin saludo en texto, sin cambios en footer, favicon ni correos.
+
+**Retiro.** Pasada la fecha no se ve nada; el código (`src/components/seasonal/`) y sus dos usos en `navigation.tsx` pueden eliminarse.
