@@ -6544,3 +6544,11 @@ animation-iteration-count: 1 !important; ... } }`) cubre cualquier animación CS
   `npm audit` deja 7 moderadas solo en tooling de lint (typescript-eslint → minimatch) que `npm audit fix` no
   resuelve sin forzar; 14 `.txt` y un `README.md` internos se publican desde `public/`; la rama sigue con
   commits locales sin pushear.
+
+## 2026-11-30 — Claude Code — adornos de Navidad en la cabecera (rama `exp/navidad`)
+
+- Gorro en el logo y guirnalda bajo la cabecera, visibles hasta el 24-12-2026 23:59 hora de Chile (`DESIGN.md` §24, `src/components/seasonal/`). Implementado por Claude Code con aprobación de Christofer sobre maqueta. La guirnalda se oculta al bajar.
+- Rama creada desde `ab982bc` (igual a `origin/feature/whatsapp-fallback-contacto`). Sin push.
+- Verificado: `tsc`, build, anchos 320–3440 sin scroll horizontal, movimiento reducido, corte de fecha (incluida pestaña abierta) y `check:responsive` dentro de presupuesto.
+- Preexistente, sin corregir: error de hidratación React #418 en `/` con `prefers-reduced-motion` (se reproduce 4/4 también sin los adornos) y error de lint `set-state-in-effect` en `navigation.tsx`.
+- Pendiente: confirmación de Marketing/jefatura sobre el gorro en el logo; `git` sigue fuera del PATH.
