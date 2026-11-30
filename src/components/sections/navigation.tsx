@@ -30,6 +30,10 @@ import {
 } from "@/components/sections/product-nav-dropdown";
 import { GlobalSearch } from "@/components/search/global-search";
 import {
+  GorroNavidad,
+  GuirnaldaNavidad,
+} from "@/components/seasonal/navidad";
+import {
   CONSENT_CHANGE_EVENT,
   hasAcceptedCookies,
   type ConsentChoice,
@@ -821,6 +825,9 @@ export function Navigation() {
           <rect width="100%" height="100%" filter="url(#noiseFilter)" />
         </svg>
 
+        {/* Va antes del resto para que los desplegables se pinten encima. */}
+        <GuirnaldaNavidad oculta={isScrolled} />
+
         {/* CONTAINER GRID (MAIN MENU ROW): en mobile es flex+justify-between (sin
             tocar); desde lg es un grid de 3 grupos — marca / navegación / utilidades —
             con un único gap consistente entre ellos (28px en tablet 1024-1279, 56px
@@ -846,15 +853,18 @@ export function Navigation() {
               )}
               aria-label="Inicio"
             >
-              <Image
-                src="/brand/del-carpio-white.png"
-                alt="Del Carpio"
-                width={1299}
-                height={354}
-                priority
-                className="h-8 w-auto object-contain sm:h-9 lg:h-11"
-                sizes="180px"
-              />
+              <span className="relative block">
+                <Image
+                  src="/brand/del-carpio-white.png"
+                  alt="Del Carpio"
+                  width={1299}
+                  height={354}
+                  priority
+                  className="h-8 w-auto object-contain sm:h-9 lg:h-11"
+                  sizes="180px"
+                />
+                <GorroNavidad />
+              </span>
             </Link>
           </div>
 
