@@ -3,6 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { PipeCornerAccent } from "@/components/ui/pipe-corner-accent";
+import { GorrosContacto } from "@/components/seasonal/navidad";
 
 export function ContactCTA() {
   return (
@@ -37,6 +38,7 @@ export function ContactCTA() {
               className="object-contain object-center md:object-right drop-shadow-lg"
               priority
             />
+            <GorrosContacto />
           </div>
         </div>
       </div>
