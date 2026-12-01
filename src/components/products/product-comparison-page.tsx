@@ -71,7 +71,7 @@ export function ProductComparisonPage() {
         </div>
 
         {!canCompare ? (
-          <section className="mt-8 border-l-2 border-[#D6532B] bg-white px-6 py-7 sm:px-8">
+          <section className="mt-8 border-b border-[#D4DFDC] py-7">
             <h2 className="font-display text-xl font-bold text-[#101820]">Faltan equipos por comparar</h2>
             <p className="mt-2 text-sm text-[#4A5560]">Selecciona dos o más productos desde el catálogo.</p>
             <Link href="/productos" className="mt-5 inline-flex min-h-11 items-center bg-[#D6532B] px-5 text-xs font-bold uppercase tracking-[0.1em] text-white hover:bg-[#B8431E] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D6532B]">Ir al catálogo</Link>
@@ -79,7 +79,7 @@ export function ProductComparisonPage() {
         ) : (
           <>
             <div className="mt-7 flex flex-col gap-4 border-b border-[#D4DFDC] pb-4 sm:flex-row sm:items-center sm:justify-between">
-              <p className="text-xs font-bold uppercase tracking-[0.14em] text-[#4A5560]">{selectedProducts.length} equipos · {rows.length} especificaciones</p>
+              <p className="text-xs font-bold uppercase tracking-[0.14em] text-[#4A5560]">{selectedProducts.length} equipos, {rows.length} especificaciones</p>
               <label className="inline-flex w-fit cursor-pointer items-center gap-2 border border-[#D4DFDC] bg-white px-3 py-2 text-xs font-bold text-[#4A5560] hover:border-[#D6532B] hover:text-[#D6532B]">
                 <input type="checkbox" checked={highlightDifferences} onChange={(event) => setHighlightDifferences(event.target.checked)} className="size-4 accent-[#D6532B]" />
                 Resaltar diferencias
@@ -135,7 +135,7 @@ export function ProductComparisonPage() {
                       <button
                         type="button"
                         onClick={() => remove(selection)}
-                        aria-label={`Quitar ${selection.tierLabel ? `${product.name} · ${selection.tierLabel}` : product.name} de la comparación`}
+                        aria-label={`Quitar ${selection.tierLabel ? `${product.name}, ${selection.tierLabel}` : product.name} de la comparación`}
                         className="relative grid size-7 shrink-0 place-items-center text-[#4A5560] before:absolute before:-inset-2.5 before:content-[''] hover:text-[#D6532B] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D6532B]"
                       >
                         <X size={16} weight="bold" />
@@ -156,7 +156,7 @@ export function ProductComparisonPage() {
                   </div>
                 </div>
               </>
-            ) : <section className="mt-5 border-l-2 border-[#D6532B] bg-white px-6 py-7 text-sm text-[#4A5560]">Las fichas seleccionadas aún no tienen especificaciones estructuradas para comparar.</section>}
+            ) : <section className="mt-5 border-b border-[#D4DFDC] py-7 text-sm text-[#4A5560]">Las fichas seleccionadas aún no tienen especificaciones estructuradas para comparar.</section>}
           </>
         )}
       </div>
