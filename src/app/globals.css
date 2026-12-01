@@ -98,6 +98,21 @@ body {
   overflow-x: clip;
 }
 
+/* Portada, servicios y fichas sin el resplandor naranja (DESIGN.md §25). */
+body:has([data-sin-resplandor]) {
+  background-image:
+    linear-gradient(
+      180deg,
+      rgba(244, 244, 244, 0.7) 0%,
+      rgba(244, 244, 244, 0.56) 46%,
+      rgba(244, 244, 244, 0.74) 100%
+    ),
+    url("/backgrounds/del-carpio-subtle-texture.webp");
+  background-position:
+    center,
+    center top;
+}
+
 main > section.bg-white {
   background-color: rgb(255 255 255 / 0.66);
 }
