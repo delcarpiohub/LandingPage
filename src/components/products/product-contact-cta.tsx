@@ -19,7 +19,7 @@ export function productContactHref(
   return `/contacto/cotizar?producto=${slug}&accion=${accion}&from=${encodeURIComponent(`/productos/${slug}`)}`;
 }
 
-/** Banda de cierre "Contacto técnico" de las fichas y páginas de familia. */
+/** Banda de cierre de contacto de las fichas y páginas de familia. */
 export function ProductContactCta({
   slug,
   productName,
@@ -41,9 +41,6 @@ export function ProductContactCta({
 
       <div className="relative z-10 mx-auto max-w-[1600px] px-4 sm:px-6 lg:px-10 flex flex-col md:flex-row items-center justify-between gap-8">
         <div className="max-w-2xl">
-          <p className="text-[11px] font-mono font-bold uppercase tracking-[0.22em] text-[#D6532B] mb-2">
-            Contacto Técnico
-          </p>
           <h3 className="text-2xl font-extrabold tracking-tight text-[#F5F5F5] sm:text-3xl leading-tight">
             ¿Listo para evaluar el {productName} en tu laboratorio?
           </h3>
