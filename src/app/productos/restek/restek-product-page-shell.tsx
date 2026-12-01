@@ -12,7 +12,7 @@ export function RestekProductPageShell({
   banner?: ReactNode;
 }) {
   return (
-    <div className="min-h-dvh bg-[#F7F9F8]/70 text-[#4A5560]">
+    <div data-sin-resplandor className="min-h-dvh bg-[#F7F9F8]/70 text-[#4A5560]">
       <Navigation />
       <main id="main-content" className="flex-grow">
         {banner ?? <ProductsBanner />}
