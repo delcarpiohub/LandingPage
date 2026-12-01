@@ -6599,3 +6599,9 @@ animation-iteration-count: 1 !important; ... } }`) cubre cualquier animación CS
 - Borrados 12 archivos sin uso (lista en `DESIGN.md` §25). Se conservan `tour-scene-gallery` y `tour-scene-navigation` por `TOUR_LABORATORIO_OCULTAR_SPEC.md`. `framer-motion` quedó sin importadores en `src`; no se desinstaló.
 - Verificado: `tsc`, build (210 páginas), script de coherencia de tipo de solicitud y portada en 390/1440 con y sin movimiento reducido, sin errores de consola. Sin push.
 - Propuestos, sin aplicar: 54 titulares de fichas, 2 textos y vista previa de flechas y bordes laterales. Pendiente decidir puntos medios y animaciones de entrada.
+
+## 2026-12-01 — Claude Code — flechas, titulares y animaciones aprobados (`exp/navidad`)
+
+- Aplicado `DESIGN.md` §26: flechas y bordes decorativos, 54 titulares de ficha, 2 textos, puntos medios de interfaz, etiqueta del menú y animación de entrada (solo queda en `/proyectos` y `/contacto`).
+- Verificado: `tsc`, build (210 páginas), 54 titulares en 390/768/1024/1280/1440 sin desbordes, ninguna ficha publicada con "Analizador Automático", menús sin flechas y 10 rutas sin errores de consola. Lint: 1 error y 3 avisos que ya existían.
+- Sin tocar, fuera de lo mostrado: flecha de "Ver todo {categoría}" (catálogo y ficha) y de "Ver detalles del producto" en vista de lista. `content/productos.ts` parece sin uso. Sin push.
