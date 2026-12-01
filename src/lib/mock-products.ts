@@ -7777,7 +7777,7 @@ export const mockProducts: Product[] = [
       highlights: [
         "Capacidad estándar para 50, 100 y 168 copelas por lote de ensayo",
         "Controlador de temperatura PID Omron de alta precisión hasta 1200°C con termopar tipo K",
-        "Puerta neumática de elevación vertical mediante pedal para acceso ergonómico sin esfuerzo",
+        "Puerta neumática de elevación vertical accionada por pedal, para un acceso ergonómico",
       ],
       advantages: [
         "Calentamiento rápido y uniforme: elementos de carburo de silicio (SiC) de larga vida útil con distribución térmica homogénea en toda la cámara.",
@@ -15931,7 +15931,7 @@ export const mockProducts: Product[] = [
       ],
       detailBlocks: [
         {
-          title: "Impulsa la separación con más flexibilidad",
+          title: "Más flexibilidad en la separación",
           tone: "blue",
           items: [
             "Tecnología de bombeo SmartFlow con compensación automática de compresibilidad del eluyente.",
