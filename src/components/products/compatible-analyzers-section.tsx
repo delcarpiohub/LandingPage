@@ -1,6 +1,5 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight } from "@phosphor-icons/react/dist/ssr";
 
 import { Product } from "@/lib/mock-products";
 import { Reveal } from "@/components/motion/reveal";
@@ -52,7 +51,6 @@ export function CompatibleAnalyzersSection({
 
                 <div className="flex items-center gap-1.5 px-5 pb-5 pt-1 text-[12px] font-extrabold uppercase tracking-[0.14em] text-[#D6532B]">
                   Ver analizador
-                  <ArrowRight size={13} weight="bold" />
                 </div>
               </Link>
             ))}
