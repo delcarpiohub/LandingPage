@@ -19,12 +19,9 @@ export function ExploreSection() {
           className="mb-6 flex flex-col gap-3 md:mb-8 lg:flex-row lg:items-end lg:justify-between lg:gap-8"
         >
           <div>
-            <p className="font-mono text-[11px] font-bold uppercase tracking-[0.16em] text-ink-muted">
-              Soluciones por industria
-            </p>
             <h3
               id="explora-titulo"
-              className="mt-3 max-w-[620px] font-display text-[28px] font-bold leading-[1.05] text-ink-dark sm:text-[32px] md:text-[38px] lg:text-[42px]"
+              className="max-w-[620px] font-display text-[28px] font-bold leading-[1.05] text-ink-dark sm:text-[32px] md:text-[38px] lg:text-[42px]"
             >
               Sectores que atendemos
             </h3>
