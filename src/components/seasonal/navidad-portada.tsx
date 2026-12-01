@@ -14,7 +14,6 @@ const ADORNOS = {
   esferaRoja: { src: "/navidad/esfera-roja.webp", width: 176, height: 344 },
   esferaDorada: { src: "/navidad/esfera-dorada.webp", width: 185, height: 335 },
   estrella: { src: "/navidad/estrella-dorada.webp", width: 260, height: 426 },
-  linea: { src: "/navidad/linea-dorada.webp", width: 1038, height: 74 },
 };
 
 function Adorno({
@@ -62,11 +61,6 @@ export function SaludoNavidad() {
             deseamos una Navidad llena de bienestar y un 2027 con nuevos
             desafíos y grandes logros.
           </p>
-          <Adorno
-            nombre="linea"
-            className={styles.linea}
-            sizes="(min-width: 1024px) 400px, 250px"
-          />
         </div>
 
         <div className={styles.composicion}>
