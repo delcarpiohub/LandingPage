@@ -6584,3 +6584,11 @@ animation-iteration-count: 1 !important; ... } }`) cubre cualquier animación CS
 - Auditoría de patrones prohibidos y maqueta en el navegador (sin tocar archivos). Christofer confirma testimonios reales; faltan las cifras de portada y proyectos.
 - Pidió dejar sin cambios `/contacto` y la sección "Qué incluye un proyecto completo", y eliminar `/servicios/[slug]` (`DESIGN.md` §25). Rutas con 301 a `/servicios`, fuera del sitemap y del buscador.
 - Verificado: build, `tsc`, `eslint` en archivos tocados y las 4 redirecciones. El resto de la limpieza espera aprobación. Sin push.
+
+## 2026-12-01 — Claude Code — limpieza UI aprobada en portada, servicios y fichas (`exp/navidad`)
+
+- Christofer aprobó la vista previa y pidió dejar sin cambios `/proyectos`, `/contacto` y el pie. Confirma que todas las cifras son reales. Detalle en `DESIGN.md` §25.
+- Fichas: `ProductHeroKicker` ya no existe; el modelo entra al titular (`ProductHeroHeadline`, prop `model`). Fondo sin resplandor solo en páginas con `data-sin-resplandor`.
+- Verificado: `tsc`, build, Playwright en 390/768/1024/1440 sin scroll horizontal. Lint: 2 errores y 1 aviso que ya existían. Con movimiento reducido hay avisos de hidratación en componentes animados (visto en portada y Restek).
+- Hallazgo previo sin corregir: 54 fichas usan "Analizador Automático" como titular por defecto, también equipos que no lo son (p. ej. `thermo-trace-1600-series`).
+- Pendiente de aprobación: palabras "transforma", "sin esfuerzo", "impulsa"; animaciones de entrada; bordes laterales fuera de fichas; flechas de menús; puntos medios; componentes sin uso. Sin push.
