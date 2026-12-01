@@ -6,8 +6,6 @@ import {
   ShieldCheck,
   FirstAid,
   Microscope,
-  ArrowRight,
-  CheckCircle,
 } from "@phosphor-icons/react/dist/ssr";
 
 import { Button } from "@/components/ui/button";
@@ -100,7 +98,7 @@ const servicesData = [
 
 export default function ServiciosPage() {
   return (
-    <div className="min-h-dvh bg-white/70">
+    <div data-sin-resplandor className="min-h-dvh bg-white/70">
       {/* 1. MAIN NAVIGATION */}
       <Navigation />
 
@@ -112,59 +110,60 @@ export default function ServiciosPage() {
 
         <h1 className="sr-only">Nuestros servicios.</h1>
 
-        {/* 4. SERVICES GRID (2x2 grid for 4 services) */}
+        {/* 4. SERVICIOS */}
         <section className="relative overflow-hidden py-12 md:py-16 bg-white">
           <PipeCornerAccent corner="top-right" size="sm" />
 
           <div className="mx-auto max-w-6xl px-6 lg:px-10">
-            <div className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:gap-10">
+            <div>
               {servicesData.map((service, index) => {
                 return (
                   <Reveal key={service.id} delay={index * 0.06}>
                     <article
                       id={service.id}
-                      className="group relative flex h-full scroll-mt-32 flex-col overflow-hidden rounded-[16px] border border-[#E5E5E5] bg-white shadow-[0_4px_20px_rgba(0,0,0,0.04)] transition-all duration-300 hover:border-[#D6532B]/40 hover:shadow-[0_14px_40px_rgba(0,0,0,0.12)] lg:scroll-mt-40">
-                      {/* Top Contextual Image */}
-                      <div className="relative h-52 w-full overflow-hidden bg-[#F4F4F4]">
+                      className="group grid scroll-mt-32 gap-6 border-t border-[#E5E5E5] py-10 md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] md:gap-12 lg:scroll-mt-40"
+                    >
+                      <div className="relative h-60 w-full overflow-hidden bg-[#F4F4F4] md:h-full md:min-h-[300px]">
                         <Image
                           src={service.image}
                           alt={service.title}
                           fill
-                          sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                          sizes="(max-width: 768px) 100vw, 40vw"
                           className="object-cover transition-transform duration-500 group-hover:scale-105"
                         />
                       </div>
 
-                      {/* Bottom Service Content */}
-                      <div className="flex flex-1 flex-col p-6 sm:p-8 text-center">
-                        <h2 className="font-display text-2xl font-extrabold text-[#101820] group-hover:text-[#D6532B] transition-colors">
+                      <div className="flex flex-col items-start">
+                        <h2 className="font-display text-2xl font-extrabold text-[#101820] transition-colors group-hover:text-[#D6532B]">
                           {service.title}
                         </h2>
                         <p className="mt-3 text-sm leading-relaxed text-[#737373]">
                           {service.description}
                         </p>
 
-                        {/* Bullet feature list */}
-                        <div className="my-6 border-t border-[#E5E5E5]/80 pt-4 text-left">
-                          <ul className="flex flex-col gap-2.5">
-                            {service.features.map((feature, fIdx) => (
-                              <li key={fIdx} className="flex items-start gap-2.5 text-xs font-semibold text-[#4A5560]">
-                                <CheckCircle size={16} weight="fill" className="mt-0.5 shrink-0 text-[#D6532B]" />
-                                <span>{feature}</span>
-                              </li>
-                            ))}
-                          </ul>
-                        </div>
+                        <ul className="mb-6 mt-5 grid gap-x-8 gap-y-2 md:grid-cols-2">
+                          {service.features.map((feature) => (
+                            <li
+                              key={feature}
+                              className="text-[13px] font-medium text-[#4A5560]"
+                            >
+                              {feature}
+                            </li>
+                          ))}
+                        </ul>
 
-                        {/* Action Link / Button */}
-                        <div className="mt-auto pt-2">
-                          <Button asChild variant="secondary" className="w-full justify-center border border-[#D6532B] text-[#D6532B] hover:bg-[#D6532B] hover:text-white transition-colors">
-                            <Link href={`/contacto/${service.id}`} className="flex items-center gap-2 font-bold text-xs uppercase tracking-wider">
-                              <span>Solicitar servicio</span>
-                              <ArrowRight size={15} weight="bold" />
-                            </Link>
-                          </Button>
-                        </div>
+                        <Button
+                          asChild
+                          variant="secondary"
+                          className="mt-auto border border-[#D6532B] text-[#D6532B] transition-colors hover:bg-[#D6532B] hover:text-white"
+                        >
+                          <Link
+                            href={`/contacto/${service.id}`}
+                            className="text-xs font-bold uppercase tracking-wider"
+                          >
+                            Solicitar servicio
+                          </Link>
+                        </Button>
                       </div>
                     </article>
                   </Reveal>
