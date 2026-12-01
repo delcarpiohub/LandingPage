@@ -5,7 +5,6 @@ import {
   CaretDoubleUp,
   CaretDown,
   CaretRight,
-  ArrowRight,
   EnvelopeSimple,
 } from "@phosphor-icons/react";
 import Link from "next/link";
@@ -140,10 +139,6 @@ export function ProductDetailSidebar({
                                 ? `${prod.detail.brand} ${prod.detail.model}`
                                 : prod.name}
                             </span>
-                            <ArrowRight
-                              size={13}
-                              className="shrink-0 opacity-0 group-hover:opacity-100 transition-opacity text-[#101820]"
-                            />
                           </Link>
                         ))
                       ) : (
