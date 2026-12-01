@@ -1,5 +1,5 @@
 import { ETHOS_FAMILY_PATH } from "@/content/milestone-ethos";
-import { coreServices, industries, services } from "@/content/site";
+import { coreServices, industries } from "@/content/site";
 import { SHOW_TOUR } from "@/lib/feature-flags";
 import { publishedProducts as mockProducts, productFilters, type ProductCategory } from "@/lib/mock-products";
 
@@ -11,11 +11,11 @@ import { publishedProducts as mockProducts, productFilters, type ProductCategory
 // alimentan las páginas del sitio:
 //   - Productos/categorías/marcas -> src/lib/mock-products.ts
 //   - Soluciones por industria    -> src/content/site.ts (industries)
-//   - Servicios                   -> src/content/site.ts (services, coreServices)
+//   - Servicios                   -> src/content/site.ts (coreServices)
 //
 // Si agregas un producto a `mockProducts`, una industria a `industries` o un
-// servicio a `services`/`coreServices`, el buscador global lo indexa solo, en
-// el siguiente build/refresh — no hay que editar nada aquí.
+// servicio a `coreServices`, el buscador global lo indexa solo, en el
+// siguiente build/refresh — no hay que editar nada aquí.
 //
 // Solo edita este archivo si agregas un TIPO de contenido nuevo que no viva
 // en ninguna de esas fuentes (por ejemplo, una página de recursos nueva). En
@@ -140,23 +140,13 @@ function buildSolutionItems(): SearchItem[] {
 }
 
 function buildServiceItems(): SearchItem[] {
-  const detailPages: SearchItem[] = services.map((service) => ({
-    id: `servicio-${service.slug}`,
-    title: service.title,
-    description: service.description,
-    type: "servicio",
-    href: `/servicios/${service.slug}`,
-  }));
-
-  const corePages: SearchItem[] = coreServices.map((service) => ({
+  return coreServices.map((service) => ({
     id: `servicio-core-${service.id}`,
     title: service.title,
     description: service.description,
     type: "servicio",
     href: `/servicios#${service.id}`,
   }));
-
-  return [...detailPages, ...corePages];
 }
 
 // Páginas institucionales reales que no encajan en las categorías anteriores.

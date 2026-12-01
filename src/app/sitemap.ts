@@ -1,6 +1,5 @@
 import type { MetadataRoute } from "next";
 import { ETHOS_FAMILY_PATH } from "@/content/milestone-ethos";
-import { services } from "@/content/site";
 import { SHOW_TOUR } from "@/lib/feature-flags";
 import { publishedProducts as mockProducts } from "@/lib/mock-products";
 
@@ -45,12 +44,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
       : []),
   ];
 
-  const serviceRoutes: MetadataRoute.Sitemap = services.map((service) => ({
-    url: `${baseUrl}/servicios/${service.slug}`,
-    changeFrequency: "monthly",
-    priority: 0.8,
-  }));
-
   const productRoutes: MetadataRoute.Sitemap = mockProducts.map((product) => ({
     url: `${baseUrl}/productos/${product.slug ?? product.id}`,
     changeFrequency: "monthly",
@@ -59,7 +52,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   return [
     ...staticRoutes,
-    ...serviceRoutes,
     ...productRoutes,
   ];
 }

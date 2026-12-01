@@ -37,6 +37,16 @@ const solutionRouteRedirects: Record<string, string> = {
   "/soluciones/academia-id": "Academia / I+D",
 };
 
+// Las 4 páginas /servicios/[slug] se eliminaron el 2026-12-01 a pedido de
+// Christofer (DESIGN.md sección 25). Estaban publicadas en el sitemap, así
+// que los enlaces ya indexados van a /servicios.
+const removedServiceRoutes = new Set([
+  "/servicios/implementacion-hplc",
+  "/servicios/metodos-gc",
+  "/servicios/validacion-trazabilidad",
+  "/servicios/mantencion-soporte",
+]);
+
 // Fichas pasadas a "borrador" el 2026-11-17 (Element Series HR-ICP-MS, iCAP TQe
 // e iCAP TQs): su URL redirige 301 al catálogo filtrado, no a una ficha
 // nueva. Los datos siguen en mock-products.ts; para restaurar una ficha hay
@@ -69,6 +79,10 @@ export function proxy(request: NextRequest) {
     const url = new URL("/productos", request.url);
     url.searchParams.set("filtro", category);
     return NextResponse.redirect(url, 301);
+  }
+
+  if (removedServiceRoutes.has(normalizedPathname)) {
+    return NextResponse.redirect(new URL("/servicios", request.url), 301);
   }
 
   const legacyDestination = matchLegacyWordpressPath(pathname);
