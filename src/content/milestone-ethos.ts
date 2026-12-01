@@ -75,8 +75,9 @@ export const ethosComparisonRows: ReadonlyArray<{
   { label: "USB", values: ["Sí", "Sí", "Sí"] },
   { label: "21 CFR Part 11", values: ["Sí", "Sí", "Sí"] },
   { label: "Milestone Connect", values: ["Sí", "Sí", "Sí"] },
-  { label: "Cámara SafeVIEW", values: ["No", "Sí", NOT_STATED] },
-  { label: "Conexión a balanza", values: ["No", "Sí", NOT_STATED] },
+  // LEAN: ficha no indica cámara SafeVIEW ni conexión a balanza; confirmar con Milestone
+  { label: "Cámara SafeVIEW", values: ["No", "Sí", "No"] },
+  { label: "Conexión a balanza", values: ["No", "Sí", "No"] },
 ];
 
 /** Datos de un modelo bajo su foto; se omiten los que su ficha no indica. */
