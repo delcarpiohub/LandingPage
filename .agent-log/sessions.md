@@ -6577,3 +6577,4 @@ animation-iteration-count: 1 !important; ... } }`) cubre cualquier animación CS
 - Franja en blanco, sombra de apoyo en regalo y piña (16–18 px más de aire abajo) y acento de líneas de "Sectores que atendemos" oculto solo mientras la franja está visible. `DESIGN.md` §24.
 - Verificado: 390, 768, 1024, 1440 y 1905 px sin scroll horizontal ni errores de página; el acento reaparece el 26-12; build de producción.
 - Sin push.
+- Ajuste: Christofer pidió mantener el acento de líneas de "Sectores que atendemos"; se restauró. Sin push.
