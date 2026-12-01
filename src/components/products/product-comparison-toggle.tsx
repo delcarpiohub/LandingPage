@@ -64,7 +64,7 @@ export function ProductComparisonToggle({ product, variant = "card" }: { product
             <option value="" disabled>Seleccionar tier</option>
             {tiers.map((tier) => {
               const alreadySelected = isSelected(product.id, tier.id);
-              return <option key={tier.id} value={tier.id} disabled={alreadySelected}>{tier.label}{alreadySelected ? " · agregado" : ""}</option>;
+              return <option key={tier.id} value={tier.id} disabled={alreadySelected}>{tier.label}{alreadySelected ? " (agregado)" : ""}</option>;
             })}
           </select>
         </label>
