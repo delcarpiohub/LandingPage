@@ -24,8 +24,15 @@
 /* Franja "Felices Fiestas": apilada hasta 1023 px. */
 .saludo {
   overflow: hidden;
-  background: #f5f5f5;
+  /* Mismo blanco que "Sectores que atendemos": sin corte entre ambas. */
+  background: #fff;
   color: #4a5560;
+}
+
+/* Sobre el mismo blanco, el acento de líneas de la sección siguiente nacía
+   cortado: se oculta mientras la franja está visible. */
+.saludo + * :global(#explora) > svg {
+  display: none;
 }
 
 .lienzo {
@@ -63,28 +70,32 @@
 .composicion {
   position: relative;
   max-width: 520px;
-  height: 236px;
+  height: 254px;
   margin-left: auto;
 }
 
 .ramaFrutos {
   right: -60px;
-  bottom: 50px;
+  bottom: 68px;
   width: 290px;
   transform: scaleX(-1);
 }
 
 .regalo {
   right: 36px;
-  bottom: 6px;
+  bottom: 24px;
   width: 230px;
+  filter: drop-shadow(0 2px 2px rgb(74 85 96 / 0.22))
+    drop-shadow(0 8px 9px rgb(74 85 96 / 0.16));
 }
 
 /* Anclada al regalo (36 px + su ancho), no al borde izquierdo. */
 .pina {
   right: 232px;
-  bottom: 10px;
+  bottom: 28px;
   width: 84px;
+  filter: drop-shadow(0 2px 2px rgb(74 85 96 / 0.22))
+    drop-shadow(0 6px 6px rgb(74 85 96 / 0.16));
 }
 
 .esferaRoja {
@@ -126,7 +137,7 @@
   }
 
   .lienzo {
-    min-height: 340px;
+    min-height: 356px;
   }
 
   .texto {
@@ -163,13 +174,13 @@
 
   .regalo {
     right: 11%;
-    bottom: 8px;
+    bottom: 24px;
     width: 350px;
   }
 
   .pina {
     right: 6%;
-    bottom: 6px;
+    bottom: 22px;
     width: 130px;
   }
 
