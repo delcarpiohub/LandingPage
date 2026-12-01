@@ -570,3 +570,5 @@ Se completó en `whatsapp-widget.tsx` una función que había quedado a medias e
 **Sin cambios por decisión de Christofer:** `/proyectos` completo, `/contacto` y el pie de página en todo el sitio.
 
 **Cifras.** Christofer confirma que son reales: 31 años, 20+ marcas, 400+ equipos, 200+ proyectos, 100 % de clientes satisfechos, menos de 48 h y 6+ faenas activas.
+
+**Segunda tanda (2026-12-01).** Christofer autoriza los pendientes. Sin cambios visuales: se corrige el error de hidratación de la portada con movimiento reducido y se borran 12 archivos sin uso (`who-we-are-section`, `quote-section`, `about-mission-tabs`, `service-matrix`, `process-timeline`, `contact-form`, `home-product-feed` con `product-skeleton` y `use-infinite-scroll`, `mac-os-dock` y su demo, `brand-mesh-gradient`). `tour-scene-gallery` y `tour-scene-navigation` se conservan: `docs/design/TOUR_LABORATORIO_OCULTAR_SPEC.md` pide no borrarlos. Titulares de fichas, textos de reemplazo y cambios visuales restantes se muestran antes de aplicarse.
