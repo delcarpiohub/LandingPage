@@ -29,12 +29,6 @@
   color: #4a5560;
 }
 
-/* Sobre el mismo blanco, el acento de líneas de la sección siguiente nacía
-   cortado: se oculta mientras la franja está visible. */
-.saludo + * :global(#explora) > svg {
-  display: none;
-}
-
 .lienzo {
   position: relative;
   max-width: 1600px;
