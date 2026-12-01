@@ -138,8 +138,9 @@ export function ProductHeroBreadcrumb(props: BreadcrumbProps) {
 }
 
 /**
- * Titular de un solo color. `model` va como última línea; se omite si `lead` o
- * `accent` ya lo dicen, y baja de tamaño cuando es largo.
+ * Titular de un solo color. `model` va como última línea y baja de tamaño cuando
+ * es largo. Se omite si `lead` o `accent` ya lo dicen; si es el modelo el que
+ * contiene a `accent`, se omite `accent`.
  */
 export function ProductHeroHeadline({
   lead,
@@ -157,6 +158,10 @@ export function ProductHeroHeadline({
     .join(" ")
     .toLowerCase();
   const showModel = Boolean(model) && !said.includes(model!.toLowerCase());
+  const repeatsAccent =
+    showModel &&
+    typeof accent === "string" &&
+    model!.toLowerCase().includes(accent.toLowerCase());
 
   return (
     <h2
@@ -166,7 +171,7 @@ export function ProductHeroHeadline({
       )}
     >
       {lead}
-      <span className="block">{accent}</span>
+      {repeatsAccent ? null : <span className="block">{accent}</span>}
       {showModel ? (
         <span
           className={cn(

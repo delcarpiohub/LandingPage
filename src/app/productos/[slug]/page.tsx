@@ -2012,7 +2012,6 @@ export default async function ProductDetailPage({
                       <ProductHeroHeadline
                         lead="Hornos de Secado"
                         accent="Familia DDO / DDOG / DDOH(L)"
-                        model={detail?.model}
                       />
                     ) : null}
                     <ProductHeroHeadline
