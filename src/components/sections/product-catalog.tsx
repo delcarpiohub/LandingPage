@@ -11,7 +11,6 @@ import {
   MagnifyingGlass,
   SquaresFour,
   ListDashes,
-  ArrowRight,
   X,
 } from "@phosphor-icons/react";
 import Image from "next/image";
@@ -347,7 +346,7 @@ export function ProductCatalog() {
   const activeFilterLabel = useMemo(() => {
     if (selectedFilter === ALL_FILTERS) return null;
     return isBrandFilter(selectedFilter)
-      ? `Marca · ${selectedFilter}`
+      ? `Marca: ${selectedFilter}`
       : selectedFilter;
   }, [selectedFilter]);
 
@@ -785,10 +784,6 @@ export function ProductCatalog() {
                                           ? `${prod.detail.brand} ${prod.detail.model}`
                                           : prod.name}
                                       </span>
-                                      <ArrowRight
-                                        size={13}
-                                        className="shrink-0 opacity-0 group-hover:opacity-100 transition-opacity text-[#101820]"
-                                      />
                                     </Link>
                                   ))
                                 ) : (
