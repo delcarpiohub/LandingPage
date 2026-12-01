@@ -1,7 +1,6 @@
 "use client";
 
 import * as React from "react";
-import { ArrowRight } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 interface InteractiveHoverButtonProps
@@ -27,10 +26,9 @@ const InteractiveHoverButton = React.forwardRef<
       </span>
       <span
         aria-hidden="true"
-        className="absolute inset-0 z-20 flex translate-x-10 items-center justify-center gap-2 text-[var(--primary-foreground)] opacity-0 transition-all duration-300 ease-[var(--ease-out)] motion-reduce:transition-none group-hover:translate-x-0 group-hover:opacity-100"
+        className="absolute inset-0 z-20 flex translate-x-10 items-center justify-center text-[var(--primary-foreground)] opacity-0 transition-all duration-300 ease-[var(--ease-out)] motion-reduce:transition-none group-hover:translate-x-0 group-hover:opacity-100"
       >
         <span>{text}</span>
-        <ArrowRight aria-hidden="true" size={16} strokeWidth={2.5} />
       </span>
       <span
         aria-hidden="true"
