@@ -572,3 +572,16 @@ Se completó en `whatsapp-widget.tsx` una función que había quedado a medias e
 **Cifras.** Christofer confirma que son reales: 31 años, 20+ marcas, 400+ equipos, 200+ proyectos, 100 % de clientes satisfechos, menos de 48 h y 6+ faenas activas.
 
 **Segunda tanda (2026-12-01).** Christofer autoriza los pendientes. Sin cambios visuales: se corrige el error de hidratación de la portada con movimiento reducido y se borran 12 archivos sin uso (`who-we-are-section`, `quote-section`, `about-mission-tabs`, `service-matrix`, `process-timeline`, `contact-form`, `home-product-feed` con `product-skeleton` y `use-infinite-scroll`, `mac-os-dock` y su demo, `brand-mesh-gradient`). `tour-scene-gallery` y `tour-scene-navigation` se conservan: `docs/design/TOUR_LABORATORIO_OCULTAR_SPEC.md` pide no borrarlos. Titulares de fichas, textos de reemplazo y cambios visuales restantes se muestran antes de aplicarse.
+
+## 26. Limpieza UI, flechas, titulares y animaciones (2026-12-01)
+
+Christofer aprueba la vista previa y las recomendaciones. Implementa Claude Code a su pedido. Donde contradiga una sección anterior, manda esto.
+
+- **Flechas.** Sin flecha en "Ver todos los productos", "Ver todos los servicios", "Ver producto", "Conocer la industria", "Ver analizador" ni al pasar el cursor sobre las listas de equipos del menú, la ficha y el catálogo. Se mantienen en carruseles, paginación, listas desplegables y botones que solo tienen ícono.
+- **Bordes laterales.** Sin borde en la página 404 y la de error. En el comparador, los avisos usan un filete inferior, sin fondo ni borde lateral.
+- **Titulares de fichas.** 54 fichas dejan el titular por defecto "Analizador Automático" y usan dos líneas propias en `HERO_LABELS_BY_SLUG`, tomadas de su nombre y descripción.
+- **Textos.** Se reemplazan "sin esfuerzo" e "Impulsa la separación". Los usos técnicos de "transforma" e "impulsa" quedan.
+- **Menú Productos.** Sin la etiqueta "Catálogo de productos"; "Producto destacado" queda.
+- **Puntos medios.** Se quitan de botones, avisos y etiquetas de interfaz (comparador, filtro por marca, enlace de detector). Los datos y textos de ficha quedan igual.
+- **Animaciones al desplazarse.** Sin animación de entrada. `Reveal` anima solo en `/proyectos` y `/contacto`; la sección de marcas se muestra quieta. El carrusel, la barra de avance y el desplazamiento del plano de laboratorios se mantienen.
+- **Sin cambios:** pie de página, páginas legales, `/proyectos` y `/contacto` (salvo el menú, que es común a todo el sitio).
