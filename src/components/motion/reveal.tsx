@@ -1,8 +1,12 @@
 "use client";
 
 import { motion } from "motion/react";
+import { usePathname } from "next/navigation";
 import { type ReactNode } from "react";
 import { usePrefersReducedMotion } from "@/lib/use-prefers-reduced-motion";
+
+/** Páginas que conservan la animación de entrada (DESIGN.md §26). */
+const ANIMATED_ROUTES = ["/proyectos", "/contacto"];
 
 export function Reveal({
   children,
@@ -13,9 +17,13 @@ export function Reveal({
   className?: string;
   delay?: number;
 }) {
+  const pathname = usePathname();
   const reduceMotion = usePrefersReducedMotion();
+  const animates =
+    !reduceMotion &&
+    ANIMATED_ROUTES.some((route) => pathname.startsWith(route));
 
-  if (reduceMotion) {
+  if (!animates) {
     return <div className={className}>{children}</div>;
   }
 
