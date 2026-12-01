@@ -579,7 +579,7 @@ Christofer aprueba la vista previa y las recomendaciones. Implementa Claude Code
 
 - **Flechas.** Sin flecha en "Ver todos los productos", "Ver todos los servicios", "Ver producto", "Conocer la industria", "Ver analizador" ni al pasar el cursor sobre las listas de equipos del menú, la ficha y el catálogo. Se mantienen en carruseles, paginación, listas desplegables y botones que solo tienen ícono.
 - **Bordes laterales.** Sin borde en la página 404 y la de error. En el comparador, los avisos usan un filete inferior, sin fondo ni borde lateral.
-- **Titulares de fichas.** 54 fichas dejan el titular por defecto "Analizador Automático" y usan dos líneas propias en `HERO_LABELS_BY_SLUG`, tomadas de su nombre y descripción.
+- **Titulares de fichas.** 54 fichas dejan el titular por defecto "Analizador Automático" y usan dos líneas propias en `HERO_LABELS_BY_SLUG`, tomadas de su nombre y descripción. Los titulares con palabras de 13 letras o más usan 44 px entre 1024 y 1279 px; con 16 o más, 50 px desde 1280 px.
 - **Textos.** Se reemplazan "sin esfuerzo" e "Impulsa la separación". Los usos técnicos de "transforma" e "impulsa" quedan.
 - **Menú Productos.** Sin la etiqueta "Catálogo de productos"; "Producto destacado" queda.
 - **Puntos medios.** Se quitan de botones, avisos y etiquetas de interfaz (comparador, filtro por marca, enlace de detector). Los datos y textos de ficha quedan igual.
