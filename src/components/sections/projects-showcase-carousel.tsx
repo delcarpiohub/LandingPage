@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { Reveal } from "@/components/motion/reveal";
+import { cn } from "@/lib/utils";
 
 const projects = [
   {
@@ -47,34 +48,58 @@ export function ProjectsShowcaseCarousel() {
           </Reveal>
         </div>
 
-        {/* 3-Card Grid matching Screenshot 1 & 2 */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8 items-stretch max-w-[1240px] mx-auto">
-          {projects.map((project, index) => (
-            <Reveal key={index} delay={index * 0.08}>
-              <article className="flex flex-col h-full bg-white border border-slate-200 hover:border-slate-300 transition-colors duration-300 overflow-hidden group text-left">
-                {/* Card Image Wrapper */}
-                <div className="relative w-full h-[210px] sm:h-[230px] overflow-hidden bg-slate-100">
-                  <Image
-                    src={project.image}
-                    alt={project.title}
-                    fill
-                    sizes="(max-width: 768px) 100vw, 33vw"
-                    className="object-cover object-center group-hover:scale-105 transition-transform duration-500"
-                  />
-                </div>
+        {/* Desde 768 px: una foto principal y dos secundarias. */}
+        <div className="mx-auto grid max-w-[1240px] grid-cols-1 gap-y-10 text-left md:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)] md:grid-rows-[auto_1fr] md:gap-x-12 md:gap-y-7">
+          {projects.map((project, index) => {
+            const isMain = index === 0;
+            return (
+              <Reveal
+                key={project.title}
+                delay={index * 0.08}
+                className={cn(
+                  isMain && "md:row-span-2",
+                  index === 2 && "md:border-t md:border-[#4A5560]/15 md:pt-7",
+                )}
+              >
+                <article
+                  className={cn(
+                    "group flex flex-col gap-5",
+                    !isMain && "md:flex-row md:items-start",
+                  )}
+                >
+                  <div
+                    className={cn(
+                      "relative h-[210px] w-full overflow-hidden bg-slate-100 sm:h-[230px]",
+                      isMain
+                        ? "md:h-[430px]"
+                        : "md:h-[150px] md:w-[42%] md:shrink-0",
+                    )}
+                  >
+                    <Image
+                      src={project.image}
+                      alt={project.title}
+                      fill
+                      sizes={
+                        isMain
+                          ? "(max-width: 768px) 100vw, 60vw"
+                          : "(max-width: 768px) 100vw, 20vw"
+                      }
+                      className="object-cover object-center transition-transform duration-500 group-hover:scale-105"
+                    />
+                  </div>
 
-                {/* Card Content */}
-                <div className="p-6 sm:p-7 flex flex-col flex-1 text-left bg-white">
-                  <h3 className="font-display font-bold text-lg sm:text-[20px] text-[#101820] leading-snug mb-3 group-hover:text-[#D6532B] transition-colors">
-                    {project.title}
-                  </h3>
-                  <p className="font-sans text-xs sm:text-sm text-[#707E83] leading-relaxed mt-auto">
-                    {project.meta}
-                  </p>
-                </div>
-              </article>
-            </Reveal>
-          ))}
+                  <div>
+                    <h3 className="mb-3 font-display text-lg font-bold leading-snug text-[#101820] transition-colors group-hover:text-[#D6532B] sm:text-[20px]">
+                      {project.title}
+                    </h3>
+                    <p className="font-sans text-xs leading-relaxed text-[#707E83] sm:text-sm">
+                      {project.meta}
+                    </p>
+                  </div>
+                </article>
+              </Reveal>
+            );
+          })}
         </div>
 
       </div>
