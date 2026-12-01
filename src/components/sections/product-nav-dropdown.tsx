@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowRight, CaretDown } from "@phosphor-icons/react";
+import { CaretDown } from "@phosphor-icons/react";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -191,7 +191,6 @@ export function ProductNavDropdown({
               className="mt-1 flex min-h-11 items-center justify-between rounded-[2px] px-3 text-sm font-semibold text-white transition-colors hover:bg-white/[0.06] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#D6532B]"
             >
               <span>Ver todos los productos</span>
-              <ArrowRight size={16} weight="bold" aria-hidden="true" />
             </Link>
 
             <div className="mt-1 divide-y divide-white/10 border-y border-white/10">
@@ -274,10 +273,7 @@ export function ProductNavDropdown({
           <div className="grid min-h-[27rem] grid-cols-[minmax(0,0.9fr)_minmax(0,2fr)_minmax(0,0.9fr)] p-8 xl:p-10">
             <section className="flex min-w-0 flex-col justify-between border-r border-[#E4E7EA] pr-8 xl:pr-10">
               <div>
-                <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-[#D6532B]">
-                  Catálogo de productos
-                </p>
-                <p className="mt-5 max-w-[17ch] font-display text-[clamp(1.5rem,2vw,2rem)] font-semibold leading-[1.08] tracking-[-0.035em] text-[#101820]">
+                <p className="max-w-[17ch] font-display text-[clamp(1.5rem,2vw,2rem)] font-semibold leading-[1.08] tracking-[-0.035em] text-[#101820]">
                   Equipamiento para análisis, medición y control.
                 </p>
               </div>
@@ -287,12 +283,6 @@ export function ProductNavDropdown({
                 className="group mt-8 inline-flex min-h-11 w-fit items-center gap-2 rounded-[4px] text-sm font-semibold text-[#101820] transition-colors hover:text-[#D6532B] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#D6532B]"
               >
                 Ver todos los productos
-                <ArrowRight
-                  size={16}
-                  weight="bold"
-                  aria-hidden="true"
-                  className="transition-transform duration-200 group-hover:translate-x-1 motion-reduce:transition-none"
-                />
               </Link>
             </section>
 
@@ -359,12 +349,6 @@ export function ProductNavDropdown({
                 </span>
                 <span className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-[#56616C] transition-colors group-hover:text-[#B84A28]">
                   Ver producto
-                  <ArrowRight
-                    size={16}
-                    weight="bold"
-                    aria-hidden="true"
-                    className="transition-transform duration-200 group-hover:translate-x-1 motion-reduce:transition-none"
-                  />
                 </span>
               </Link>
             </aside>
