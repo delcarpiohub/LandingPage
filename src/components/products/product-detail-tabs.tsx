@@ -3203,7 +3203,7 @@ export function ProductDetailTabs({
                   <h3 className="text-xs font-mono font-bold uppercase tracking-[0.16em] text-[#4A5560] mb-4">
                     Características Destacadas
                   </h3>
-                  <div className="grid gap-3 sm:grid-cols-2">
+                  <div className="grid gap-x-8 sm:grid-cols-2">
                     {(slug === "thermo-icap-tqs" ||
                       slug === "thermo-icap-tqe" ||
                       slug === "thermo-icap-pro-radial" ||
@@ -5277,7 +5277,7 @@ function SpecCell({ label, value }: { label: string; value: string }) {
 
 function BulletItem({ text }: { text: string }) {
   return (
-    <div className="flex items-start p-3 border border-[#D4DFDC] bg-white rounded-[4px]">
+    <div className="flex items-start border-t border-[#D4DFDC] py-3">
       <p className="text-[13px] leading-relaxed text-[#4A5560]">{text}</p>
     </div>
   );
