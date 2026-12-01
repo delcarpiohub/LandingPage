@@ -549,3 +549,13 @@ Se completó en `whatsapp-widget.tsx` una función que había quedado a medias e
 **Fuera de alcance.** Sin nieve; sin cambios en video de portada, cifras, textos existentes, footer, favicon ni correos.
 
 **Retiro.** Pasada la fecha no se ve nada; `src/components/seasonal/`, `public/navidad/` y sus usos en `navigation.tsx`, `page.tsx`, `metrics-section.tsx` y `contact-cta.tsx` pueden eliminarse.
+
+## 25. Limpieza UI, primeras decisiones (2026-12-01)
+
+**Origen.** Auditoría pedida por Christofer con una lista de patrones prohibidos. Lo no indicado aquí sigue pendiente de su aprobación.
+
+**Páginas de detalle de servicio, eliminadas.** `/servicios/[slug]` (4 páginas) se retira a pedido de Christofer. Sus rutas redirigen con 301 a `/servicios` desde `src/proxy.ts`, salen del sitemap y del buscador global, que sigue listando los servicios de `coreServices`. El texto de `services` queda en `src/content/site.ts`. No reconstruir las páginas. Implementa Claude Code a su pedido.
+
+**Se mantiene sin cambios (excepciones a la lista).** La página `/contacto` y la sección "Qué incluye un proyecto completo" de `/proyectos`, con sus cuatro tarjetas con ícono.
+
+**Testimonios.** Christofer confirma que son datos reales.
