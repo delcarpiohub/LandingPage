@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowRight, CaretDown } from "@phosphor-icons/react";
+import { CaretDown } from "@phosphor-icons/react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useId, useRef } from "react";
@@ -243,7 +243,6 @@ export function NavDropdown({
                 className="flex min-h-11 items-center justify-between rounded-[2px] px-3 text-sm font-semibold text-white transition-colors hover:bg-white/[0.06] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#D6532B]"
               >
                 <span>Ver todos los servicios</span>
-                <ArrowRight size={16} weight="bold" aria-hidden="true" />
               </Link>
               <ul className="mt-1 divide-y divide-white/10 border-y border-white/10">
                 {items.map((item) => (
@@ -278,12 +277,6 @@ export function NavDropdown({
                   className="group inline-flex min-h-11 items-center gap-2 rounded-[4px] text-sm font-semibold text-[#4F5964] transition-colors hover:text-[#B84A28] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D6532B]"
                 >
                   Ver todos los servicios
-                  <ArrowRight
-                    size={16}
-                    weight="bold"
-                    aria-hidden="true"
-                    className="transition-transform duration-200 group-hover:translate-x-1 motion-reduce:transition-none"
-                  />
                 </Link>
               </div>
               <ul className="grid grid-cols-2">
