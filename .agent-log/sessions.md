@@ -6570,3 +6570,10 @@ animation-iteration-count: 1 !important; ... } }`) cubre cualquier animación CS
 
 - Aclaración de Christofer: el cambio de color era solo para `/contacto`. El resto vuelve a las luces doradas (`guirnalda-luces.webp` restaurada).
 - Verificado en 1440 y 390 px, por carga directa y navegando por el menú; `tsc`, `eslint` y build limpios. Sin push.
+
+## 2026-12-01 — Claude Code — franja "Felices Fiestas" sobre fondo blanco (`exp/navidad`)
+
+- Pedido de Christofer: el fondo de la franja no calzaba con la página. Causa: `#F5F5F5` contra el blanco de "Sectores que atendemos".
+- Franja en blanco, sombra de apoyo en regalo y piña (16–18 px más de aire abajo) y acento de líneas de "Sectores que atendemos" oculto solo mientras la franja está visible. `DESIGN.md` §24.
+- Verificado: 390, 768, 1024, 1440 y 1905 px sin scroll horizontal ni errores de página; el acento reaparece el 26-12; build de producción.
+- Sin push.
