@@ -20,7 +20,6 @@ import {
   ProductHeroBreadcrumb,
   ProductHeroDescription,
   ProductHeroHeadline,
-  ProductHeroKicker,
   ProductHeroPrimaryAction,
 } from "@/components/products/product-hero";
 import { CompatibleAnalyzersSection } from "@/components/products/compatible-analyzers-section";
@@ -1932,7 +1931,7 @@ export default async function ProductDetailPage({
       : galleryImages;
 
   return (
-    <div className="min-h-dvh bg-[#F4F4F4]/70 text-[#101820]">
+    <div data-sin-resplandor className="min-h-dvh bg-[#F4F4F4]/70 text-[#101820]">
       <Navigation />
       <ProductQuickRail />
 
@@ -2009,19 +2008,18 @@ export default async function ProductDetailPage({
                       category={product.category}
                       model={detail?.model ?? product.name}
                     />
-                    <ProductHeroKicker>
-                      {detail?.model ?? product.name}
-                    </ProductHeroKicker>
                     {product.slug === "decent-hornos-secado" ? (
                       <ProductHeroHeadline
                         lead="Hornos de Secado"
                         accent="Familia DDO / DDOG / DDOH(L)"
+                        model={detail?.model}
                       />
                     ) : null}
                     <ProductHeroHeadline
                       className={
                         product.slug === "decent-hornos-secado" && "hidden"
                       }
+                      model={detail?.model ?? product.name}
                       lead={HERO_LABELS_BY_SLUG[product.slug ?? ""]
                         ? HERO_LABELS_BY_SLUG[product.slug ?? ""][0]
                         : isMilestonePage
@@ -2317,7 +2315,7 @@ export default async function ProductDetailPage({
                       {availabilityNotice ? (
                         <aside
                           aria-label={availabilityNotice.title}
-                          className="max-w-md border-l-4 border-[#D6532B] bg-[#F7F9F8] px-5 py-4"
+                          className="max-w-md border-y border-[#D4DFDC] py-4"
                         >
                           <p className="text-[12px] font-extrabold uppercase tracking-[0.14em] text-[#D6532B]">
                             {availabilityNotice.title}
@@ -2496,7 +2494,7 @@ export default async function ProductDetailPage({
           <section className="bg-white border-t border-[#D4DFDC] py-14 md:py-20">
             <div className="mx-auto max-w-[1600px] px-4 sm:px-6 lg:px-10">
               <Reveal>
-                <div className="bg-white border-y border-r border-l-4 border-[#D4DFDC] border-l-[#D6532B] rounded-r-[4px] p-6 md:py-8 md:px-10 flex flex-col md:flex-row items-center justify-between gap-8 max-w-5xl mx-auto shadow-sm">
+                <div className="border-y border-[#D4DFDC] py-6 md:py-8 flex flex-col md:flex-row items-center justify-between gap-8 max-w-5xl mx-auto">
                   <div className="flex flex-col justify-start w-full">
                     <h3 className="text-lg font-bold text-[#101820] tracking-tight">
                       {usesSpanishTechnicalSheet
@@ -2554,14 +2552,8 @@ export default async function ProductDetailPage({
           <section className="bg-white border-t border-[#D4DFDC] py-10 md:py-14">
             <div className="mx-auto max-w-[1600px] px-4 sm:px-6 lg:px-10">
               <Reveal>
-                <div className="bg-[#F8FAFB] border border-[#D4DFDC] border-l-4 border-l-[#4A5560] rounded-r-[4px] p-6 md:py-8 md:px-10 flex flex-col md:flex-row items-center justify-between gap-8 max-w-5xl mx-auto shadow-sm">
+                <div className="border-y border-[#D4DFDC] py-6 md:py-8 flex flex-col md:flex-row items-center justify-between gap-8 max-w-5xl mx-auto">
                   <div className="flex flex-col justify-start">
-                    <div className="inline-flex items-center gap-2 mb-1">
-                      <span className="inline-block w-2 h-2 rounded-full bg-[#D6532B] animate-pulse" />
-                      <span className="text-[11px] font-mono font-bold uppercase tracking-[0.16em] text-[#707E83]">
-                        Ficha Técnica en Preparación
-                      </span>
-                    </div>
                     <h3 className="text-base sm:text-lg font-bold text-[#101820] tracking-tight">
                       Documentación técnica para {product.name}
                     </h3>
