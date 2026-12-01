@@ -14,7 +14,6 @@ import {
   ProductHeroBreadcrumb,
   ProductHeroDescription,
   ProductHeroHeadline,
-  ProductHeroKicker,
   ProductHeroPrimaryAction,
 } from "@/components/products/product-hero";
 import {
@@ -147,10 +146,6 @@ export default function Page() {
           // Área táctil de 44 px también con el zoom 0.9, sin mover el texto.
           linkClassName="min-w-[49px] px-2.5 -mx-2.5 lg:py-4 lg:-my-4"
         />
-        <ProductHeroKicker>
-          {/*  : el "·" no puede quedar al comienzo de una línea. */}
-          {`${ethosFamily.brand} · ${category}`}
-        </ProductHeroKicker>
         <ProductHeroHeadline
           lead={ethosFamily.brand}
           accent={ethosFamily.model}
