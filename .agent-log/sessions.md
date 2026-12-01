@@ -6592,3 +6592,10 @@ animation-iteration-count: 1 !important; ... } }`) cubre cualquier animación CS
 - Verificado: `tsc`, build, Playwright en 390/768/1024/1440 sin scroll horizontal. Lint: 2 errores y 1 aviso que ya existían. Con movimiento reducido hay avisos de hidratación en componentes animados (visto en portada y Restek).
 - Hallazgo previo sin corregir: 54 fichas usan "Analizador Automático" como titular por defecto, también equipos que no lo son (p. ej. `thermo-trace-1600-series`).
 - Pendiente de aprobación: palabras "transforma", "sin esfuerzo", "impulsa"; animaciones de entrada; bordes laterales fuera de fichas; flechas de menús; puntos medios; componentes sin uso. Sin push.
+
+## 2026-12-01 — Claude Code — segunda tanda autorizada (`exp/navidad`)
+
+- Corregido el error React #418 de la portada con movimiento reducido: `lab-photos.tsx` y `team-highlight-banner.tsx` usan `usePrefersReducedMotion`.
+- Borrados 12 archivos sin uso (lista en `DESIGN.md` §25). Se conservan `tour-scene-gallery` y `tour-scene-navigation` por `TOUR_LABORATORIO_OCULTAR_SPEC.md`. `framer-motion` quedó sin importadores en `src`; no se desinstaló.
+- Verificado: `tsc`, build (210 páginas), script de coherencia de tipo de solicitud y portada en 390/1440 con y sin movimiento reducido, sin errores de consola. Sin push.
+- Propuestos, sin aplicar: 54 titulares de fichas, 2 textos y vista previa de flechas y bordes laterales. Pendiente decidir puntos medios y animaciones de entrada.
