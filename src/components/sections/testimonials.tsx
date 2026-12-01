@@ -37,7 +37,7 @@ export function Testimonials() {
         </div>
 
         <div className="group relative flex w-full flex-col items-center overflow-hidden">
-          <div className="flex w-full overflow-hidden py-2 [--duration:71s] [--gap:1.25rem] [gap:var(--gap)]">
+          <div className="flex w-full overflow-hidden py-2 [--duration:71s] [--gap:2.75rem] [gap:var(--gap)]">
             <div
               className="flex shrink-0 animate-marquee flex-row [gap:var(--gap)] group-focus-within:[animation-play-state:paused] group-hover:[animation-play-state:paused] motion-reduce:animate-none"
               style={isDialogOpen ? { animationPlayState: "paused" } : undefined}
