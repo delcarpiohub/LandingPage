@@ -199,10 +199,7 @@ export function ServiceInquiryCta() {
 
         {/* Columna derecha: información de contacto */}
         <Reveal delay={0.08} className="flex flex-col justify-start text-white">
-          <p className="font-mono text-xs font-bold uppercase tracking-[0.18em] text-[#FBE369]">
-            Atención prioritaria en Chile
-          </p>
-          <h2 className="mt-3 font-display text-xl font-extrabold leading-snug sm:text-2xl lg:text-3xl">
+          <h2 className="font-display text-xl font-extrabold leading-snug sm:text-2xl lg:text-3xl">
             ¿Tiene un problema o requerimiento técnico en su laboratorio?
           </h2>
         </Reveal>
