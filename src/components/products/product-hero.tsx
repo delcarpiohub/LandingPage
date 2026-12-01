@@ -14,6 +14,9 @@ import { cn } from "@/lib/utils";
 /** Hero de las fichas de producto y de las páginas de familia. */
 
 const LONG_MODEL_LENGTH = 16;
+// Una palabra de este largo no cabe en la columna a 54 px.
+const LONG_WORD_LENGTH = 13;
+const VERY_LONG_WORD_LENGTH = 16;
 
 // El banner reutiliza la ilustración de /productos con el mismo hueco central
 // que antes ocupaba la palabra "PRODUCTOS"; el título de cada producto varía
@@ -162,11 +165,17 @@ export function ProductHeroHeadline({
     showModel &&
     typeof accent === "string" &&
     model!.toLowerCase().includes(accent.toLowerCase());
+  const longestWord = Math.max(
+    0,
+    ...said.split(/\s+/).map((word) => word.length),
+  );
 
   return (
     <h2
       className={cn(
         "text-3xl font-black tracking-tight text-[#101820] sm:text-5xl lg:text-[54px] leading-[1.05] uppercase",
+        longestWord >= LONG_WORD_LENGTH && "lg:text-[44px] xl:text-[54px]",
+        longestWord >= VERY_LONG_WORD_LENGTH && "xl:text-[50px]",
         className,
       )}
     >
