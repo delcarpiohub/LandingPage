@@ -154,7 +154,6 @@ export function CatalogMegaMenuDesktop({
               className="inline-flex min-h-12 shrink-0 items-center gap-1.5 text-xs font-semibold text-[#D6532B] hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D6532B]"
             >
               {labels[language].viewSector}
-              <ArrowUpRight size={15} weight="bold" aria-hidden="true" />
             </Link>
           </div>
 
@@ -194,7 +193,6 @@ export function CatalogMegaMenuDesktop({
                       className="group flex min-h-12 items-center justify-between gap-3 py-2 text-sm leading-5 hover:text-[#D6532B] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#D6532B]"
                     >
                       <span>{product.name}</span>
-                      <ArrowUpRight size={15} aria-hidden="true" className="shrink-0 text-[#D6532B] opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100" />
                     </Link>
                   </li>
                 ))}
