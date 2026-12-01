@@ -68,7 +68,7 @@
   animation: pulso 3.2s ease-in-out infinite;
 }
 
-/* Solo en /contacto: las doradas se pierden sobre su fondo claro. */
+/* Contacto y sus formularios: las doradas se pierden sobre su fondo claro. */
 .rojaVerde {
   margin-top: -2px;
 }
