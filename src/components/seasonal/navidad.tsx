@@ -114,9 +114,23 @@ export function GorrosContacto() {
   );
 }
 
+// Páginas de fondo claro, donde las doradas se pierden: contacto y sus
+// formularios. Las páginas legales no entran.
+const RUTAS_ROJO_VERDE = new Set([
+  "/contacto",
+  "/contacto/ventas",
+  "/contacto/proyectos",
+  "/contacto/otras-consultas",
+  "/contacto/cotizar",
+  "/contacto/mantencion",
+  "/contacto/correctivo",
+  "/contacto/diagnostico",
+  "/contacto/capacitacion",
+]);
+
 /** Cuelga del borde inferior de la cabecera. */
 export function GuirnaldaNavidad({ oculta }: { oculta: boolean }) {
-  const rojaVerde = usePathname() === "/contacto";
+  const rojaVerde = RUTAS_ROJO_VERDE.has(usePathname());
   if (!useNavidadVigente()) return null;
 
   return (
