@@ -18,7 +18,7 @@ import {
 
 export default function Home() {
   return (
-    <div className="min-h-dvh bg-transparent">
+    <div data-sin-resplandor className="min-h-dvh bg-transparent">
       <ScrollProgress />
       <Navigation />
       <main id="main-content" className="relative">
