@@ -29,7 +29,7 @@ export function TestimonialCard({
       role={isInteractive ? "button" : undefined}
       tabIndex={isInteractive ? 0 : undefined}
       className={cn(
-        "flex w-[300px] shrink-0 flex-col gap-4 rounded-[4px] border border-[var(--border)] bg-white p-6 text-left shadow-[var(--shadow-card)] sm:w-[320px]",
+        "flex w-[300px] shrink-0 flex-col gap-4 border-t border-[var(--border)] px-2 pt-6 text-left sm:w-[320px]",
         isInteractive &&
           "cursor-pointer transition-colors hover:border-[var(--primary)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--primary)]",
         className,
