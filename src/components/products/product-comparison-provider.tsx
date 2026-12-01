@@ -106,14 +106,14 @@ export function ProductComparisonProvider({ children }: { children: ReactNode })
 
     setSelections((current) => {
       if (current.some((item) => getComparisonSelectionKey(item) === getComparisonSelectionKey(tierSelection))) {
-        setFeedback(`${product.name} · ${tier.label} ya está en la comparación.`);
+        setFeedback(`${product.name}, ${tier.label} ya está en la comparación.`);
         return current;
       }
       if (current.length >= MAX_COMPARISON_PRODUCTS) {
         setFeedback(`Puedes comparar hasta ${MAX_COMPARISON_PRODUCTS} productos o tiers a la vez.`);
         return current;
       }
-      setFeedback(`${product.name} · ${tier.label} se agregó a la comparación.`);
+      setFeedback(`${product.name}, ${tier.label} se agregó a la comparación.`);
       return [...current, tierSelection];
     });
   }, []);
@@ -207,11 +207,11 @@ function ComparisonBar() {
                     className="object-contain p-1"
                   />
                 </div>
-                <span className="min-w-0 flex-1 truncate">{product.tierLabel ? `${product.name} · ${product.tierLabel}` : product.name}</span>
+                <span className="min-w-0 flex-1 truncate">{product.tierLabel ? `${product.name}, ${product.tierLabel}` : product.name}</span>
                 <button
                   type="button"
                   onClick={() => remove(product)}
-                  aria-label={`Quitar ${product.tierLabel ? `${product.name} · ${product.tierLabel}` : product.name} de la comparación`}
+                  aria-label={`Quitar ${product.tierLabel ? `${product.name}, ${product.tierLabel}` : product.name} de la comparación`}
                   className="relative grid size-7 shrink-0 place-items-center text-[#4A5560] before:absolute before:-inset-2.5 before:content-[''] hover:text-[#D6532B] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D6532B]"
                 >
                   <X size={15} weight="bold" />
