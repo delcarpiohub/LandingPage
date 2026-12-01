@@ -13,6 +13,8 @@ import { cn } from "@/lib/utils";
 
 /** Hero de las fichas de producto y de las páginas de familia. */
 
+const LONG_MODEL_LENGTH = 16;
+
 // El banner reutiliza la ilustración de /productos con el mismo hueco central
 // que antes ocupaba la palabra "PRODUCTOS"; el título de cada producto varía
 // mucho en largo (39 a 77 caracteres en fullTitle), así que el tamaño de
@@ -135,24 +137,27 @@ export function ProductHeroBreadcrumb(props: BreadcrumbProps) {
   );
 }
 
-export function ProductHeroKicker({ children }: { children: ReactNode }) {
-  return (
-    <p className="mb-3 text-[18px] font-black uppercase tracking-[0.24em] text-[#D6532B] sm:text-[22px]">
-      {children}
-    </p>
-  );
-}
-
-/** Titular en dos tonos: `lead` en tinta y `accent` en terracota. */
+/**
+ * Titular de un solo color. `model` va como última línea; se omite si `lead` o
+ * `accent` ya lo dicen, y baja de tamaño cuando es largo.
+ */
 export function ProductHeroHeadline({
   lead,
   accent,
+  model,
   className,
 }: {
   lead: ReactNode;
   accent: ReactNode;
+  model?: string;
   className?: string | false;
 }) {
+  const said = [lead, accent]
+    .filter((part) => typeof part === "string")
+    .join(" ")
+    .toLowerCase();
+  const showModel = Boolean(model) && !said.includes(model!.toLowerCase());
+
   return (
     <h2
       className={cn(
@@ -161,22 +166,21 @@ export function ProductHeroHeadline({
       )}
     >
       {lead}
-      <span className="block text-[#D6532B]">{accent}</span>
+      <span className="block">{accent}</span>
+      {showModel ? (
+        <span
+          className={cn(
+            "block",
+            model!.length > LONG_MODEL_LENGTH &&
+              "mt-3 text-[0.55em] leading-tight",
+          )}
+        >
+          {model}
+        </span>
+      ) : null}
     </h2>
   );
 }
-
-export function ProductHeroDescription({ children }: { children: ReactNode }) {
-  return (
-    <p className="mt-6 text-[14px] leading-relaxed text-[#4A5560]/95 max-w-md">
-      {children}
-    </p>
-  );
-}
-
-/** Forma y tipografía de los botones del hero. */
-const PRODUCT_HERO_BUTTON_SHAPE =
-  "rounded-full py-5 px-10 text-[12px] font-extrabold uppercase tracking-[0.16em]";
 
 export function ProductHeroPrimaryAction({ href }: { href: string }) {
   return (
