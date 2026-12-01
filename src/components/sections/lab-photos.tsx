@@ -3,16 +3,12 @@
 import { Pause, Play } from "@phosphor-icons/react";
 import Image from "next/image";
 import Link from "next/link";
-import {
-  motion,
-  useReducedMotion,
-  AnimatePresence,
-  useInView,
-} from "motion/react";
+import { motion, AnimatePresence, useInView } from "motion/react";
 import { useEffect, useRef, useState } from "react";
 
 import { brands as representedBrands } from "@/content/brands";
 import { unlockBrandsPage } from "@/lib/brands-gate";
+import { usePrefersReducedMotion } from "@/lib/use-prefers-reduced-motion";
 
 const rotationProducts = [
   {
@@ -38,7 +34,7 @@ const rotationProducts = [
 ];
 
 export function LabPhotos() {
-  const reduceMotion = useReducedMotion();
+  const reduceMotion = usePrefersReducedMotion();
   const [currentIdx, setCurrentIdx] = useState(0);
   const [isAutoplayPaused, setIsAutoplayPaused] = useState(false);
   const [isProductInteracting, setIsProductInteracting] = useState(false);
@@ -95,10 +91,14 @@ export function LabPhotos() {
       <div className="relative z-20 mx-auto flex max-w-[1440px] flex-col justify-center gap-8 md:gap-10 lg:min-h-[720px] lg:gap-12">
         <div className="grid items-center gap-8 md:gap-10 lg:grid-cols-[42%_58%] lg:gap-14">
           <motion.div
-            initial={reduceMotion ? false : { opacity: 0, y: 12 }}
-            whileInView={reduceMotion ? undefined : { opacity: 1, y: 0 }}
+            initial={{ opacity: 0, y: 12 }}
+            whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.35 }}
-            transition={{ duration: 0.7, ease: [0.23, 1, 0.32, 1] }}
+            transition={
+              reduceMotion
+                ? { duration: 0 }
+                : { duration: 0.7, ease: [0.23, 1, 0.32, 1] }
+            }
             className="relative order-1 flex flex-col items-center justify-center lg:justify-center"
             onPointerEnter={() => setIsProductInteracting(true)}
             onPointerLeave={() => setIsProductInteracting(false)}
@@ -119,7 +119,7 @@ export function LabPhotos() {
                 <AnimatePresence mode="wait" initial={false}>
                   <motion.div
                     key={currentIdx}
-                    custom={Boolean(reduceMotion)}
+                    custom={reduceMotion}
                     variants={flipVariants}
                     initial="enter"
                     animate="center"
@@ -184,20 +184,28 @@ export function LabPhotos() {
           <div className="relative z-30 order-2 flex flex-col items-center text-center lg:items-start lg:text-left">
             <motion.h2
               id="represented-brands-title"
-              initial={reduceMotion ? false : { opacity: 0, y: 12 }}
-              whileInView={reduceMotion ? undefined : { opacity: 1, y: 0 }}
+              initial={{ opacity: 0, y: 12 }}
+              whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.45 }}
-              transition={{ duration: 0.72, ease: [0.23, 1, 0.32, 1] }}
+              transition={
+                reduceMotion
+                  ? { duration: 0 }
+                  : { duration: 0.72, ease: [0.23, 1, 0.32, 1] }
+              }
               className="max-w-[620px] font-display text-[34px] font-bold leading-[0.98] text-[#4A5560] sm:text-[40px] md:text-[52px] lg:text-[76px]"
             >
               Todas las marcas que han confiado en nosotros
             </motion.h2>
 
             <motion.div
-              initial={reduceMotion ? false : { opacity: 0, y: 8 }}
-              whileInView={reduceMotion ? undefined : { opacity: 1, y: 0 }}
+              initial={{ opacity: 0, y: 8 }}
+              whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.45 }}
-              transition={{ duration: 0.55, delay: 0.12 }}
+              transition={
+                reduceMotion
+                  ? { duration: 0 }
+                  : { duration: 0.55, delay: 0.12 }
+              }
               className="mt-8 md:mt-10 lg:mt-12"
             >
               <Link
@@ -214,7 +222,7 @@ export function LabPhotos() {
           <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-20 bg-[linear-gradient(90deg,#F5F5F5,rgba(245,245,245,0))] md:w-48" />
           <div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-20 bg-[linear-gradient(270deg,#F5F5F5,rgba(245,245,245,0))] md:w-48" />
           <BrandConveyor
-            isPaused={Boolean(reduceMotion) || !isInView || isAutoplayPaused}
+            isPaused={reduceMotion || !isInView || isAutoplayPaused}
           />
         </div>
       </div>
