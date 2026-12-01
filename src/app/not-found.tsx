@@ -18,7 +18,7 @@ export default function NotFound() {
         className="flex flex-1 items-center px-5 py-16 sm:px-8"
       >
         <div className="mx-auto w-full max-w-[720px]">
-          <div className="border-l-2 border-[#D6532B] pl-4 md:pl-6">
+          <div>
             <p className="text-sm font-semibold uppercase tracking-[0.2em] text-[#707E83]">
               Error 404
             </p>
