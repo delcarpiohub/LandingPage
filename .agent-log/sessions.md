@@ -6605,3 +6605,8 @@ animation-iteration-count: 1 !important; ... } }`) cubre cualquier animación CS
 - Aplicado `DESIGN.md` §26: flechas y bordes decorativos, 54 titulares de ficha, 2 textos, puntos medios de interfaz, etiqueta del menú y animación de entrada (solo queda en `/proyectos` y `/contacto`).
 - Verificado: `tsc`, build (210 páginas), 54 titulares en 390/768/1024/1280/1440 sin desbordes, ninguna ficha publicada con "Analizador Automático", menús sin flechas y 10 rutas sin errores de consola. Lint: 1 error y 3 avisos que ya existían.
 - Sin tocar, fuera de lo mostrado: flecha de "Ver todo {categoría}" (catálogo y ficha) y de "Ver detalles del producto" en vista de lista. `content/productos.ts` parece sin uso. Sin push.
+
+## 2026-12-01 — Claude Code — guirnalda roja y verde en los formularios (`exp/navidad`)
+
+- Pedido de Christofer: en los formularios de `/contacto/[tipo]` las luces doradas se veían blancas. Usan la misma guirnalda que `/contacto` (`DESIGN.md` §24).
+- Verificado: `tsc`, `eslint`, build y color en 390/1440 (9 rutas rojo y verde; legales y resto del sitio doradas). Pidió dejar sin cambios las líneas de modelo y los demás pendientes ofrecidos. Sin push.
