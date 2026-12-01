@@ -6578,3 +6578,9 @@ animation-iteration-count: 1 !important; ... } }`) cubre cualquier animación CS
 - Verificado: 390, 768, 1024, 1440 y 1905 px sin scroll horizontal ni errores de página; el acento reaparece el 26-12; build de producción.
 - Sin push.
 - Ajuste: Christofer pidió mantener el acento de líneas de "Sectores que atendemos"; se restauró. Sin push.
+
+## 2026-12-01 — Claude Code — auditoría UI y retiro del detalle de servicio (`exp/navidad`)
+
+- Auditoría de patrones prohibidos y maqueta en el navegador (sin tocar archivos). Christofer confirma testimonios reales; faltan las cifras de portada y proyectos.
+- Pidió dejar sin cambios `/contacto` y la sección "Qué incluye un proyecto completo", y eliminar `/servicios/[slug]` (`DESIGN.md` §25). Rutas con 301 a `/servicios`, fuera del sitemap y del buscador.
+- Verificado: build, `tsc`, `eslint` en archivos tocados y las 4 redirecciones. El resto de la limpieza espera aprobación. Sin push.
