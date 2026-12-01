@@ -182,6 +182,18 @@ export function ProductHeroHeadline({
   );
 }
 
+export function ProductHeroDescription({ children }: { children: ReactNode }) {
+  return (
+    <p className="mt-6 text-[14px] leading-relaxed text-[#4A5560]/95 max-w-md">
+      {children}
+    </p>
+  );
+}
+
+/** Forma y tipografía de los botones del hero. */
+const PRODUCT_HERO_BUTTON_SHAPE =
+  "rounded-full py-5 px-10 text-[12px] font-extrabold uppercase tracking-[0.16em]";
+
 export function ProductHeroPrimaryAction({ href }: { href: string }) {
   return (
     <Button
