@@ -3522,7 +3522,7 @@ export function ProductDetailTabs({
                           href={detector.href}
                           className="font-semibold text-[#D6532B] underline-offset-4 hover:underline"
                         >
-                          {detector.label} · Ver ficha del detector
+                          {detector.label}: ver ficha del detector
                         </Link>
                       ) : (
                         detector.label
