@@ -35,8 +35,7 @@ export function TeamHighlightBanner() {
 
         <div className="relative z-20 px-6 pt-10 text-white sm:hidden">
           <h2 className="font-display text-[34px] font-semibold leading-[1.06] tracking-[-0.03em] text-balance">
-            Laboratorios completos. Ejecutados en{" "}
-            <span className="text-[#D5542B]">terreno.</span>
+            Ejecutamos laboratorios completos en terreno
           </h2>
 
           <p className="mt-5 max-w-[37ch] text-sm leading-6 text-white/85">
@@ -66,8 +65,7 @@ export function TeamHighlightBanner() {
           <div className="relative z-10 mx-auto flex h-full w-full max-w-[1240px] items-center px-6 md:px-10 lg:px-8">
             <div className="max-w-[410px] text-white">
               <h2 className="font-display text-[34px] font-semibold leading-[1.06] tracking-[-0.03em] text-balance md:text-[42px] lg:text-[46px]">
-                Laboratorios completos. Ejecutados en{" "}
-                <span className="text-[#D5542B]">terreno.</span>
+                Ejecutamos laboratorios completos en terreno
               </h2>
 
               <p className="mt-5 max-w-[37ch] text-sm leading-6 text-white/85 md:text-[15px] md:leading-7">
