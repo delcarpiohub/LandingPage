@@ -55,12 +55,6 @@
   line-height: 1.65;
 }
 
-.linea {
-  width: 250px;
-  height: auto;
-  margin-top: 14px;
-}
-
 .composicion {
   position: relative;
   max-width: 520px;
@@ -146,10 +140,6 @@
 
   .mensaje {
     font-size: 17px;
-  }
-
-  .linea {
-    width: 400px;
   }
 
   .composicion {
