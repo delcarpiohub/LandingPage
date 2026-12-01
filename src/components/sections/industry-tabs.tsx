@@ -11,7 +11,6 @@ type IndustryColumn = {
   href: string;
   posterSrc: string;
   videoSrc: string;
-  accent: string;
 };
 
 // Enlaza directo al catálogo filtrado por la categoría de cada sector. Las
@@ -28,7 +27,6 @@ const industries: IndustryColumn[] = [
     href: `/productos?filtro=${encodeURIComponent("Alimentos")}`,
     posterSrc: "/fotos/industrias/alimentos.jpg",
     videoSrc: "/videos/industrias/alimentos.mp4",
-    accent: "#FBE369",
   },
   {
     title: "Minería",
@@ -36,7 +34,6 @@ const industries: IndustryColumn[] = [
     href: `/productos?filtro=${encodeURIComponent("Minería")}`,
     posterSrc: "/fotos/industrias/mineria.jpg",
     videoSrc: "/videos/industrias/mineria.mp4",
-    accent: "#D6532B",
   },
   {
     title: "Farmacéutica",
@@ -44,7 +41,6 @@ const industries: IndustryColumn[] = [
     href: `/productos?filtro=${encodeURIComponent("Área farmacéutica")}`,
     posterSrc: "/fotos/industrias/farmaceutica.jpg",
     videoSrc: "/videos/industrias/farmaceutica.mp4",
-    accent: "#FFFFFF",
   },
   {
     title: "Ambiente",
@@ -52,7 +48,6 @@ const industries: IndustryColumn[] = [
     href: `/productos?filtro=${encodeURIComponent("Ambiental")}`,
     posterSrc: "/fotos/industrias/ambiente.jpg",
     videoSrc: "/videos/industrias/ambiente.mp4",
-    accent: "#53843A",
   },
   {
     title: "Academia/I+D",
@@ -60,7 +55,6 @@ const industries: IndustryColumn[] = [
     href: `/productos?filtro=${encodeURIComponent("Academia / I+D")}`,
     posterSrc: "/fotos/industrias/academia-id.jpg",
     videoSrc: "/videos/industrias/academia-id.mp4",
-    accent: "#FFFFFF",
   },
 ];
 
@@ -338,11 +332,6 @@ function IndustryCard({
           Ver soluciones
         </Link>
       </div>
-
-      <div
-        className="pointer-events-none absolute bottom-6 right-6 size-2 rounded-full opacity-80"
-        style={{ backgroundColor: industry.accent }}
-      />
     </motion.article>
   );
 }
