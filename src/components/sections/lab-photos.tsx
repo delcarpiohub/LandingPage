@@ -90,15 +90,7 @@ export function LabPhotos() {
 
       <div className="relative z-20 mx-auto flex max-w-[1440px] flex-col justify-center gap-8 md:gap-10 lg:min-h-[720px] lg:gap-12">
         <div className="grid items-center gap-8 md:gap-10 lg:grid-cols-[42%_58%] lg:gap-14">
-          <motion.div
-            initial={{ opacity: 0, y: 12 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.35 }}
-            transition={
-              reduceMotion
-                ? { duration: 0 }
-                : { duration: 0.7, ease: [0.23, 1, 0.32, 1] }
-            }
+          <div
             className="relative order-1 flex flex-col items-center justify-center lg:justify-center"
             onPointerEnter={() => setIsProductInteracting(true)}
             onPointerLeave={() => setIsProductInteracting(false)}
@@ -179,33 +171,17 @@ export function LabPhotos() {
                 ) : null}
               </div>
             </div>
-          </motion.div>
+          </div>
 
           <div className="relative z-30 order-2 flex flex-col items-center text-center lg:items-start lg:text-left">
-            <motion.h2
+            <h2
               id="represented-brands-title"
-              initial={{ opacity: 0, y: 12 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.45 }}
-              transition={
-                reduceMotion
-                  ? { duration: 0 }
-                  : { duration: 0.72, ease: [0.23, 1, 0.32, 1] }
-              }
               className="max-w-[620px] font-display text-[34px] font-bold leading-[0.98] text-[#4A5560] sm:text-[40px] md:text-[52px] lg:text-[76px]"
             >
               Todas las marcas que han confiado en nosotros
-            </motion.h2>
+            </h2>
 
-            <motion.div
-              initial={{ opacity: 0, y: 8 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.45 }}
-              transition={
-                reduceMotion
-                  ? { duration: 0 }
-                  : { duration: 0.55, delay: 0.12 }
-              }
+            <div
               className="mt-8 md:mt-10 lg:mt-12"
             >
               <Link
@@ -214,7 +190,7 @@ export function LabPhotos() {
               >
                 Solicita una Demostracion
               </Link>
-            </motion.div>
+            </div>
           </div>
         </div>
 
