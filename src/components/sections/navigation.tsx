@@ -869,7 +869,7 @@ export function Navigation() {
           </div>
 
           {/* Links (Center): 24-28px entre ítems en tablet (lg, 1024-1279), 32-40px desde 1280px */}
-          <div className="hidden items-center justify-center gap-7 lg:flex xl:gap-10">
+          <div className="hidden items-center justify-center gap-7 lg:flex lg:self-stretch xl:gap-10">
             {currentMenuItems.map((item, i) => {
               if (item.type !== "link") {
                 return null;

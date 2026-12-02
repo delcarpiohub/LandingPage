@@ -24,6 +24,11 @@ export type NavDropdownGroup = {
 const panelTransition =
   "transition-[opacity,transform] duration-200 [transition-timing-function:cubic-bezier(0.23,1,0.32,1)] motion-reduce:transition-none motion-reduce:duration-0";
 
+// Enlaces del panel de escritorio: hover y foco con fondo --background y
+// subrayado; el foco usa anillo interior de 2px (el panel recorta con overflow).
+const DESKTOP_LINK_CLASS =
+  "text-[#4A5560] hover:bg-[var(--background)] hover:underline focus-visible:bg-[var(--background)] focus-visible:underline focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[var(--primary)]";
+
 /**
  * Dropdown de navegación controlado desde afuera (isOpen/onOpenChange), para
  * que un único estado central (ver navigation.tsx) garantice que solo un
@@ -125,7 +130,10 @@ export function NavDropdown({
   return (
     <div
       ref={containerRef}
-      className={cn(isMegaMenu ? "static" : "relative", isMobile && "w-full")}
+      className={cn(
+        isMegaMenu ? "static" : "relative",
+        isMobile ? "w-full" : !isMegaMenu && "flex h-full items-center",
+      )}
     >
       <div
         className={cn(
@@ -195,7 +203,7 @@ export function NavDropdown({
                 isMegaMenu
                   ? "absolute left-1/2 top-full z-50 mt-2 w-[calc(100vw-4rem)] max-w-[78rem] -translate-x-1/2 overflow-hidden rounded-sm border border-[#E5E7EB] bg-white p-0 shadow-[0_12px_30px_rgba(15,23,42,0.10)]"
                   : cn(
-                      "absolute left-0 top-full z-50 mt-7 overflow-hidden rounded-[10px] border border-[#DDE1E5] bg-white shadow-[0_6px_12px_rgba(15,23,42,0.10)]",
+                      "absolute left-0 top-full z-50 overflow-hidden border border-[var(--border)] bg-white shadow-[var(--shadow-card)]",
                       columns === 2 ? "w-[38rem]" : "w-[34rem]",
                     ),
                 isOpen
@@ -266,38 +274,38 @@ export function NavDropdown({
               </ul>
             </div>
           ) : (
-            <div className="p-6">
-              <div className="flex min-h-11 items-center justify-between gap-6 border-b border-[#E4E7EA] pb-4">
-                <p className="font-display text-[18px] font-semibold tracking-[-0.02em] text-[#1F2933]">
+            <div className="px-6 pb-2 pt-4">
+              <div className="flex min-h-11 items-center justify-between gap-6 pb-3">
+                <p className="px-2 font-display text-[15px] font-bold text-[#4A5560]">
                   {label}
                 </p>
                 <Link
                   href={href}
                   onClick={handleNavigation}
-                  className="group inline-flex min-h-11 items-center gap-2 rounded-[4px] text-sm font-semibold text-[#4F5964] transition-colors hover:text-[#B84A28] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D6532B]"
+                  className={cn(DESKTOP_LINK_CLASS, "px-2 font-sans text-sm font-normal underline underline-offset-4")}
                 >
                   Ver todos los servicios
                 </Link>
               </div>
-              <ul className="grid grid-cols-2">
-                {items.map((item, index) => (
+              <ul className="border-t border-[var(--border)]">
+                {items.map((item) => (
                   <li
                     key={item.id}
-                    className={cn(
-                      index % 2 === 1 && "border-l border-[#E4E7EA]",
-                      index > 1 && "border-t border-[#E4E7EA]",
-                    )}
+                    className="border-b border-[var(--border)] last:border-b-0"
                   >
                     <Link
                       href={item.href}
                       onClick={handleNavigation}
-                      className="flex min-h-[7.25rem] flex-col justify-center gap-2 rounded-[4px] px-5 py-4 transition-colors duration-200 hover:bg-[#F3F2EE] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#D6532B]"
+                      className={cn(
+                        DESKTOP_LINK_CLASS,
+                        "group flex min-h-[4.25rem] flex-col justify-center gap-1 px-2 py-3",
+                      )}
                     >
-                      <span className="font-display text-[15px] font-semibold leading-snug text-[#1F2933]">
+                      <span className="font-display text-[15px] font-bold leading-snug text-[#4A5560] group-hover:underline group-focus-visible:underline">
                         {item.label}
                       </span>
                       {item.description && (
-                        <span className="text-[13px] leading-relaxed text-[#59636E]">
+                        <span className="text-[14px] font-normal leading-relaxed text-[#4A5560]">
                           {item.description}
                         </span>
                       )}
