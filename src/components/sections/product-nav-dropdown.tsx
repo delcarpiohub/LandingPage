@@ -7,6 +7,7 @@ import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useId, useRef, useState } from "react";
 
 import type { NavDropdownItem } from "@/components/sections/nav-dropdown";
+import { DESKTOP_PANEL_LINK_CLASS } from "@/components/sections/nav-panel-styles";
 import { cn } from "@/lib/utils";
 
 export type ProductMenuGroup = {
@@ -22,11 +23,6 @@ export type ProductFeaturedItem = {
   image: string;
   imageAlt: string;
 };
-
-// Enlaces del panel de escritorio: hover y foco con fondo --background y
-// subrayado; el foco usa anillo interior de 2px (el panel recorta con overflow).
-const DESKTOP_LINK_CLASS =
-  "text-[#4A5560] hover:bg-[var(--background)] hover:underline focus-visible:bg-[var(--background)] focus-visible:underline focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[var(--primary)]";
 
 const panelTransition =
   "transition-[opacity,transform] duration-200 [transition-timing-function:cubic-bezier(0.23,1,0.32,1)] motion-reduce:transition-none motion-reduce:duration-0";
@@ -285,7 +281,7 @@ export function ProductNavDropdown({
               <Link
                 href="/productos"
                 onClick={handleNavigation}
-                className={cn(DESKTOP_LINK_CLASS, "-ml-2 mt-8 inline-flex min-h-11 w-fit items-center px-2 font-sans text-sm font-normal underline underline-offset-4")}
+                className={cn(DESKTOP_PANEL_LINK_CLASS, "-ml-2 mt-8 inline-flex min-h-11 w-fit items-center px-2 font-sans text-sm font-normal underline underline-offset-4")}
               >
                 Ver todos los productos
               </Link>
@@ -317,7 +313,7 @@ export function ProductNavDropdown({
                         <Link
                           href={item.href}
                           onClick={handleNavigation}
-                          className={cn(DESKTOP_LINK_CLASS, "flex min-h-10 items-center px-3 py-2 font-sans text-[14px] font-normal leading-snug")}
+                          className={cn(DESKTOP_PANEL_LINK_CLASS, "flex min-h-10 items-center px-3 py-2 font-sans text-[14px] font-normal leading-snug")}
                         >
                           {item.label}
                         </Link>
@@ -335,7 +331,7 @@ export function ProductNavDropdown({
               <Link
                 href={featured.href}
                 onClick={handleNavigation}
-                className={cn(DESKTOP_LINK_CLASS, "group mt-5 block")}
+                className={cn(DESKTOP_PANEL_LINK_CLASS, "group mt-5 block")}
               >
                 <span className="relative block aspect-[4/3] overflow-hidden bg-[#ECEDEB]">
                   <Image

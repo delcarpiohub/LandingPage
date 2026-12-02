@@ -5,6 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useId, useRef } from "react";
 
+import { DESKTOP_PANEL_LINK_CLASS } from "@/components/sections/nav-panel-styles";
 import { cn } from "@/lib/utils";
 
 export type NavDropdownItem = {
@@ -23,11 +24,6 @@ export type NavDropdownGroup = {
 
 const panelTransition =
   "transition-[opacity,transform] duration-200 [transition-timing-function:cubic-bezier(0.23,1,0.32,1)] motion-reduce:transition-none motion-reduce:duration-0";
-
-// Enlaces del panel de escritorio: hover y foco con fondo --background y
-// subrayado; el foco usa anillo interior de 2px (el panel recorta con overflow).
-const DESKTOP_LINK_CLASS =
-  "text-[#4A5560] hover:bg-[var(--background)] hover:underline focus-visible:bg-[var(--background)] focus-visible:underline focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[var(--primary)]";
 
 /**
  * Dropdown de navegación controlado desde afuera (isOpen/onOpenChange), para
@@ -282,7 +278,7 @@ export function NavDropdown({
                 <Link
                   href={href}
                   onClick={handleNavigation}
-                  className={cn(DESKTOP_LINK_CLASS, "px-2 font-sans text-sm font-normal underline underline-offset-4")}
+                  className={cn(DESKTOP_PANEL_LINK_CLASS, "px-2 font-sans text-sm font-normal underline underline-offset-4")}
                 >
                   Ver todos los servicios
                 </Link>
@@ -297,7 +293,7 @@ export function NavDropdown({
                       href={item.href}
                       onClick={handleNavigation}
                       className={cn(
-                        DESKTOP_LINK_CLASS,
+                        DESKTOP_PANEL_LINK_CLASS,
                         "group flex min-h-[4.25rem] flex-col justify-center gap-1 px-2 py-3",
                       )}
                     >
