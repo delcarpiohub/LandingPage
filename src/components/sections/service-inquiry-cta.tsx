@@ -1,7 +1,12 @@
 "use client";
 
 import { zodResolver } from "@hookform/resolvers/zod";
-import { WarningCircle, CheckCircle } from "@phosphor-icons/react";
+import {
+  PaperPlaneTilt,
+  WarningCircle,
+  CheckCircle,
+} from "@phosphor-icons/react";
+import Image from "next/image";
 import { useRef, useState } from "react";
 import { useForm, type UseFormRegisterReturn } from "react-hook-form";
 import { PrivacyConsentField } from "@/components/forms/privacy-consent-field";
@@ -14,13 +19,13 @@ import { contactSchema, type ContactFormData } from "@/lib/contact-schema";
 import { company } from "@/content/site";
 import { cn } from "@/lib/utils";
 
-// Formulario de contacto de /servicios: texto y datos directos a la izquierda,
-// formulario a la derecha (ver DESIGN.md sección 27).
+// Formulario de contacto de /servicios: formulario a la izquierda, título,
+// texto y datos directos a la derecha, sobre fondo oscuro con foto.
 // Reutiliza contactSchema/api/contacto ya existentes; tipoConsulta queda fijo
 // en "soporte-tecnico" porque este banner es general, no ligado a una
 // tarjeta de servicio específica (a diferencia de los forms de /contacto/[tipo]).
 const LINK_CLASS =
-  "underline underline-offset-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#4A5560]";
+  "underline underline-offset-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white";
 
 export function ServiceInquiryCta() {
   const [isLoading, setIsLoading] = useState(false);
@@ -80,10 +85,123 @@ export function ServiceInquiryCta() {
   }
 
   return (
-    <section className="bg-[var(--background)] py-16 text-[#4A5560] md:py-20">
-      <div className="mx-auto grid max-w-7xl gap-12 px-6 lg:grid-cols-12 lg:items-start lg:gap-16 lg:px-10">
-        <div className="lg:col-span-5">
-          <h2 className="font-display text-xl font-bold leading-snug sm:text-2xl lg:text-3xl">
+    <section className="relative overflow-hidden bg-[#4A5560] py-16 md:py-20">
+      <Image
+        src="/fotos/servicios-cta-laboratorio.jpg"
+        alt=""
+        aria-hidden="true"
+        fill
+        sizes="100vw"
+        className="object-cover object-center"
+      />
+      {/* Sombra pronunciada: asegura contraste AA para el texto blanco sobre la foto */}
+      <div className="pointer-events-none absolute inset-0 bg-[#4A5560]/90" />
+      <div className="pointer-events-none absolute inset-0 bg-black/20" />
+
+      <div className="relative z-10 mx-auto grid max-w-7xl gap-12 px-6 lg:grid-cols-2 lg:items-start lg:gap-16 lg:px-10">
+        {/* Columna izquierda: formulario */}
+        <div>
+          {isSuccess ? (
+            <div className="flex flex-col items-start gap-3 rounded-[8px] bg-white/95 p-8">
+              <CheckCircle size={40} weight="fill" className="text-[#53843A]" />
+              <p className="font-display text-xl font-extrabold text-[#4A5560]">
+                Consulta enviada.
+              </p>
+              <p className="text-sm text-[#4A5560]/70">
+                Recibirá respuesta en máximo 1 día hábil.
+              </p>
+            </div>
+          ) : (
+            <form
+              onSubmit={handleSubmit(onSubmit)}
+              className="grid gap-6"
+              noValidate
+            >
+              <div className="grid gap-6 sm:grid-cols-2">
+                <FormField
+                  id="servicios-cta-nombre"
+                  placeholder="Nombre completo*"
+                  autoComplete="name"
+                  registration={register("nombre")}
+                  error={errors.nombre?.message}
+                />
+                <FormField
+                  id="servicios-cta-empresa"
+                  placeholder="Empresa*"
+                  autoComplete="organization"
+                  registration={register("empresa")}
+                  error={errors.empresa?.message}
+                />
+              </div>
+
+              <div className="grid gap-6 sm:grid-cols-2">
+                <FormField
+                  id="servicios-cta-correo"
+                  type="email"
+                  placeholder="Correo electrónico*"
+                  autoComplete="email"
+                  registration={register("correo")}
+                  error={errors.correo?.message}
+                />
+                <FormField
+                  id="servicios-cta-telefono"
+                  type="tel"
+                  placeholder="Teléfono*"
+                  autoComplete="tel"
+                  registration={register("telefono")}
+                  error={errors.telefono?.message}
+                />
+              </div>
+
+              <FormField
+                id="servicios-cta-mensaje"
+                as="textarea"
+                placeholder="Mensaje"
+                registration={register("mensaje")}
+                error={errors.mensaje?.message}
+              />
+
+              <PrivacyConsentField
+                id="servicios-cta-privacidad"
+                registration={register("consentimientoPrivacidad")}
+                error={errors.consentimientoPrivacidad?.message}
+                tone="dark"
+              />
+
+              {isError && (
+                <p className="text-sm font-semibold text-red-300">
+                  Hubo un error al enviar. Intenta de nuevo o escríbenos a{" "}
+                  <a href={`mailto:${company.email}`} className="underline">
+                    {company.email}
+                  </a>
+                  .
+                </p>
+              )}
+
+              <TurnstileWidget
+                ref={turnstileRef}
+                onVerify={setTurnstileToken}
+                onExpire={() => setTurnstileToken(null)}
+                theme="dark"
+              />
+
+              <div className="mt-2 border-t border-white/15 pt-6">
+                <button
+                  type="submit"
+                  disabled={isLoading || !turnstileToken}
+                  className="inline-flex items-center gap-3 rounded-full bg-white px-8 py-3.5 text-sm font-bold uppercase tracking-wider text-[#4A5560] transition-colors duration-200 hover:bg-white/90 disabled:opacity-60 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                >
+                  {isLoading ? "Enviando..." : "Enviar"}
+                  {!isLoading && <PaperPlaneTilt size={16} weight="bold" />}
+                </button>
+              </div>
+            </form>
+          )}
+        </div>
+
+        {/* Columna derecha: información de contacto */}
+        <div className="flex flex-col justify-start text-white">
+          <h2 className="font-display text-xl font-extrabold leading-snug sm:text-2xl lg:text-3xl">
             ¿Tiene un problema o requerimiento técnico en su laboratorio?
           </h2>
           <p className="mt-4 text-base leading-relaxed">
@@ -120,103 +238,6 @@ export function ServiceInquiryCta() {
             </li>
           </ul>
         </div>
-
-        <div className="lg:col-span-7">
-          {isSuccess ? (
-            <div className="flex flex-col items-start gap-3">
-              <CheckCircle size={40} weight="fill" className="text-[#53843A]" />
-              <p className="font-display text-xl font-bold">
-                Consulta enviada.
-              </p>
-              <p className="text-base">
-                Recibirá respuesta en máximo 1 día hábil.
-              </p>
-            </div>
-          ) : (
-            <form
-              onSubmit={handleSubmit(onSubmit)}
-              className="grid gap-6"
-              noValidate
-            >
-              <div className="grid gap-6 lg:grid-cols-2">
-                <FormField
-                  id="servicios-cta-nombre"
-                  label="Nombre completo*"
-                  autoComplete="name"
-                  registration={register("nombre")}
-                  error={errors.nombre?.message}
-                />
-                <FormField
-                  id="servicios-cta-empresa"
-                  label="Empresa*"
-                  autoComplete="organization"
-                  registration={register("empresa")}
-                  error={errors.empresa?.message}
-                />
-              </div>
-
-              <div className="grid gap-6 lg:grid-cols-2">
-                <FormField
-                  id="servicios-cta-correo"
-                  type="email"
-                  label="Correo electrónico*"
-                  autoComplete="email"
-                  registration={register("correo")}
-                  error={errors.correo?.message}
-                />
-                <FormField
-                  id="servicios-cta-telefono"
-                  type="tel"
-                  label="Teléfono*"
-                  autoComplete="tel"
-                  registration={register("telefono")}
-                  error={errors.telefono?.message}
-                />
-              </div>
-
-              <FormField
-                id="servicios-cta-mensaje"
-                as="textarea"
-                label="Mensaje"
-                registration={register("mensaje")}
-                error={errors.mensaje?.message}
-              />
-
-              <PrivacyConsentField
-                id="servicios-cta-privacidad"
-                registration={register("consentimientoPrivacidad")}
-                error={errors.consentimientoPrivacidad?.message}
-              />
-
-              {isError && (
-                <p className="text-sm font-semibold text-red-700">
-                  Hubo un error al enviar. Intenta de nuevo o escríbenos a{" "}
-                  <a href={`mailto:${company.email}`} className="underline">
-                    {company.email}
-                  </a>
-                  .
-                </p>
-              )}
-
-              <TurnstileWidget
-                ref={turnstileRef}
-                onVerify={setTurnstileToken}
-                onExpire={() => setTurnstileToken(null)}
-                theme="light"
-              />
-
-              <div>
-                <button
-                  type="submit"
-                  disabled={isLoading || !turnstileToken}
-                  className="inline-flex h-12 items-center rounded-[2px] bg-[#D6532B] px-8 text-base font-semibold text-white transition-colors duration-200 hover:bg-[#B8431E] disabled:opacity-60 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#4A5560]"
-                >
-                  {isLoading ? "Enviando..." : "Enviar"}
-                </button>
-              </div>
-            </form>
-          )}
-        </div>
       </div>
     </section>
   );
@@ -224,7 +245,7 @@ export function ServiceInquiryCta() {
 
 function FormField({
   id,
-  label,
+  placeholder,
   registration,
   error,
   type = "text",
@@ -232,7 +253,7 @@ function FormField({
   autoComplete,
 }: {
   id: string;
-  label: string;
+  placeholder: string;
   registration: UseFormRegisterReturn;
   error?: string;
   type?: string;
@@ -241,30 +262,32 @@ function FormField({
 }) {
   const errorId = `${id}-error`;
   const sharedClassName =
-    "w-full border border-[#707E83] bg-white px-3 text-base text-[#4A5560] focus-visible:border-[#4A5560] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#4A5560]";
+    "w-full border-0 border-b border-white/30 bg-transparent pb-3 text-white placeholder:text-white/50 focus:border-[#D6532B] focus:outline-none transition-colors";
 
   return (
     <div className="grid gap-2">
-      <label htmlFor={id} className="text-sm font-semibold">
-        {label}
+      <label htmlFor={id} className="sr-only">
+        {placeholder.replace("*", "")}
       </label>
       {as === "textarea" ? (
         <textarea
           id={id}
-          rows={5}
+          rows={4}
+          placeholder={placeholder}
           aria-invalid={Boolean(error)}
           aria-describedby={error ? errorId : undefined}
-          className={cn(sharedClassName, "resize-none py-3")}
+          className={cn(sharedClassName, "resize-none")}
           {...registration}
         />
       ) : (
         <input
           id={id}
           type={type}
+          placeholder={placeholder}
           autoComplete={autoComplete}
           aria-invalid={Boolean(error)}
           aria-describedby={error ? errorId : undefined}
-          className={cn(sharedClassName, "h-12")}
+          className={sharedClassName}
           {...registration}
         />
       )}
@@ -272,7 +295,7 @@ function FormField({
         <span
           id={errorId}
           role="alert"
-          className="flex items-center gap-1.5 text-xs font-semibold text-red-700"
+          className="flex items-center gap-1.5 text-xs font-semibold text-red-300"
         >
           <WarningCircle size={13} weight="bold" />
           {error}
