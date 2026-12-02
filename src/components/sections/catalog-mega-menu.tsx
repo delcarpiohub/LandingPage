@@ -7,6 +7,7 @@ import { createPortal } from "react-dom";
 import { useEffect, useId, useRef, useState } from "react";
 
 import { useMegaMenuScopes } from "@/components/sections/mega-menu-context";
+import { DESKTOP_PANEL_LINK_CLASS } from "@/components/sections/nav-panel-styles";
 import type { MegaMenuCategory, MegaMenuProduct } from "@/content/mega-menu-data";
 
 type Language = "es" | "en" | "pt";
@@ -125,9 +126,9 @@ export function CatalogMegaMenuDesktop({
           ref={panelRef}
           role="region"
           aria-label={`${labels[language].explore}: ${industryLabels[scope.id] ?? scope.label}`}
-          className="fixed inset-x-3 top-[124px] z-[1001] mx-auto max-w-[1320px] border border-[#707E83]/15 bg-white text-[#4A5560] shadow-[0_24px_64px_rgba(16,24,32,0.14)] xl:inset-x-8"
+          className="fixed inset-x-3 top-[124px] z-[1001] mx-auto max-w-[1320px] border border-[var(--border)] bg-white text-[#4A5560] shadow-[var(--shadow-card)] xl:inset-x-8"
         >
-          <div className="flex min-w-0 items-center justify-between gap-5 border-b border-[#707E83]/15 px-7">
+          <div className="flex min-w-0 items-center justify-between gap-5 border-b border-[var(--border)] px-7">
             <div role="group" aria-label={`${industryLabels[scope.id] ?? scope.label}: categorías`} className="flex min-w-0 items-center gap-6 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
               {scope.categories.map((item) => (
                 <button
@@ -138,10 +139,10 @@ export function CatalogMegaMenuDesktop({
                     setCategoryName(item.name);
                     setBrandName(item.brands[0]?.name ?? "");
                   }}
-                  className={`min-h-12 shrink-0 border-b-2 text-left text-sm font-medium transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#D6532B] ${
+                  className={`min-h-12 shrink-0 border-b-2 text-left font-display text-sm font-bold text-[#4A5560] decoration-1 underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#D6532B] ${
                     item.name === category.name
-                      ? "border-[#D6532B] text-[#D6532B]"
-                      : "border-transparent text-[#4A5560] hover:text-[#D6532B]"
+                      ? "border-[#D6532B]"
+                      : "border-transparent"
                   }`}
                 >
                   {item.name}
@@ -151,7 +152,7 @@ export function CatalogMegaMenuDesktop({
             <Link
               href={scope.href}
               onClick={() => onOpenChange(false)}
-              className="inline-flex min-h-12 shrink-0 items-center gap-1.5 text-xs font-semibold text-[#D6532B] hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D6532B]"
+              className={`inline-flex min-h-12 shrink-0 items-center px-2 font-sans text-sm font-normal underline underline-offset-4 ${DESKTOP_PANEL_LINK_CLASS}`}
             >
               {labels[language].viewSector}
             </Link>
@@ -168,10 +169,10 @@ export function CatalogMegaMenuDesktop({
                     onMouseEnter={() => setBrandName(item.name)}
                     onFocus={() => setBrandName(item.name)}
                     onClick={() => setBrandName(item.name)}
-                    className={`flex min-h-12 w-full items-center justify-between gap-3 border-b border-[#707E83]/25 text-left text-sm transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#D6532B] ${
+                    className={`flex min-h-12 w-full items-center justify-between gap-3 px-2 text-left font-sans text-sm text-[#4A5560] hover:bg-[var(--background)] hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#D6532B] ${
                       item.name === brand.name
-                        ? "font-semibold text-[#D6532B]"
-                        : "text-[#4A5560] hover:text-[#D6532B]"
+                        ? "border-b-2 border-[#D6532B] font-semibold"
+                        : "border-b border-[var(--border)] font-normal"
                     }`}
                   >
                     {item.name}
@@ -182,15 +183,15 @@ export function CatalogMegaMenuDesktop({
             )}
             <div className="min-h-0 overflow-y-auto">
               {hasMultipleBrands && (
-                <h2 aria-live="polite" className="border-b border-[#707E83]/35 pb-3 text-sm font-semibold text-[#D6532B]">{brand.name}</h2>
+                <h2 aria-live="polite" className="border-b border-[var(--border)] pb-3 font-display text-sm font-bold text-[#4A5560]">{brand.name}</h2>
               )}
               <ul aria-live={hasMultipleBrands ? undefined : "polite"} className={hasMultipleBrands ? "" : "grid grid-cols-2 gap-x-8"}>
                 {brand.products.map((product) => (
-                  <li key={product.id} className="border-b border-[#707E83]/15 last:border-b-0">
+                  <li key={product.id} className="border-b border-[var(--border)] last:border-b-0">
                     <Link
                       href={product.href}
                       onClick={() => onOpenChange(false)}
-                      className="group flex min-h-12 items-center justify-between gap-3 py-2 text-sm leading-5 hover:text-[#D6532B] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#D6532B]"
+                      className={`-mx-2 flex min-h-12 items-center justify-between gap-3 px-2 py-2 font-sans text-sm font-normal leading-5 ${DESKTOP_PANEL_LINK_CLASS}`}
                     >
                       <span>{product.name}</span>
                     </Link>
