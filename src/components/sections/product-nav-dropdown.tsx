@@ -23,6 +23,11 @@ export type ProductFeaturedItem = {
   imageAlt: string;
 };
 
+// Enlaces del panel de escritorio: hover y foco con fondo --background y
+// subrayado; el foco usa anillo interior de 2px (el panel recorta con overflow).
+const DESKTOP_LINK_CLASS =
+  "text-[#4A5560] hover:bg-[var(--background)] hover:underline focus-visible:bg-[var(--background)] focus-visible:underline focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[var(--primary)]";
+
 const panelTransition =
   "transition-[opacity,transform] duration-200 [transition-timing-function:cubic-bezier(0.23,1,0.32,1)] motion-reduce:transition-none motion-reduce:duration-0";
 
@@ -264,23 +269,23 @@ export function ProductNavDropdown({
           inert={!isOpen}
           className={cn(
             panelTransition,
-            "absolute left-1/2 top-full z-50 mt-3 w-[min(calc(100vw-3rem),85rem)] -translate-x-1/2 overflow-hidden rounded-[10px] border border-[#DDE1E5] bg-white shadow-[0_6px_12px_rgba(15,23,42,0.10)]",
+            "absolute left-1/2 top-full z-50 w-[min(calc(100vw-3rem),85rem)] -translate-x-1/2 overflow-hidden border border-[var(--border)] bg-white shadow-[var(--shadow-card)]",
             isOpen
               ? "visible translate-y-0 opacity-100 pointer-events-auto"
               : "invisible -translate-y-2 opacity-0 pointer-events-none",
           )}
         >
           <div className="grid min-h-[27rem] grid-cols-[minmax(0,0.9fr)_minmax(0,2fr)_minmax(0,0.9fr)] p-8 xl:p-10">
-            <section className="flex min-w-0 flex-col justify-between border-r border-[#E4E7EA] pr-8 xl:pr-10">
+            <section className="flex min-w-0 flex-col justify-between border-r border-[var(--border)] pr-8 xl:pr-10">
               <div>
-                <p className="max-w-[17ch] font-display text-[clamp(1.5rem,2vw,2rem)] font-semibold leading-[1.08] tracking-[-0.035em] text-[#101820]">
+                <p className="max-w-[17ch] font-display text-[clamp(1.5rem,2vw,2rem)] font-semibold leading-[1.08] tracking-[-0.035em] text-[#4A5560]">
                   Equipamiento para análisis, medición y control.
                 </p>
               </div>
               <Link
                 href="/productos"
                 onClick={handleNavigation}
-                className="group mt-8 inline-flex min-h-11 w-fit items-center gap-2 rounded-[4px] text-sm font-semibold text-[#101820] transition-colors hover:text-[#D6532B] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#D6532B]"
+                className={cn(DESKTOP_LINK_CLASS, "-ml-2 mt-8 inline-flex min-h-11 w-fit items-center px-2 font-sans text-sm font-normal underline underline-offset-4")}
               >
                 Ver todos los productos
               </Link>
@@ -293,15 +298,15 @@ export function ProductNavDropdown({
                   aria-labelledby={`${panelId}-${group.id}`}
                   className={cn(
                     "min-w-0 px-7 py-1 xl:px-9",
-                    index % 2 === 1 && "border-l border-[#E4E7EA]",
-                    index > 1 && "border-t border-[#E4E7EA] pt-7",
+                    index % 2 === 1 && "border-l border-[var(--border)]",
+                    index > 1 && "border-t border-[var(--border)] pt-7",
                     index < 2 && "pb-7",
                   )}
                 >
                   <div>
                     <p
                       id={`${panelId}-${group.id}`}
-                      className="font-display text-[17px] font-semibold leading-tight tracking-[-0.015em] text-[#1F2933]"
+                      className="px-3 font-display text-[14px] font-bold leading-tight text-[#4A5560]"
                     >
                       {group.label}
                     </p>
@@ -312,7 +317,7 @@ export function ProductNavDropdown({
                         <Link
                           href={item.href}
                           onClick={handleNavigation}
-                          className="flex min-h-10 items-center rounded-[4px] px-3 py-2 text-[14px] font-medium leading-snug text-[#56616C] transition-colors duration-200 hover:bg-[#F3F2EE] hover:text-[#B84A28] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#D6532B]"
+                          className={cn(DESKTOP_LINK_CLASS, "flex min-h-10 items-center px-3 py-2 font-sans text-[14px] font-normal leading-snug")}
                         >
                           {item.label}
                         </Link>
@@ -323,31 +328,31 @@ export function ProductNavDropdown({
               ))}
             </div>
 
-            <aside className="flex min-w-0 flex-col border-l border-[#E4E7EA] pl-8 xl:pl-10">
-              <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-[#69727C]">
+            <aside className="flex min-w-0 flex-col border-l border-[var(--border)] pl-8 xl:pl-10">
+              <p className="text-[13px] font-semibold text-[#4A5560]">
                 Producto destacado
               </p>
               <Link
                 href={featured.href}
                 onClick={handleNavigation}
-                className="group mt-5 block rounded-[6px] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#D6532B]"
+                className={cn(DESKTOP_LINK_CLASS, "group mt-5 block")}
               >
-                <span className="relative block aspect-[4/3] overflow-hidden rounded-[6px] bg-[#ECEDEB]">
+                <span className="relative block aspect-[4/3] overflow-hidden bg-[#ECEDEB]">
                   <Image
                     src={featured.image}
                     alt={featured.imageAlt}
                     fill
                     sizes="(min-width: 1024px) 260px, 0px"
-                    className="object-contain p-6 transition-transform duration-200 group-hover:scale-[1.015] motion-reduce:transition-none"
+                    className="object-contain p-6"
                   />
                 </span>
-                <span className="mt-4 block font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-[#B84A28]">
+                <span className="mt-4 block text-[13px] font-semibold text-[#4A5560]">
                   {featured.eyebrow}
                 </span>
-                <span className="mt-2 block font-display text-[17px] font-semibold leading-snug tracking-[-0.015em] text-[#1F2933] transition-colors group-hover:text-[#B84A28]">
+                <span className="mt-2 block font-display text-[15px] font-bold leading-snug text-[#4A5560]">
                   {featured.name}
                 </span>
-                <span className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-[#56616C] transition-colors group-hover:text-[#B84A28]">
+                <span className="mt-4 inline-flex items-center text-sm font-normal underline underline-offset-4">
                   Ver producto
                 </span>
               </Link>
