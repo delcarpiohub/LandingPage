@@ -25,14 +25,14 @@ export function TeamHighlightBanner() {
         {/* Mobile (<640px): imagen de fondo de toda la sección, texto encima con overlay */}
         <div className="absolute inset-0 z-0 sm:hidden">
           <Image
-            src="/proyectos/hero-planos-laboratorio-sin-titulo-20260922.png"
+            src="/proyectos/hero-planos-laboratorio-oscuro-2172x724.png"
             alt="Plano técnico de mobiliario para laboratorio"
             fill
-            // object-cover con la sección de 34rem de alto (544 px) deja el
-            // plano de 1672x456 a ~1995 px de ancho; con "100vw" Next pedía
-            // solo ~1200 px y el navegador lo agrandaba de más.
-            sizes="(max-width: 639px) 2000px, 100vw"
+            // object-cover con la sección de 34rem (544 px) de alto pinta el
+            // plano de 2172x724 a ~1632 px de ancho; "100vw" pedía solo ~1200.
+            sizes="(max-width: 639px) 1650px, 100vw"
             className="object-cover object-right"
+            loading="lazy"
           />
         </div>
 
