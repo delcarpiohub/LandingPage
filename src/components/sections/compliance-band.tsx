@@ -60,13 +60,13 @@ export function ComplianceBand() {
         <div className="grid grid-cols-1 items-end gap-3 sm:gap-6 lg:grid-cols-12 lg:gap-8">
           
           {/* 1. LEFT SIDE: documento técnico en móvil/tablet; figura original solo en desktop */}
-          <div className="flex w-full items-end justify-center lg:col-span-5 lg:justify-start">
+          <div className="flex w-full items-end justify-center max-sm:hidden lg:col-span-5 lg:justify-start">
             <div className="relative aspect-[3/2] w-full max-w-[560px] overflow-hidden border border-[#D4DFDC] bg-[#F4F4F4] lg:hidden">
               <Image
                 src="/fotos/diagnostico-laboratorio-tecnica.jpg"
                 alt="Especialista de laboratorio verificando un sistema HPLC durante un diagnóstico técnico"
                 fill
-                priority
+                loading="lazy"
                 sizes="(max-width: 1023px) 100vw, 560px"
                 className="object-cover object-center"
               />
@@ -88,7 +88,7 @@ export function ComplianceBand() {
           </div>
 
           {/* 2. RIGHT SIDE: Text Container */}
-          <div className="flex w-full flex-col justify-center gap-5 self-center pb-2 pt-3 text-left sm:pb-4 lg:col-span-7 lg:pb-8 lg:pt-2">
+          <div className="flex w-full flex-col justify-center gap-5 self-center pb-2 pt-3 text-left max-sm:pt-0 sm:pb-4 lg:col-span-7 lg:pb-8 lg:pt-2">
             <Reveal>
               {/* Heading */}
               <h2 className="font-display text-2xl sm:text-3xl lg:text-[34px] font-black leading-[1.15] tracking-tight text-[#101820] uppercase">
