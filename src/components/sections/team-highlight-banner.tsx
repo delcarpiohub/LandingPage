@@ -28,7 +28,10 @@ export function TeamHighlightBanner() {
             src="/proyectos/hero-planos-laboratorio-sin-titulo-20260922.png"
             alt="Plano técnico de mobiliario para laboratorio"
             fill
-            sizes="100vw"
+            // object-cover con la sección de 34rem de alto (544 px) deja el
+            // plano de 1672x456 a ~1995 px de ancho; con "100vw" Next pedía
+            // solo ~1200 px y el navegador lo agrandaba de más.
+            sizes="(max-width: 639px) 2000px, 100vw"
             className="object-cover object-right"
           />
         </div>
