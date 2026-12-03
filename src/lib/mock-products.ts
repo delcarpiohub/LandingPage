@@ -12224,7 +12224,7 @@ export const mockProducts: Product[] = [
           leftParameter: "Uso previsto",
           leftValue: "Aplicaciones de espectrometría de masa con cromatografía iónica (IC) y cromatografía líquida (LC)",
           rightParameter: "Integración de referencia",
-          rightValue: "Las imágenes con un sistema de cromatografía iónica existente y con Vanquish muestran solo ejemplos de integración IC-MS y LC-MS",
+          rightValue: "La imagen con Vanquish muestra solo un ejemplo de integración LC-MS",
         },
       ],
       detailBlocks: [
@@ -12254,13 +12254,6 @@ export const mockProducts: Product[] = [
         },
       ],
       descriptionImages: [
-        {
-          src: "/productos/thermo-isq-ec/integracion-dionex-integrion.png",
-          alt: "ISQ EC conectado a un sistema de cromatografía iónica existente como ejemplo de integración IC-MS",
-          title: "Referencia de integración IC-MS",
-          caption:
-            "La imagen ilustra el ISQ EC conectado a un sistema de cromatografía iónica existente. Es una referencia de integración con cromatografía iónica; no presenta ese sistema como producto incluido ni disponible en esta ficha.",
-        },
         {
           src: "/productos/thermo-isq-ec/integracion-vanquish.png",
           alt: "ISQ EC conectado a un sistema Vanquish como ejemplo de integración LC-MS",

@@ -1922,10 +1922,6 @@ export default async function ProductDetailPage({
                   alt: "Espectrómetro de masa de cuadrupolo simple Thermo Scientific ISQ EC",
                 },
                 {
-                  src: "/productos/thermo-isq-ec/integracion-dionex-integrion.png",
-                  alt: "ISQ EC integrado a un sistema de cromatografía iónica existente como referencia IC-MS",
-                },
-                {
                   src: "/productos/thermo-isq-ec/integracion-vanquish.png",
                   alt: "ISQ EC integrado a Vanquish como referencia LC-MS",
                 },
