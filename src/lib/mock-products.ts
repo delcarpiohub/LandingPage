@@ -12727,7 +12727,7 @@ export const mockProducts: Product[] = [
       "Controlador integrado para mezclar y dosificar hasta tres solventes",
       "Extracción automatizada de matrices sólidas y semisólidas",
     ],
-    imageUrl: "/productos/thermo-dionex-ase-350/ase-350-sistema-completo.png",
+    imageUrl: "/productos/thermo-dionex-ase-350/ase-350-solo.png",
     tags: [
       "Thermo Scientific",
       "Dionex",
