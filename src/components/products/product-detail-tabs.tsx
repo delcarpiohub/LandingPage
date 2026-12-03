@@ -55,12 +55,6 @@ const EXTRA_SPEC_BLOCK_SLUGS = new Set([
   "hanon-sh520",
   "hanon-sox406",
   "hanon-sox606",
-  "infitek-bep-m300f",
-  "infitek-cod-analyzer",
-  "infitek-don-h-series",
-  "infitek-mca-series",
-  "infitek-ph-b100bd",
-  "infitek-usc-m-series",
 ]);
 
 // Slugs con bloque propio de "Caracteristicas Destacadas" hardcodeado (fuera
@@ -72,13 +66,6 @@ const FEATURED_BLOCK_SLUGS = new Set([
   "thermo-icap-pro-radial",
   "thermo-icap-pro-xp",
   "thermo-icap-pro-xps",
-  "infitek-mca-series",
-  "infitek-wb-series",
-  "infitek-pr5-series",
-  "infitek-titr-50vc",
-  "infitek-ph-b100bd",
-  "infitek-cod-analyzer",
-  "infitek-bep-m300f",
   "hanon-k1160",
   "hanon-k9860",
   "hanon-k9840",
@@ -91,11 +78,6 @@ const FEATURED_BLOCK_SLUGS = new Set([
   "hanon-k1100f",
   "hanon-sh520",
   "hanon-s402",
-  "infitek-usc-m-series",
-  "infitek-don-h-series",
-  "infitek-lyo60b-series",
-  "infitek-fmh-series",
-  "infitek-fmh-pa-series",
   "sievers-m5310-c-laboratorio",
   "sievers-m5310-c-portatil",
   "sievers-m5310-c-en-linea",
@@ -952,26 +934,6 @@ const ACCESSORIES_BY_SLUG: Record<
         "Módulo opcional para Gallery (98611001) y Gallery Plus (98621001), para medir pH y conductividad en paralelo con los análisis fotométricos. La fuente indica pH aproximado de 2 a 12 y conductividad aproximada de 20 μS/cm a 112 mS/cm; hasta 54 mediciones por hora en Gallery y 67 en Gallery Plus.",
     },
   ],
-  "infitek-wb-series": [
-    {
-      name: "Bandeja perforada con asas",
-      description:
-        "Accesorio metálico perforado incluido en el material proporcionado para el modelo WB-1R2H-7.",
-      image: "/productos/infitek/wb-series/accesorio-1.png",
-    },
-    {
-      name: "Cable de alimentación",
-      description:
-        "Cable de alimentación mostrado en la documentación visual suministrada con el producto.",
-      image: "/productos/infitek/wb-series/accesorio-2.png",
-    },
-    {
-      name: "Juego de aros reductores",
-      description:
-        "Conjunto de aros de distintos diámetros para la cubierta superior del baño de agua.",
-      image: "/productos/infitek/wb-series/accesorio-3.png",
-    },
-  ],
   "sievers-m5310-c-laboratorio": [
     {
       name: "Muestreador Automático Sievers (Autosampler)",
@@ -1410,12 +1372,8 @@ export function ProductDetailTabs({
       "coldblock-pro-series-cbl",
       "coldblock-pro-series-cbm",
       "coldblock-pro-series-cbs",
-      "skalar-serie-san-plus-plus",
       "hanon-f2000",
       "hanon-df06",
-      "infitek-wb-series",
-      "infitek-pr5-series",
-      "infitek-titr-50vc",
       "te-instruments-xplorer-aox-tox",
       "te-instruments-xplorer-tn",
       "te-instruments-vectra",
@@ -1448,8 +1406,6 @@ export function ProductDetailTabs({
       "thermo-vanquish-flex",
       "thermo-isq-em",
       "thermo-isq-ec",
-      "thermo-delta-q-irms",
-      "thermo-tsq-fortis-plus",
       "thermo-tsq-altis-plus",
       "thermo-tsq-quantis-plus",
       "thermo-q-exactive-plus",

@@ -37,7 +37,6 @@ export const catalogCategoryOrder: Record<string, string[]> = {
   // marca, alfabético) y quedan después.
   "Cromatografía": [
     "thermo-dionex-inuvion",
-    "thermo-dionex-integrion",
     "thermo-dionex-ics-6000-hpic",
     "thermo-vanquish-core",
     "thermo-vanquish-flex",
@@ -72,7 +71,6 @@ export const catalogCategoryOrder: Record<string, string[]> = {
     "distek-olera-select",
     "distek-eclipse-5300",
     "distek-opt-diss-410",
-    "infitek-titr-50vc",
     "hanon-k1160",
     "hanon-k9860",
     "hanon-k1100f",
