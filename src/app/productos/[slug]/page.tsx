@@ -1923,7 +1923,7 @@ export default async function ProductDetailPage({
                 },
                 {
                   src: "/productos/thermo-isq-ec/integracion-dionex-integrion.png",
-                  alt: "ISQ EC integrado a Dionex Integrion como referencia IC-MS",
+                  alt: "ISQ EC integrado a un sistema de cromatografía iónica existente como referencia IC-MS",
                 },
                 {
                   src: "/productos/thermo-isq-ec/integracion-vanquish.png",
