@@ -13,7 +13,7 @@ import { TestimonialsMarquee } from "./testimonials-marquee";
 export const metadata: Metadata = {
   title: "Nosotros | Del Carpio Análisis y Asesorías",
   description:
-    "31 años acompañando a laboratorios en Chile con instrumentación analítica, desarrollo de métodos y proyectos integrales.",
+    "33 años acompañando a laboratorios en Chile con instrumentación analítica, desarrollo de métodos y proyectos integrales.",
   alternates: { canonical: "/nosotros" },
 };
 
@@ -76,7 +76,7 @@ export default function NosotrosPage() {
 
               <h1 className="mt-5 text-balance font-display text-[clamp(2.65rem,5.2vw,5.25rem)] font-extrabold leading-[0.96] tracking-[-0.045em]">
                 <span className="text-primary [text-shadow:_0_2px_10px_rgba(0,0,0,0.75)]">
-                  31 años
+                  33 años
                 </span>{" "}
                 acompañando proyectos de laboratorio.
               </h1>
@@ -113,7 +113,7 @@ export default function NosotrosPage() {
                   HISTORIA
                 </h2>
                 <p className="mt-6 text-sm sm:text-[14.5px] leading-relaxed text-ink-dark">
-                  En Del Carpio, llevamos 31 años ayudando a los laboratorios en
+                  En Del Carpio, llevamos 33 años ayudando a los laboratorios en
                   Chile a llevar a cabo sus proyectos, desde simplificar y
                   optimizar la preparación de muestras, hasta el desarrollo y
                   montaje de métodos analíticos complejos para aplicaciones

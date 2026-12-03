@@ -21,7 +21,7 @@ export function ClientsBanner() {
             className="text-balance text-[clamp(2.1rem,4vw,3.4rem)] font-extrabold leading-[1.02] tracking-[-0.035em]"
             id="clients-banner-title"
           >
-            31 años sirviendo a laboratorios de referencia en Chile.
+            33 años sirviendo a laboratorios de referencia en Chile.
           </h2>
           <p className="mt-5 max-w-lg text-sm leading-7 text-white/82 md:text-base md:leading-8">
             Nuestra presencia a lo largo de Chile asegura tiempos de respuesta, eficiencia y cumplimiento

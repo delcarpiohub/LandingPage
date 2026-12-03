@@ -60,7 +60,7 @@ export function Footer() {
             />
           </Link>
           <p className="text-sm leading-7 text-slate-400 font-sans max-w-sm">
-            Más de 30 años entregando soluciones en instrumentación analítica,
+            Más de 33 años entregando soluciones en instrumentación analítica,
             equipamiento científico y soporte especializado para laboratorios e industria.
           </p>
         </div>

@@ -298,7 +298,7 @@ export function ProyectosPageClient() {
                   <div className="mt-12 grid grid-cols-2 gap-4 sm:gap-6">
                     <div className="flex items-center gap-4 rounded-sm bg-white p-5 shadow-[0_8px_30px_rgba(0,0,0,0.04)] border-b-[3px] border-b-[#D6532B]">
                       <span className="text-4xl font-black text-[#D6532B] font-display">
-                        31
+                        33
                       </span>
                       <span className="text-[11px] font-bold uppercase leading-snug text-[#101820] font-display">
                         Años de

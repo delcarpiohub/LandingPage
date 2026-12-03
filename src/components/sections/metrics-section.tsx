@@ -12,7 +12,7 @@ import { RamaCifras } from "@/components/seasonal/navidad-portada";
 const metrics = [
   {
     icon: ClockCounterClockwise,
-    value: "31",
+    value: "33",
     title: "Años de experiencia",
   },
   {
