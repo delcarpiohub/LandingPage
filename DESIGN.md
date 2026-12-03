@@ -487,6 +487,7 @@ Se completó en `whatsapp-widget.tsx` una función que había quedado a medias e
 
 **Tarjeta en el catálogo.** En el listado de `/productos` (tarjetas, contadores y lista lateral por categoría) EASY, UP y LEAN se muestran como una sola tarjeta de familia que abre `/productos/milestone-ethos`. ETHOS X, X 2.0 y XL siguen aparte. Las tres fichas siguen publicadas, en el sitemap y en el buscador global.
 - Título y descripción: `ethosFamily.name` ("Milestone ETHOS", el titular de la página; el `h1` es más largo) y la bajada de la página de familia. Imagen: la que la página declara como representativa (Open Graph, ETHOS UP); su franja superior es una ilustración genérica y no sirve de tarjeta. Una sola fuente: `ethosFamily` en `src/content/milestone-ethos.ts`.
+- Desde el 2026-12-03, a pedido de Christofer, el título visible de esta tarjeta es "Milestone Labstation" (reemplaza lo anterior solo para el título). La página y las rutas no cambian.
 - La familia aparece en toda categoría, marca o búsqueda en que aparecería al menos uno de los tres. En "Destacados" ocupa el lugar del primero de ellos; en orden por nombre se ordena por su propio título.
 - Sin casilla "Comparar": el comparador selecciona productos con especificaciones propias y no admite familias. Los tres modelos se agregan desde sus fichas.
 - El colapso vive en `src/lib/catalog-entries.ts`; `catalog-order.ts` no cambia.

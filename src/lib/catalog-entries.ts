@@ -9,7 +9,8 @@ import type { Product } from "@/lib/mock-products";
 const ethosFamilyEntry: Product = {
   id: ethosFamily.slug,
   slug: ethosFamily.slug,
-  name: ethosFamily.name,
+  // Título solo de esta tarjeta (pedido 2026-12-03); la familia no cambia.
+  name: "Milestone Labstation",
   category: "Preparación de muestras",
   description: ethosFamily.lead,
   features: [],
