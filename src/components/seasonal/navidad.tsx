@@ -115,7 +115,7 @@ export function GorrosContacto() {
 }
 
 // Páginas de fondo claro, donde las doradas se pierden: contacto y sus
-// formularios. Las páginas legales no entran.
+// formularios, y marcas representadas. Las páginas legales no entran.
 const RUTAS_ROJO_VERDE = new Set([
   "/contacto",
   "/contacto/ventas",
@@ -126,6 +126,7 @@ const RUTAS_ROJO_VERDE = new Set([
   "/contacto/correctivo",
   "/contacto/diagnostico",
   "/contacto/capacitacion",
+  "/marcas",
 ]);
 
 /** Cuelga del borde inferior de la cabecera. */

@@ -535,6 +535,8 @@ Se completó en `whatsapp-widget.tsx` una función que había quedado a medias e
 
 **Guirnalda de `/contacto` (pedido de Christofer, 2026-11-30).** Allí las doradas se veían mal sobre el fondo claro. En esa ruta y, desde el 2026-12-01 a pedido de Christofer, en sus formularios (`/contacto/ventas`, `proyectos`, `otras-consultas`, `cotizar`, `mantencion`, `correctivo`, `diagnostico` y `capacitacion`; no en las páginas legales) son ampolletas rojas (`#E5262B`) y verdes (`#1FA23F`) alternadas sobre cable verde (`guirnalda-roja-verde.svg`), de 40 px desde 768 px y 32 px bajo ese ancho. Excepción temporal a la paleta, solo en este adorno.
 
+Desde el 2026-12-03, a pedido de Christofer, `/marcas` usa también esta guirnalda roja y verde.
+
 **Gorros de la ilustración de contacto.** Las dos personas de la franja "Póngase en contacto" de la portada llevan el mismo gorro del logo, superpuesto en SVG sobre `contacto-ayuda-1.png`, que no se modifica.
 
 **Comportamiento.** La guirnalda solo se ve con la página arriba; al bajar se desvanece y sube, para no tapar contenido. El gorro queda siempre. Los menús desplegables se pintan encima. Ningún adorno recibe clics ni foco; las imágenes llevan `alt=""`.
