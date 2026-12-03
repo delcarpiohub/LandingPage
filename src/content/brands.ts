@@ -51,10 +51,10 @@ export const brands: Brand[] = [
   },
   {
     name: "Hanon",
-    logo: "/marcas/marca-hanon.png.webp",
+    logo: "/marcas/hanon-logo-20261203.png",
     website: "https://www.hanonlab.com/",
-    width: 1744,
-    height: 796,
+    width: 812,
+    height: 256,
     scale: 0.86,
   },
   {
