@@ -160,6 +160,8 @@ export interface Product {
   description: string;
   features: string[];
   imageUrl: string;
+  /** Imagen solo para la tarjeta del listado, cuando la de la ficha trae mucho margen. */
+  cardImageUrl?: string;
   detail?: ProductDetail;
   tags?: string[];
   relatedProducts?: string[];
@@ -4570,6 +4572,7 @@ export const mockProducts: Product[] = [
       "Detectores TCD y NDIR dedicados",
     ],
     imageUrl: "/productos/hanon-e500/imagen-1.png",
+    cardImageUrl: "/productos/hanon-e500/imagen-1-recorte.png",
     tags: [
       "hanon",
       "e500",
