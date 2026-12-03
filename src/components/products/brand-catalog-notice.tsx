@@ -16,12 +16,10 @@ export const FULL_CATALOG_BRANDS: string[] = [
   "Hyperpurex",
   "Restek",
   "Trace Elemental",
-  "Infitek",
   "Analytika",
   "Coldblock",
   "EuroVector",
   "PSA",
-  "Skalar",
 ];
 
 type BrandCatalogNoticeProps = {

@@ -142,14 +142,14 @@ export const catalogProductPriority: Record<string, number> = {
  * Thermo Scientific primero y Milestone segundo siempre, sin importar su
  * cantidad de fichas; el resto de las marcas ordenadas por cantidad de
  * fichas PUBLICADAS (status !== "borrador") de más a menos, y en empate
- * alfabético. Nombres exactos de Product.detail.brand (13 marcas distintas
+ * alfabético. Nombres exactos de Product.detail.brand (marcas distintas
  * en el catálogo publicado hoy, sin variantes de capitalización).
  *
  * Conteo de fichas publicadas al generar esta lista (ver también el reporte
  * de la tarea con el detalle completo):
- * Thermo Scientific 34, Decent 24, Hanon 15, Milestone 13, Infitek 12,
+ * Thermo Scientific 34, Decent 24, Hanon 15, Milestone 13,
  * Distek 11, Trace Elemental 10, Hyperpurex 8, Sievers 6, Restek 5,
- * Skalar 5 (empate con Restek, resuelto alfabéticamente), ColdBlock 3,
+ * ColdBlock 3,
  * NCS Germany 2 (agregada 2026-11-17), EuroVector 1 y PEAK Instruments 1
  * (agregada 2026-11-17; empate con EuroVector, resuelto alfabéticamente).
  */
@@ -158,13 +158,11 @@ export const catalogBrandOrder: string[] = [
   "Milestone",
   "Decent",
   "Hanon",
-  "Infitek",
   "Distek",
   "Trace Elemental",
   "Hyperpurex",
   "Sievers",
   "Restek",
-  "Skalar",
   "ColdBlock",
   "NCS Germany",
   "EuroVector",

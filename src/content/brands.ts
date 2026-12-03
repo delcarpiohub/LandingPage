@@ -102,13 +102,6 @@ export const brands: Brand[] = [
     scale: 0.86,
   },
   {
-    name: "Skalar",
-    logo: "/marcas/marca-skalar.png.webp",
-    website: "https://www.skalar.com/",
-    width: 393,
-    height: 98,
-  },
-  {
     name: "Thermo",
     logo: "/marcas/marca-thermo.png.webp",
     website: "https://www.thermofisher.com/",
