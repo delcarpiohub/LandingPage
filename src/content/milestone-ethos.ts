@@ -12,26 +12,39 @@ export const ETHOS_FAMILY_PATH = "/productos/milestone-ethos";
 export const ETHOS_COMPATIBILITY_NOTE =
   "La compatibilidad de rotores y accesorios entre modelos se confirma al cotizar.";
 
-const NOT_STATED = "No indicado en ficha";
-
 /** `summary`: línea de cada modelo; origen en DESIGN.md sección 23. */
 export const ethosModels = [
   {
     slug: "milestone-ethos-easy",
     name: "ETHOS EASY",
     image: "/productos/milestone-ethos-easy/imagen-1-sin-fondo.webp",
+    heroImage: {
+      src: "/productos/milestone-ethos-easy/ethos-easy.png",
+      width: 338,
+      height: 326,
+    },
     summary: "Tecnología de rotor avanzada",
   },
   {
     slug: "milestone-ethos-up",
     name: "ETHOS UP",
     image: "/productos/milestone-ethos-up/imagen-1-sin-fondo.webp",
+    heroImage: {
+      src: "/productos/milestone-ethos-up/ethos-up.png",
+      width: 438,
+      height: 326,
+    },
     summary: "Cámara SafeVIEW y conexión a balanza",
   },
   {
     slug: "milestone-ethos-lean",
     name: "ETHOS LEAN",
     image: "/productos/milestone-ethos-lean/imagen-1-sin-fondo.webp",
+    heroImage: {
+      src: "/productos/milestone-ethos-lean/ethos-lean.png",
+      width: 354,
+      height: 312,
+    },
     summary: "Digestión por microondas compacta",
   },
 ] as const;
@@ -58,8 +71,6 @@ export const ethosFamily = {
 /** `values` sigue el orden de `ethosModels`: EASY, UP, LEAN. */
 export const ethosComparisonRows: ReadonlyArray<{
   label: string;
-  /** Rótulo del dato bajo cada foto del hero; sin él, la fila no sale ahí. */
-  heroLabel?: string;
   values: readonly [string, string, string];
 }> = [
   {
@@ -68,7 +79,6 @@ export const ethosComparisonRows: ReadonlyArray<{
   },
   {
     label: "Pantalla del terminal",
-    heroLabel: "Pantalla",
     values: ['5"', '6,5"', '5"'],
   },
   { label: "Biblioteca de aplicaciones", values: ["Sí", "Sí", "Sí"] },
@@ -79,15 +89,6 @@ export const ethosComparisonRows: ReadonlyArray<{
   { label: "Cámara SafeVIEW", values: ["No", "Sí", "No"] },
   { label: "Conexión a balanza", values: ["No", "Sí", "No"] },
 ];
-
-/** Datos de un modelo bajo su foto; se omiten los que su ficha no indica. */
-export function ethosHeroFacts(modelIndex: number): string[] {
-  return ethosComparisonRows.flatMap(({ heroLabel, values }) =>
-    heroLabel && values[modelIndex] !== NOT_STATED
-      ? [`${heroLabel} ${values[modelIndex]}`]
-      : [],
-  );
-}
 
 type EthosAccessory = {
   name: string;

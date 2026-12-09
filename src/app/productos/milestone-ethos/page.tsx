@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 
-import { Reveal } from "@/components/motion/reveal";
 import {
   ProductContactCta,
   productContactHref,
@@ -23,7 +22,6 @@ import {
   ethosCommonAccessory,
   ethosComparisonRows,
   ethosFamily,
-  ethosHeroFacts,
   ethosLeanRotors,
   ethosLeanWorkflows,
   ethosModels,
@@ -64,57 +62,45 @@ const headCell =
 
 const COMPARISON_ID = "ethos-comparativa";
 
-/** Bloque de imagen del hero: un enlace por modelo a su ficha. */
+/** Los tres equipos del hero: cada uno enlaza a su ficha. */
 function ModelCards() {
   return (
     <ul
       aria-label="Modelos"
-      className="divide-y divide-[var(--border)] sm:grid sm:grid-cols-3 sm:divide-x sm:divide-y-0"
+      className="mx-auto grid w-full max-w-[1240px] gap-12 md:grid-cols-3 md:items-end md:gap-6 lg:gap-10"
     >
-      {ethosModels.map((model, index) => (
-        <li
-          key={model.slug}
-          className="py-5 first:pt-0 last:pb-0 sm:px-2 sm:py-0"
-        >
+      {ethosModels.map((model) => (
+        <li key={model.slug} className="min-w-0">
           <Link
             href={`/productos/${model.slug}`}
             aria-labelledby={`${model.slug}-nombre`}
-            aria-describedby={`${model.slug}-linea ${model.slug}-datos`}
-            className="group grid h-full grid-cols-[7rem_minmax(0,1fr)] items-center gap-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#D6532B] sm:flex sm:flex-col sm:items-stretch sm:text-center"
+            aria-describedby={`${model.slug}-linea`}
+            className="group flex cursor-pointer flex-col items-center text-center focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#D6532B]"
           >
-            {/* 4:3 es la proporción de la foto más ancha (UP): así los tres
-                equipos quedan a la misma altura en cualquier ancho. */}
-            <div className="relative h-28 sm:aspect-[4/3] sm:h-auto">
+            {/* Misma altura de imagen en cada columna: las bases coinciden. */}
+            <div className="flex w-full items-end justify-center">
               <Image
-                src={model.image}
-                alt={`Sistema de digestión por microondas Milestone ${model.name}`}
-                fill
-                sizes="(min-width: 1280px) 17vw, (min-width: 640px) 33vw, 112px"
-                className="object-contain object-bottom"
+                src={model.heroImage.src}
+                width={model.heroImage.width}
+                height={model.heroImage.height}
+                alt={`Milestone ${model.name} — sistema de digestión por microondas`}
+                // Anchos holgados: se pide siempre el archivo completo.
+                sizes="(min-width: 768px) 700px, 80vw"
+                className="h-auto w-4/5 origin-bottom transition-transform duration-200 ease-out motion-safe:group-hover:-translate-y-1.5 motion-safe:group-hover:scale-[1.04] motion-safe:group-focus-visible:-translate-y-1.5 motion-safe:group-focus-visible:scale-[1.04] md:h-40 md:w-auto lg:h-[210px] xl:h-72"
               />
             </div>
-            <div className="min-w-0">
-              <h3
-                id={`${model.slug}-nombre`}
-                className="font-display text-xl font-bold text-[#4A5560] underline decoration-[#D6532B] decoration-2 underline-offset-[6px] group-hover:text-[#D6532B] xl:text-2xl"
-              >
-                {model.name}
-              </h3>
-              <p
-                id={`${model.slug}-linea`}
-                className="mt-2 text-sm leading-6 text-[#4A5560] sm:mx-auto sm:min-h-12 sm:max-w-[26ch]"
-              >
-                {model.summary}
-              </p>
-              <ul
-                id={`${model.slug}-datos`}
-                className="mt-3 space-y-1 border-t border-[var(--border)] pt-3 text-[13px] font-semibold leading-5 text-[#4A5560]"
-              >
-                {ethosHeroFacts(index).map((fact) => (
-                  <li key={fact}>{fact}</li>
-                ))}
-              </ul>
-            </div>
+            <h3
+              id={`${model.slug}-nombre`}
+              className="mt-5 font-display text-xl font-bold text-[#4A5560] underline decoration-[#D6532B] decoration-2 underline-offset-[6px] group-hover:text-[#D6532B] xl:text-2xl"
+            >
+              {model.name}
+            </h3>
+            <p
+              id={`${model.slug}-linea`}
+              className="mt-2 min-h-12 max-w-[26ch] text-sm leading-6 text-[#4A5560]"
+            >
+              {model.summary}
+            </p>
           </Link>
         </li>
       ))}
@@ -132,12 +118,12 @@ export default function Page() {
     >
       <ProductHero
         watermark={ethosFamily.brand}
-        // Tres fotos no caben en media pantalla antes de 1280 px.
-        columnsFrom="xl"
+        // Los equipos van a todo el ancho, bajo el texto.
+        columnsFrom="apilado"
         media={
-          <Reveal delay={0.08} className="relative z-10 min-w-0">
+          <div className="relative z-10 min-w-0">
             <ModelCards />
-          </Reveal>
+          </div>
         }
       >
         <ProductHeroBreadcrumb

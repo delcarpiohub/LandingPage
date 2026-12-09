@@ -83,10 +83,12 @@ export function ProductHeroBanner({
   );
 }
 
-// Punto desde el que texto e imagen van lado a lado (1024 o 1280 px).
+// Punto desde el que texto e imagen van lado a lado (1024 o 1280 px). Con
+// "apilado" la imagen queda siempre debajo, a todo el ancho.
 const HERO_COLUMNS = {
   lg: { grid: "lg:grid-cols-2 lg:items-center", indent: "lg:pl-16" },
   xl: { grid: "xl:grid-cols-2 xl:items-center", indent: "xl:pl-16" },
+  apilado: { grid: "", indent: "lg:pl-16" },
 };
 
 /**
