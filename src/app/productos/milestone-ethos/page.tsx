@@ -67,40 +67,29 @@ function ModelCards() {
   return (
     <ul
       aria-label="Modelos"
-      className="mx-auto grid w-full max-w-[1240px] gap-12 md:grid-cols-3 md:items-end md:gap-6 lg:gap-10"
+      className="grid grid-cols-3 items-end gap-3 md:flex md:gap-6"
     >
       {ethosModels.map((model) => (
-        <li key={model.slug} className="min-w-0">
+        <li
+          key={model.slug}
+          className="min-w-0 md:basis-0"
+          // Desde 768 px el ancho sigue la proporción: misma altura los tres.
+          style={{ flexGrow: model.heroImage.width / model.heroImage.height }}
+        >
           <Link
             href={`/productos/${model.slug}`}
-            aria-labelledby={`${model.slug}-nombre`}
-            aria-describedby={`${model.slug}-linea`}
-            className="group flex cursor-pointer flex-col items-center text-center focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#D6532B]"
+            aria-label={`Ver ficha de Milestone ${model.name}`}
+            className="group flex min-h-11 cursor-pointer items-end focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#D6532B]"
           >
-            {/* Misma altura de imagen en cada columna: las bases coinciden. */}
-            <div className="flex w-full items-end justify-center">
-              <Image
-                src={model.heroImage.src}
-                width={model.heroImage.width}
-                height={model.heroImage.height}
-                alt={`Milestone ${model.name} — sistema de digestión por microondas`}
-                // Anchos holgados: se pide siempre el archivo completo.
-                sizes="(min-width: 768px) 700px, 80vw"
-                className="h-auto w-4/5 origin-bottom transition-transform duration-200 ease-out motion-safe:group-hover:-translate-y-1.5 motion-safe:group-hover:scale-[1.04] motion-safe:group-focus-visible:-translate-y-1.5 motion-safe:group-focus-visible:scale-[1.04] md:h-40 md:w-auto lg:h-[210px] xl:h-72"
-              />
-            </div>
-            <h3
-              id={`${model.slug}-nombre`}
-              className="mt-5 font-display text-xl font-bold text-[#4A5560] underline decoration-[#D6532B] decoration-2 underline-offset-[6px] group-hover:text-[#D6532B] xl:text-2xl"
-            >
-              {model.name}
-            </h3>
-            <p
-              id={`${model.slug}-linea`}
-              className="mt-2 min-h-12 max-w-[26ch] text-sm leading-6 text-[#4A5560]"
-            >
-              {model.summary}
-            </p>
+            <Image
+              src={model.heroImage.src}
+              width={model.heroImage.width}
+              height={model.heroImage.height}
+              alt={`Milestone ${model.name} — sistema de digestión por microondas`}
+              // Anchos holgados: se pide siempre el archivo completo.
+              sizes="700px"
+              className="h-auto w-full origin-bottom transition-transform duration-200 ease-out motion-safe:group-hover:-translate-y-1.5 motion-safe:group-hover:scale-[1.04] motion-safe:group-focus-visible:-translate-y-1.5 motion-safe:group-focus-visible:scale-[1.04]"
+            />
           </Link>
         </li>
       ))}
@@ -117,9 +106,6 @@ export default function Page() {
       banner={<ProductHeroBanner title={ethosFamily.title} />}
     >
       <ProductHero
-        watermark={ethosFamily.brand}
-        // Los equipos van a todo el ancho, bajo el texto.
-        columnsFrom="apilado"
         media={
           <div className="relative z-10 min-w-0">
             <ModelCards />

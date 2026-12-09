@@ -83,18 +83,17 @@ export function ProductHeroBanner({
   );
 }
 
-// Punto desde el que texto e imagen van lado a lado (1024 o 1280 px). Con
-// "apilado" la imagen queda siempre debajo, a todo el ancho.
+// Punto desde el que texto e imagen van lado a lado (1024 o 1280 px).
 const HERO_COLUMNS = {
   lg: { grid: "lg:grid-cols-2 lg:items-center", indent: "lg:pl-16" },
   xl: { grid: "xl:grid-cols-2 xl:items-center", indent: "xl:pl-16" },
-  apilado: { grid: "", indent: "lg:pl-16" },
 };
 
 /**
  * Sección clara en dos columnas desde `columnsFrom` (apilada bajo ese ancho):
  * `children` es la columna de texto y `media` la columna derecha completa.
- * `watermark` es el rótulo decorativo de marca detrás del contenido.
+ * `watermark` es el rótulo decorativo de marca detrás del contenido; sin él no
+ * se dibuja.
  */
 export function ProductHero({
   watermark,
@@ -102,7 +101,7 @@ export function ProductHero({
   media,
   columnsFrom = "lg",
 }: {
-  watermark: string;
+  watermark?: string;
   children: ReactNode;
   media: ReactNode;
   columnsFrom?: keyof typeof HERO_COLUMNS;
@@ -112,11 +111,13 @@ export function ProductHero({
   return (
     <section className="relative overflow-hidden bg-[#F5F5F7] py-16 lg:py-24 border-b border-[#D4DFDC]">
       {/* 3D Watermark Text Overlay */}
-      <div className="absolute inset-0 flex items-center justify-center pointer-events-none select-none z-0 overflow-hidden px-4 text-center">
-        <h2 className="text-[12vw] sm:text-[10vw] font-black tracking-[-0.05em] text-[#101820]/6 lowercase font-sans leading-none select-none whitespace-nowrap text-center">
-          {watermark}
-        </h2>
-      </div>
+      {watermark ? (
+        <div className="absolute inset-0 flex items-center justify-center pointer-events-none select-none z-0 overflow-hidden px-4 text-center">
+          <h2 className="text-[12vw] sm:text-[10vw] font-black tracking-[-0.05em] text-[#101820]/6 lowercase font-sans leading-none select-none whitespace-nowrap text-center">
+            {watermark}
+          </h2>
+        </div>
+      ) : null}
 
       <div className="relative z-10 mx-auto max-w-[1600px] px-4 sm:px-6 lg:px-10">
         <div className={`grid gap-12 ${columns.grid}`}>
