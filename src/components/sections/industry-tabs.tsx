@@ -329,6 +329,7 @@ function IndustryCard({
           >
             <Link
               href={industry.href}
+              aria-label={`Ver soluciones de ${industry.title.split("/")[0]}`}
               tabIndex={isDesktop && !isActive ? -1 : 0}
               aria-hidden={isDesktop && !isActive ? true : undefined}
               className="pointer-events-auto absolute bottom-5 left-5 inline-flex min-h-11 items-center text-[11px] font-bold uppercase tracking-[0.08em] text-white/85 transition-colors hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#FBE369] lg:relative lg:bottom-auto lg:left-auto lg:z-20 lg:mt-6 lg:justify-center lg:rounded-full lg:bg-[#D6532B] lg:px-5 lg:text-white lg:transition lg:hover:opacity-90 lg:focus-visible:outline-[#D6532B] lg:active:scale-[0.98]"
