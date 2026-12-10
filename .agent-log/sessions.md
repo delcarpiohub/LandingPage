@@ -6619,3 +6619,10 @@ animation-iteration-count: 1 !important; ... } }`) cubre cualquier animación CS
 - Verificado: `tsc`, build, capturas 390/1440 sin diferencias de píxeles (botón y tarjetas), teclado, textos EN/PT. `eslint`: 1 error previo en `hero.tsx` (`set-state-in-effect`).
 - Solo reporte: el catálogo publicado tiene 13 marcas y `brands.ts` lista 15; la cifra "20+ marcas" de la portada no se sostiene con esas fuentes. Sin cambios.
 - Sin push.
+
+## 2026-12-10 — Claude Code — cifra de marcas, nombres de enlaces y puntos medios (`feature/ethos-equipos-sobre-produccion`)
+
+- Encargo de Christofer. La cifra "Marcas representadas" sale de `brands.length` (15). Enlaces de sector con `aria-label` "Ver soluciones de <sector>".
+- Puntos medios reemplazados en `/contacto`, `/productos/milestone-ethos`, `content/site.ts`, `productos/[slug]` y visor del tour. `product-detail-tabs.tsx` solo se listó.
+- Verificado: `tsc`, build, portada, `/contacto` y `/productos/milestone-ethos` en producción local.
+- El mensaje del encargo llegó cortado en "si separa datos de". Sin push.
