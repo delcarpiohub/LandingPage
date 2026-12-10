@@ -294,43 +294,49 @@ function IndustryCard({
           />
         </div>
 
-        <motion.div
-          initial={false}
-          animate={
-            isActive
-              ? {
-                  opacity: 1,
-                  transform: "translateY(0px)",
-                  filter: "blur(0px)",
-                }
-              : {
-                  opacity: 0,
-                  transform: "translateY(10px)",
-                  filter: "blur(2px)",
-                }
-          }
-          transition={{ duration: 0.26, ease: [0.23, 1, 0.32, 1] }}
-          className="hidden max-w-[250px] lg:block"
-        >
-          <p className="text-sm leading-6 text-white/80">
-            {industry.description}
-          </p>
-          <Link
-            href={industry.href}
-            tabIndex={isActive ? 0 : -1}
-            aria-hidden={!isActive}
-            className="pointer-events-auto relative z-20 mt-6 inline-flex min-h-11 items-center justify-center rounded-full bg-[#D6532B] px-5 text-[11px] font-bold uppercase tracking-[0.08em] text-white transition hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#D6532B] active:scale-[0.98]"
+        {/* Un solo enlace por tarjeta. Bajo lg los contenedores usan
+        `contents` y el enlace queda fijo abajo a la izquierda; en escritorio
+        es un botón que aparece junto a la descripción al activar la tarjeta. */}
+        <div className="contents lg:block lg:max-w-[250px]">
+          <motion.div
+            initial={false}
+            animate={
+              isActive
+                ? {
+                    opacity: 1,
+                    transform: "translateY(0px)",
+                    filter: "blur(0px)",
+                  }
+                : {
+                    opacity: 0,
+                    transform: "translateY(10px)",
+                    filter: "blur(2px)",
+                  }
+            }
+            transition={{ duration: 0.26, ease: [0.23, 1, 0.32, 1] }}
+            className="hidden lg:block"
           >
-            Ver soluciones
-          </Link>
-        </motion.div>
-
-        <Link
-          href={industry.href}
-          className="pointer-events-auto absolute bottom-5 left-5 inline-flex min-h-11 items-center text-[11px] font-bold uppercase tracking-[0.08em] text-white/85 transition-colors hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#FBE369] lg:hidden"
-        >
-          Ver soluciones
-        </Link>
+            <p className="text-sm leading-6 text-white/80">
+              {industry.description}
+            </p>
+          </motion.div>
+          <div
+            className={`contents lg:block lg:transition-all lg:duration-[260ms] lg:ease-[cubic-bezier(0.23,1,0.32,1)] ${
+              isActive
+                ? "lg:translate-y-0 lg:opacity-100 lg:blur-0"
+                : "lg:translate-y-[10px] lg:opacity-0 lg:blur-[2px]"
+            }`}
+          >
+            <Link
+              href={industry.href}
+              tabIndex={isDesktop && !isActive ? -1 : 0}
+              aria-hidden={isDesktop && !isActive ? true : undefined}
+              className="pointer-events-auto absolute bottom-5 left-5 inline-flex min-h-11 items-center text-[11px] font-bold uppercase tracking-[0.08em] text-white/85 transition-colors hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#FBE369] lg:relative lg:bottom-auto lg:left-auto lg:z-20 lg:mt-6 lg:justify-center lg:rounded-full lg:bg-[#D6532B] lg:px-5 lg:text-white lg:transition lg:hover:opacity-90 lg:focus-visible:outline-[#D6532B] lg:active:scale-[0.98]"
+            >
+              Ver soluciones
+            </Link>
+          </div>
+        </div>
       </div>
     </motion.article>
   );
