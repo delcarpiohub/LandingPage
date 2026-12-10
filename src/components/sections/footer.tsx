@@ -177,7 +177,7 @@ export function Footer() {
           <div className="flex flex-col gap-4 md:flex-row md:justify-between md:items-center text-xs font-sans text-slate-400 leading-normal">
             <span>
             </span>
-            <span>Del Carpio · Instrumentación Analítica · Chile · {year}</span>
+            <span>© {year} Del Carpio Análisis y Asesorías Ltda.</span>
           </div>
         </div>
       </div>
