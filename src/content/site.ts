@@ -23,7 +23,7 @@ export const company = {
 
 export const metrics = [
   {
-    value: "HPLC · GC",
+    value: "HPLC, GC",
     label: "técnicas cromatográficas para análisis de alta precisión en matrices complejas",
   },
   {

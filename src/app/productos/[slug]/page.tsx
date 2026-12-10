@@ -2411,7 +2411,8 @@ export default async function ProductDetailPage({
                 <Reveal>
                   <div className="flex flex-col justify-center">
                     <p className="text-[12px] font-mono font-bold uppercase tracking-[0.22em] text-white/80 mb-2">
-                      {detail?.brand ?? product.category} ·{" "}
+                      {detail?.brand ?? product.category}
+                      <br />
                       {detail?.model ?? product.id}
                     </p>
                     <h2 className="max-w-[720px] text-[2rem] font-extrabold leading-[1.05] tracking-tight text-white sm:text-4xl lg:text-[34px]">

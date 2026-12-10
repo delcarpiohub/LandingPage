@@ -62,7 +62,7 @@ export function ContactMapBanner() {
                 <span className="block text-xs font-semibold leading-relaxed font-sans">
                   {company.street} <br />
                   {company.addressLocality}, {company.addressRegion} <br />
-                  Santiago · Chile
+                  Santiago, Chile
                 </span>
               </div>
             </div>

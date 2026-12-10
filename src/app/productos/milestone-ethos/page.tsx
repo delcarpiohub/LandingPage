@@ -323,8 +323,7 @@ export default function Page() {
       </div>
       <ProductContactCta
         slug={ethosFamily.slug}
-        //  : el "·" no puede quedar al comienzo de una línea.
-        productName={`${ethosFamily.name} · EASY, UP y LEAN`}
+        productName={`${ethosFamily.name}, EASY, UP y LEAN`}
       />
     </RestekProductPageShell>
   );

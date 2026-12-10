@@ -230,7 +230,9 @@ export function PanoramaViewer({
                   <span className="hidden sm:inline">Anterior</span>
                 </SceneStepButton>
                 <p className="text-center text-[11px] font-extrabold uppercase tracking-[0.16em] text-white/80 font-display">
-                  {activeScene.label} · {activeScene.title}
+                  {activeScene.label}
+                  <br />
+                  {activeScene.title}
                 </p>
                 <SceneStepButton
                   label="Avanzar al siguiente punto"
