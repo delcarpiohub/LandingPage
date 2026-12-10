@@ -7,6 +7,7 @@ import {
   Handshake,
 } from "@phosphor-icons/react";
 import { Reveal } from "@/components/motion/reveal";
+import { brands } from "@/content/brands";
 import { RamaCifras } from "@/components/seasonal/navidad-portada";
 
 const metrics = [
@@ -17,7 +18,7 @@ const metrics = [
   },
   {
     icon: Handshake,
-    value: "20+",
+    value: String(brands.length),
     title: "Marcas representadas",
   },
   {
