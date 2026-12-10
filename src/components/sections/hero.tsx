@@ -22,6 +22,14 @@ const heroTitles: Record<"es" | "en" | "pt", string> = {
   pt: "Soluções técnicas para análise, medição e controle industrial.",
 };
 
+// Mismo criterio para el botón principal: su capa de hover se dibuja con CSS,
+// que Google Translate no alcanza.
+const heroCtaLabels: Record<"es" | "en" | "pt", string> = {
+  es: "Solicitar asesoría técnica",
+  en: "Request technical advice",
+  pt: "Solicitar assessoria técnica",
+};
+
 export function Hero() {
   const [isVideoOpen, setIsVideoOpen] = useState(false);
   const [lang, setLang] = useState<"es" | "en" | "pt">("es");
@@ -141,11 +149,10 @@ export function Hero() {
             >
               <InteractiveHoverButton
                 asChild
-                aria-label="Solicitar asesoría técnica"
-                className="w-full border-[#F5F5F5] text-[#F5F5F5] sm:w-auto"
-                text="Solicitar asesoría técnica"
+                className="notranslate w-full border-[#F5F5F5] text-[#F5F5F5] sm:w-auto"
+                text={heroCtaLabels[lang]}
               >
-                <Link href="/contacto/cotizar?accion=asesoria" />
+                <Link href="/contacto/cotizar?accion=asesoria" translate="no" />
               </InteractiveHoverButton>
               <Button
                 asChild

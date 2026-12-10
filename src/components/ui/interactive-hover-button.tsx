@@ -24,12 +24,14 @@ const InteractiveHoverButton = React.forwardRef<
       <span className="relative z-10 inline-block transition-all duration-300 ease-[var(--ease-out)] motion-reduce:transition-none group-hover:translate-x-10 group-hover:opacity-0">
         {text}
       </span>
+      {/* Capa de hover: el texto se dibuja con CSS para que exista una sola
+      vez en el DOM. Google Translate no traduce contenido CSS: `text` debe
+      llegar ya en el idioma activo. */}
       <span
         aria-hidden="true"
-        className="absolute inset-0 z-20 flex translate-x-10 items-center justify-center text-[var(--primary-foreground)] opacity-0 transition-all duration-300 ease-[var(--ease-out)] motion-reduce:transition-none group-hover:translate-x-0 group-hover:opacity-100"
-      >
-        <span>{text}</span>
-      </span>
+        data-text={text}
+        className="absolute inset-0 z-20 flex translate-x-10 items-center justify-center text-[var(--primary-foreground)] opacity-0 transition-all duration-300 ease-[var(--ease-out)] before:content-[attr(data-text)] motion-reduce:transition-none group-hover:translate-x-0 group-hover:opacity-100"
+      />
       <span
         aria-hidden="true"
         className="absolute left-[20%] top-[40%] z-0 h-2 w-2 rounded-[2px] bg-[var(--primary)] transition-all duration-300 ease-[var(--ease-out)] motion-reduce:transition-none group-hover:left-0 group-hover:top-0 group-hover:h-full group-hover:w-full"
