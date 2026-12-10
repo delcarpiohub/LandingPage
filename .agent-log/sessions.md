@@ -6610,3 +6610,12 @@ animation-iteration-count: 1 !important; ... } }`) cubre cualquier animación CS
 
 - Pedido de Christofer: en los formularios de `/contacto/[tipo]` las luces doradas se veían blancas. Usan la misma guirnalda que `/contacto` (`DESIGN.md` §24).
 - Verificado: `tsc`, `eslint`, build y color en 390/1440 (9 rutas rojo y verde; legales y resto del sitio doradas). Pidió dejar sin cambios las líneas de modelo y los demás pendientes ofrecidos. Sin push.
+
+## 2026-12-10 — Claude Code — firma del pie y enlaces duplicados de la portada (`feature/ethos-equipos-sobre-produccion`)
+
+- Encargo de Christofer. Pie: "© {año} Del Carpio Análisis y Asesorías Ltda." (aprueba el pendiente "puntos medios" del 2026-12-01 solo para el pie).
+- Botón "Solicitar asesoría técnica": la capa de hover repetía el texto; ahora se dibuja con CSS (`data-text`). Como Google Translate no traduce contenido CSS, el botón usa traducción propia ES/EN/PT en `hero.tsx`.
+- Tarjetas de sector: había un enlace de escritorio y otro de móvil por tarjeta; queda uno con estilos responsivos.
+- Verificado: `tsc`, build, capturas 390/1440 sin diferencias de píxeles (botón y tarjetas), teclado, textos EN/PT. `eslint`: 1 error previo en `hero.tsx` (`set-state-in-effect`).
+- Solo reporte: el catálogo publicado tiene 13 marcas y `brands.ts` lista 15; la cifra "20+ marcas" de la portada no se sostiene con esas fuentes. Sin cambios.
+- Sin push.
