@@ -602,3 +602,19 @@ Christofer aprueba la vista previa y las recomendaciones. Implementa Claude Code
 **Contacto.** Fondo `--background` (`#F4F4F4`). Desde 1024 px, 5/12 de texto y 7/12 de formulario; debajo, una columna. Izquierda: H2 "¿Tiene un problema o requerimiento técnico en su laboratorio?", el texto "Contáctenos y nuestro equipo le entregará una respuesta a la brevedad." (verificado y existente) y una lista de texto plano (Teléfono, WhatsApp, Correo, Dirección) con los valores de `company` en `src/content/site.ts`, la misma fuente del footer; solo el valor es enlace (`tel:`, `wa.me`, `mailto:`). Derecha: el formulario actual sin cambios funcionales (campos, validaciones, envío, Turnstile, consentimiento, mensajes). Solo cambia el diseño: etiqueta visible sobre cada campo, sin texto de ejemplo, campos de 48 px, fondo blanco y borde de 1 px `--secondary` (`#707E83`, que da 3:1 contra el fondo; el borde `--border` no lo alcanza), sin sombra; Nombre con Empresa y Correo con Teléfono de a dos desde 1024 px; 16 px en móvil. Botón "Enviar" terracota `#D6532B`, sin ícono ni mayúsculas forzadas, a la izquierda. El aviso de éxito es texto simple, sin tarjeta. Se eliminan el bloque oscuro, su foto y las dos capas oscuras sobre ella.
 
 **Excepciones funcionales.** Los cuatro servicios comparten estructura (foto, título y texto) por ser el mismo tipo de dato. Los íconos de éxito y de error del formulario se conservan por ser estado, no adorno.
+
+## 28. Saludo emergente de Felices Fiestas (2026-12-11)
+
+**Pedido.** Especificación de Christofer, implementada por Claude Code a su pedido. Componente `src/components/seasonal/navidad-popup.tsx`, montado en el layout.
+
+**Pieza.** `public/navidad/felices-fiestas.{webm,mp4}` y su poster, 720×924, 5 s en bucle, mudo. El texto y el logo van dentro del video; no se agrega texto, título visible ni botón alrededor. Con movimiento reducido se muestra solo el poster.
+
+**Vigencia y frecuencia.** Mismo corte y mismo reloj del visitante que el §24. Una vez por sesión (`sessionStorage`, clave `navidad-popup-2026`), en la primera página a la que se llegue, después de `load`, de un momento libre del navegador y de la carga del poster.
+
+**Forma.** Ancho `min(92vw, 420px)`, alto máximo `88dvh`, sin marco, radio ni sombra. Fondo sólido `rgba(0,0,0,0.6)`. X de 44×44 px, `#4A5560` con ícono blanco, en la esquina superior derecha. Única animación: aparición de 150 ms, sin ella con movimiento reducido.
+
+**Cierre.** X, Escape, clic en el fondo o solo a los 20 s. El tiempo se pausa con el cursor encima, con la pestaña oculta y cuando el usuario navega con Tab (el foco automático en la X no pausa).
+
+**Banner de cookies.** El fondo y el popup ocupan solo el espacio sobre el banner (`--cookie-bar-offset`), que sigue respondiendo a clics y toques. Con teclado se llega a él al cerrar el popup, porque el diálogo atrapa el foco. En pantallas bajas el popup se reduce para caber (187×240 px en 844×390 con banner).
+
+**Retiro.** Junto con el resto del §24; quitar también `PopupNavidad` de `layout.tsx` y el atributo `data-cookie-banner`.
