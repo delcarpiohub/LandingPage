@@ -6641,3 +6641,10 @@ animation-iteration-count: 1 !important; ... } }`) cubre cualquier animación CS
 - Verificado en build de producción: `tsc`, `eslint`, build y 163 comprobaciones con Playwright (320, 390, 768, 1440, 1920 y 844×390).
 - Pendiente de decisión: con el banner de cookies visible el video mide 154×197 en 320×568 y 124×159 en 844×390. No se cambió.
 - Sin push.
+
+## 2026-12-11 — Claude Code — popup espera la decisión de cookies en pantallas bajas (`feature/ethos-equipos-sobre-produccion`)
+
+- Encargo de Christofer, resuelve el pendiente anterior (`DESIGN.md` §28): bajo 300 px de ancho con el banner visible, el popup espera a que se acepte o rechace.
+- Verificado en build de producción: `tsc`, `eslint`, build y 189 comprobaciones con Playwright. 307×394 en 320×568 y 229×294 en 844×390.
+- Para pruebas con reloj simulado: la salida del banner (motion con WAAPI) no termina; borrar `Element.prototype.animate` en el test.
+- Sin push.
