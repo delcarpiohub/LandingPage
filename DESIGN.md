@@ -611,10 +611,12 @@ Christofer aprueba la vista previa y las recomendaciones. Implementa Claude Code
 
 **Vigencia y frecuencia.** Mismo corte y mismo reloj del visitante que el §24. Una vez por sesión (`sessionStorage`, clave `navidad-popup-2026`), en la primera página a la que se llegue, después de `load`, de un momento libre del navegador y de la carga del poster.
 
-**Forma.** Ancho `min(92vw, 420px)`, alto máximo `88dvh`, sin marco, radio ni sombra. Fondo sólido `rgba(0,0,0,0.6)`. X de 44×44 px, `#4A5560` con ícono blanco, en la esquina superior derecha. Única animación: aparición de 150 ms, sin ella con movimiento reducido.
+**Forma (ajustada el 2026-12-11 a pedido de Christofer).** El video usa el alto disponible menos 96 px, conservando 720/924, con tope de 720 px de ancho (su tamaño nativo) y 96vw. Sin marco, radio ni sombra. Fondo sólido `rgba(0,0,0,0.7)`. La X va fuera de la pieza, sobre el fondo oscuro, encima de la esquina superior derecha: solo el ícono blanco de trazo 2 px, sin caja, con área de toque transparente de 44×44 px. Única animación: aparición de 150 ms, sin ella con movimiento reducido.
 
-**Cierre.** X, Escape, clic en el fondo o solo a los 20 s. El tiempo se pausa con el cursor encima, con la pestaña oculta y cuando el usuario navega con Tab (el foco automático en la X no pausa).
+**Foco.** Al abrir va al contenedor del diálogo, sin anillo. La X muestra anillo blanco de 2 px (offset 2 px) solo al llegar con teclado.
 
-**Banner de cookies.** El fondo y el popup ocupan solo el espacio sobre el banner (`--cookie-bar-offset`), que sigue respondiendo a clics y toques. Con teclado se llega a él al cerrar el popup, porque el diálogo atrapa el foco. En pantallas bajas el popup se reduce para caber (187×240 px en 844×390 con banner).
+**Cierre.** X, Escape, clic en el fondo o solo a los 45 s (`POPUP_AUTOCLOSE_MS`). El tiempo se pausa con el cursor encima, con la pestaña oculta y cuando el usuario navega con Tab (el foco automático no pausa).
+
+**Banner de cookies.** El fondo y el popup ocupan solo el espacio sobre el banner (`--cookie-bar-offset`), que sigue respondiendo a clics y toques. Con teclado se llega a él al cerrar el popup, porque el diálogo atrapa el foco. En pantallas bajas el video se reduce mucho mientras el banner está visible: 154×197 px en 320×568 y 124×159 px en 844×390. Pendiente de decisión.
 
 **Retiro.** Junto con el resto del §24; quitar también `PopupNavidad` de `layout.tsx` y el atributo `data-cookie-banner`.
