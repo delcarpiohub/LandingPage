@@ -89,11 +89,13 @@ export function CookieConsentBanner() {
           ref={barRef}
           role="region"
           aria-label="Aviso de cookies"
+          // Sigue clicable con un diálogo modal abierto (navidad-popup.tsx).
+          data-cookie-banner
           initial={reduceMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 32 }}
           animate={{ opacity: 1, y: 0 }}
           exit={reduceMotion ? { opacity: 0 } : { opacity: 0, y: 32 }}
           transition={{ duration: 0.4, ease: [0.23, 1, 0.32, 1] }}
-          className="fixed inset-x-0 bottom-0 z-40 border-t border-white/10 bg-[var(--nav-bg)] pb-[env(safe-area-inset-bottom)] shadow-[0_-16px_40px_rgba(20,26,31,0.28)]"
+          className="pointer-events-auto fixed inset-x-0 bottom-0 z-40 border-t border-white/10 bg-[var(--nav-bg)] pb-[env(safe-area-inset-bottom)] shadow-[0_-16px_40px_rgba(20,26,31,0.28)]"
         >
           <div className="mx-auto flex max-w-[1400px] flex-col gap-5 px-5 py-6 sm:px-8 md:flex-row md:items-center md:justify-between md:gap-10 md:px-10 md:py-7">
             <p className="max-w-[62ch] text-[15px] leading-relaxed text-white/85 md:text-base">

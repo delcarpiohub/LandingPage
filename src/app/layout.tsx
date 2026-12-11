@@ -4,6 +4,7 @@ import { company, industries } from "@/content/site";
 import { GoogleTagManager } from "@/components/analytics/google-tag-manager";
 import { CookieConsentBanner } from "@/components/cookie-consent-banner";
 import { WhatsappWidget } from "@/components/whatsapp-widget";
+import { PopupNavidad } from "@/components/seasonal/navidad-popup";
 import { ProductComparisonProvider } from "@/components/products/product-comparison-provider";
 import { MegaMenuProvider } from "@/components/sections/mega-menu-context";
 import { megaMenuScopes } from "@/content/mega-menu-data";
@@ -110,6 +111,7 @@ export default function RootLayout({
           <CookieConsentBanner />
           <GoogleTagManager />
           <WhatsappWidget />
+          <PopupNavidad />
         </ProductComparisonProvider>
       </body>
     </html>
