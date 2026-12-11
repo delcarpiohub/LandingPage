@@ -5,6 +5,7 @@
 import * as Dialog from "@radix-ui/react-dialog";
 import { X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
+import { getStoredConsent } from "@/lib/cookie-consent";
 import { usePrefersReducedMotion } from "@/lib/use-prefers-reduced-motion";
 import { useNavidadVigente } from "./navidad";
 import styles from "./navidad-popup.module.css";
@@ -18,6 +19,24 @@ const DESCRIPCION =
   "Felices Fiestas. Que no falten los encuentros, las risas y los buenos momentos. ¡Un abrazo de parte de todo el equipo! Del Carpio";
 // El banner de cookies queda fuera del diálogo y debe seguir respondiendo.
 const BANNER_COOKIES = "[data-cookie-banner]";
+// Con el banner visible, bajo este ancho de video el texto no se lee.
+const ANCHO_MINIMO_CON_BANNER = 300;
+
+// Falso mientras el banner deje al video demasiado chico. Repite en píxeles
+// reales el ancho que calcula .popup en navidad-popup.module.css.
+function puedeMostrarse() {
+  const banner = document.querySelector(BANNER_COOKIES);
+  // Sin decisión y sin banner todavía: está por aparecer.
+  if (!banner) return getStoredConsent() !== null;
+
+  const altoLibre = window.innerHeight - banner.getBoundingClientRect().height;
+  const ancho = Math.min(
+    window.innerWidth * 0.96,
+    720,
+    ((altoLibre - 96) * 720) / 924,
+  );
+  return ancho >= ANCHO_MINIMO_CON_BANNER;
+}
 
 function yaMostrado() {
   try {
@@ -46,21 +65,36 @@ export function PopupNavidad() {
   const restanteRef = useRef(POPUP_AUTOCLOSE_MS);
 
   // Espera `load`, luego un momento libre del navegador y por último el
-  // poster, para no competir con la carga de la página.
+  // poster, para no competir con la carga de la página. Si el banner de cookies
+  // no le deja espacio, espera además a que desaparezca.
   useEffect(() => {
     if (!vigente || yaMostrado()) return;
 
     let cancelado = false;
     let ocioso: number | undefined;
     let espera: number | undefined;
+    // Detecta cuándo el banner entra o sale de la página.
+    const observador = new MutationObserver(() => intentar());
+
+    const dejarDeEsperar = () => {
+      observador.disconnect();
+      window.removeEventListener("resize", intentar);
+    };
+    function intentar() {
+      if (cancelado || !puedeMostrarse()) return;
+      dejarDeEsperar();
+      focoPrevioRef.current = document.activeElement as HTMLElement | null;
+      marcarMostrado();
+      setAbierto(true);
+    }
 
     const abrir = () => {
       const poster = new window.Image();
       poster.onload = () => {
         if (cancelado) return;
-        focoPrevioRef.current = document.activeElement as HTMLElement | null;
-        marcarMostrado();
-        setAbierto(true);
+        observador.observe(document.body, { childList: true, subtree: true });
+        window.addEventListener("resize", intentar);
+        intentar();
       };
       poster.src = POSTER;
     };
@@ -78,6 +112,7 @@ export function PopupNavidad() {
 
     return () => {
       cancelado = true;
+      dejarDeEsperar();
       window.removeEventListener("load", programar);
       if (ocioso !== undefined) window.cancelIdleCallback(ocioso);
       window.clearTimeout(espera);
