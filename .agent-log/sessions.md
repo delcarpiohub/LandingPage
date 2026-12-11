@@ -6626,3 +6626,11 @@ animation-iteration-count: 1 !important; ... } }`) cubre cualquier animación CS
 - Puntos medios reemplazados en `/contacto`, `/productos/milestone-ethos`, `content/site.ts`, `productos/[slug]` y visor del tour. `product-detail-tabs.tsx` solo se listó.
 - Verificado: `tsc`, build, portada, `/contacto` y `/productos/milestone-ethos` en producción local.
 - El mensaje del encargo llegó cortado en "si separa datos de". Sin push.
+
+## 2026-12-11 — Claude Code — popup de Felices Fiestas (`feature/ethos-equipos-sobre-produccion`)
+
+- Encargo de Christofer, `DESIGN.md` §28. Los tres medios no estaban en `public/navidad/`; se copiaron desde Descargas. CSP sin cambios (ya permitía `'self'` en `media-src` e `img-src`).
+- Banner de cookies: `data-cookie-banner` y `pointer-events-auto`; el popup se ubica sobre él.
+- Verificado en build de producción: `tsc`, `eslint` en archivos tocados, build y Playwright (320, 390, 768, 1440, 1920 y 844×390, con y sin banner; cierres, pausas, 20 s con reloj simulado, sesión, movimiento reducido y fecha de corte).
+- Medido: el popup pasa a ser el elemento LCP en `/contacto` y, a 390 px, en `/productos` y `/servicios`. En portada y `/nosotros` no cambia.
+- Sin push.
