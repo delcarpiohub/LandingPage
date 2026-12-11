@@ -1,0 +1,193 @@
+"use client";
+
+// Saludo emergente de Felices Fiestas (DESIGN.md sección 28). Una vez por
+// sesión; comparte el corte de fecha con el resto de los adornos de Navidad.
+import * as Dialog from "@radix-ui/react-dialog";
+import { X } from "@phosphor-icons/react";
+import { useEffect, useRef, useState } from "react";
+import { usePrefersReducedMotion } from "@/lib/use-prefers-reduced-motion";
+import { useNavidadVigente } from "./navidad";
+import styles from "./navidad-popup.module.css";
+
+// sessionStorage y no localStorage ni cookies: no es seguimiento y no depende
+// del consentimiento.
+const CLAVE = "navidad-popup-2026";
+const DURACION = 20_000;
+const POSTER = "/navidad/felices-fiestas-poster.jpg";
+const DESCRIPCION =
+  "Felices Fiestas. Que no falten los encuentros, las risas y los buenos momentos. ¡Un abrazo de parte de todo el equipo! Del Carpio";
+// El banner de cookies queda fuera del diálogo y debe seguir respondiendo.
+const BANNER_COOKIES = "[data-cookie-banner]";
+
+function yaMostrado() {
+  try {
+    return window.sessionStorage.getItem(CLAVE) !== null;
+  } catch {
+    return false;
+  }
+}
+
+function marcarMostrado() {
+  try {
+    window.sessionStorage.setItem(CLAVE, "1");
+  } catch {
+    // Almacenamiento bloqueado: el saludo se repetirá al recargar.
+  }
+}
+
+export function PopupNavidad() {
+  const vigente = useNavidadVigente();
+  const reducirMovimiento = usePrefersReducedMotion();
+  const [abierto, setAbierto] = useState(false);
+  const [cursorEncima, setCursorEncima] = useState(false);
+  const [focoDelUsuario, setFocoDelUsuario] = useState(false);
+  const cerrarRef = useRef<HTMLButtonElement>(null);
+  const focoPrevioRef = useRef<HTMLElement | null>(null);
+  const restanteRef = useRef(DURACION);
+
+  // Espera `load`, luego un momento libre del navegador y por último el
+  // poster, para no competir con la carga de la página.
+  useEffect(() => {
+    if (!vigente || yaMostrado()) return;
+
+    let cancelado = false;
+    let ocioso: number | undefined;
+    let espera: number | undefined;
+
+    const abrir = () => {
+      const poster = new window.Image();
+      poster.onload = () => {
+        if (cancelado) return;
+        focoPrevioRef.current = document.activeElement as HTMLElement | null;
+        marcarMostrado();
+        setAbierto(true);
+      };
+      poster.src = POSTER;
+    };
+
+    const programar = () => {
+      if ("requestIdleCallback" in window) {
+        ocioso = window.requestIdleCallback(abrir, { timeout: 3000 });
+      } else {
+        espera = setTimeout(abrir, 1200) as unknown as number;
+      }
+    };
+
+    if (document.readyState === "complete") programar();
+    else window.addEventListener("load", programar, { once: true });
+
+    return () => {
+      cancelado = true;
+      window.removeEventListener("load", programar);
+      if (ocioso !== undefined) window.cancelIdleCallback(ocioso);
+      window.clearTimeout(espera);
+    };
+  }, [vigente]);
+
+  // Cierre automático. Se pausa con el cursor encima, con el foco puesto por
+  // el usuario y con la pestaña oculta; al reanudar sigue el tiempo restante.
+  const pausado = cursorEncima || focoDelUsuario;
+  useEffect(() => {
+    if (!abierto || pausado) return;
+
+    let temporizador: number | undefined;
+    let inicio: number | undefined;
+
+    const detener = () => {
+      if (inicio === undefined) return;
+      window.clearTimeout(temporizador);
+      restanteRef.current -= Date.now() - inicio;
+      inicio = undefined;
+    };
+    const seguir = () => {
+      if (document.hidden || inicio !== undefined) return;
+      inicio = Date.now();
+      temporizador = window.setTimeout(
+        () => setAbierto(false),
+        Math.max(restanteRef.current, 0),
+      );
+    };
+    const alCambiarVisibilidad = () => (document.hidden ? detener() : seguir());
+
+    seguir();
+    document.addEventListener("visibilitychange", alCambiarVisibilidad);
+    return () => {
+      document.removeEventListener("visibilitychange", alCambiarVisibilidad);
+      detener();
+    };
+  }, [abierto, pausado]);
+
+  if (!vigente) return null;
+
+  return (
+    <Dialog.Root open={abierto} onOpenChange={setAbierto}>
+      <Dialog.Portal>
+        <Dialog.Overlay className={styles.fondo} />
+        <Dialog.Content
+          className={styles.popup}
+          aria-modal="true"
+          aria-describedby={undefined}
+          onOpenAutoFocus={(event) => {
+            event.preventDefault();
+            cerrarRef.current?.focus();
+          }}
+          onCloseAutoFocus={(event) => {
+            event.preventDefault();
+            focoPrevioRef.current?.focus();
+          }}
+          onInteractOutside={(event) => {
+            const destino = event.target as Element | null;
+            if (destino?.closest(BANNER_COOKIES)) event.preventDefault();
+          }}
+          onPointerEnter={() => setCursorEncima(true)}
+          onPointerLeave={() => setCursorEncima(false)}
+          // El foco automático en la X no pausa: si lo hiciera, el saludo no se
+          // cerraría nunca. Pausa cuando el usuario navega con el teclado.
+          onKeyDown={(event) => {
+            if (event.key === "Tab") setFocoDelUsuario(true);
+          }}
+        >
+          <Dialog.Title className="sr-only">
+            Felices Fiestas de parte de todo el equipo Del Carpio
+          </Dialog.Title>
+
+          {reducirMovimiento ? (
+            // eslint-disable-next-line @next/next/no-img-element -- mismo archivo ya precargado como poster
+            <img
+              className={styles.pieza}
+              src={POSTER}
+              width={720}
+              height={924}
+              alt={DESCRIPCION}
+            />
+          ) : (
+            <video
+              className={styles.pieza}
+              width={720}
+              height={924}
+              muted
+              autoPlay
+              loop
+              playsInline
+              preload="metadata"
+              poster={POSTER}
+              aria-label={DESCRIPCION}
+            >
+              <source src="/navidad/felices-fiestas.webm" type="video/webm" />
+              <source src="/navidad/felices-fiestas.mp4" type="video/mp4" />
+            </video>
+          )}
+
+          <Dialog.Close
+            ref={cerrarRef}
+            type="button"
+            className={styles.cerrar}
+            aria-label="Cerrar mensaje de Felices Fiestas"
+          >
+            <X aria-hidden="true" size={20} weight="bold" />
+          </Dialog.Close>
+        </Dialog.Content>
+      </Dialog.Portal>
+    </Dialog.Root>
+  );
+}

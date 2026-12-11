@@ -1,0 +1,81 @@
+/* Saludo emergente de Felices Fiestas (DESIGN.md sección 28). */
+
+/* Fondo y popup ocupan solo el espacio sobre el banner de cookies, que publica
+   su altura en --cookie-bar-offset. */
+.fondo {
+  position: fixed;
+  inset: 0 0 var(--cookie-bar-offset, 0px);
+  z-index: 1100;
+  background: rgba(0, 0, 0, 0.6);
+}
+
+/* globals.css aplica `zoom: 0.9` a html desde 1024 px. Las medidas se dividen
+   por --zoom para que el centrado y los 44 px de la X sean los reales. */
+.popup {
+  --zoom: 1;
+  --pantalla: calc(100dvh / var(--zoom));
+  --alto-libre: calc(var(--pantalla) - var(--cookie-bar-offset, 0px));
+  --alto-maximo: min(var(--pantalla) * 0.88, var(--alto-libre) - 16px);
+  position: fixed;
+  top: calc(var(--alto-libre) / 2);
+  left: 50%;
+  z-index: 1110;
+  width: min(
+    92vw / var(--zoom),
+    420px / var(--zoom),
+    var(--alto-maximo) * 720 / 924
+  );
+  aspect-ratio: 720 / 924;
+  transform: translate(-50%, -50%);
+  outline: none;
+}
+
+@media (min-width: 1024px) {
+  .popup {
+    --zoom: 0.9;
+  }
+}
+
+.pieza {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.cerrar {
+  position: absolute;
+  top: 0;
+  right: 0;
+  display: flex;
+  width: calc(44px / var(--zoom));
+  height: calc(44px / var(--zoom));
+  align-items: center;
+  justify-content: center;
+  background: #4a5560;
+  color: #fff;
+  cursor: pointer;
+}
+
+.cerrar:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: -5px;
+}
+
+.fondo,
+.popup {
+  animation: aparecer 150ms ease-out;
+}
+
+@keyframes aparecer {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fondo,
+  .popup {
+    animation: none;
+  }
+}
