@@ -617,6 +617,8 @@ Christofer aprueba la vista previa y las recomendaciones. Implementa Claude Code
 
 **Cierre.** X, Escape, clic en el fondo o solo a los 45 s (`POPUP_AUTOCLOSE_MS`). El tiempo se pausa con el cursor encima, con la pestaña oculta y cuando el usuario navega con Tab (el foco automático no pausa).
 
-**Banner de cookies.** El fondo y el popup ocupan solo el espacio sobre el banner (`--cookie-bar-offset`), que sigue respondiendo a clics y toques. Con teclado se llega a él al cerrar el popup, porque el diálogo atrapa el foco. En pantallas bajas el video se reduce mucho mientras el banner está visible: 154×197 px en 320×568 y 124×159 px en 844×390. Pendiente de decisión.
+**Banner de cookies.** El fondo y el popup ocupan solo el espacio sobre el banner (`--cookie-bar-offset`), que sigue respondiendo a clics y toques. Con teclado se llega a él al cerrar el popup, porque el diálogo atrapa el foco. 
+
+**Espera por cookies (decisión de Christofer, 2026-12-11).** Si con el banner visible el video quedaría de menos de 300 px de ancho (caso de 320×568 y 844×390), el popup no aparece hasta que la persona acepte o rechace. Se vuelve a evaluar al cambiar el tamaño o girar el teléfono. La marca de sesión y los 45 s empiezan cuando el popup se muestra. Sin decisión sobre las cookies, no aparece.
 
 **Retiro.** Junto con el resto del §24; quitar también `PopupNavidad` de `layout.tsx` y el atributo `data-cookie-banner`.
