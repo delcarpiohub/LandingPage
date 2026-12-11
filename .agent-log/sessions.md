@@ -6634,3 +6634,10 @@ animation-iteration-count: 1 !important; ... } }`) cubre cualquier animación CS
 - Verificado en build de producción: `tsc`, `eslint` en archivos tocados, build y Playwright (320, 390, 768, 1440, 1920 y 844×390, con y sin banner; cierres, pausas, 20 s con reloj simulado, sesión, movimiento reducido y fecha de corte).
 - Medido: el popup pasa a ser el elemento LCP en `/contacto` y, a 390 px, en `/productos` y `/servicios`. En portada y `/nosotros` no cambia.
 - Sin push.
+
+## 2026-12-11 — Claude Code — ajustes al popup de Felices Fiestas (`feature/ethos-equipos-sobre-produccion`)
+
+- Encargo de Christofer (`DESIGN.md` §28): video más grande (tope 720 px), fondo 0.7, cierre a los 45 s, X sin caja y fuera de la pieza, foco inicial en el diálogo.
+- Verificado en build de producción: `tsc`, `eslint`, build y 163 comprobaciones con Playwright (320, 390, 768, 1440, 1920 y 844×390).
+- Pendiente de decisión: con el banner de cookies visible el video mide 154×197 en 320×568 y 124×159 en 844×390. No se cambió.
+- Sin push.
