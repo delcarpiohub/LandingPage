@@ -3,7 +3,7 @@
 // Saludo emergente de Felices Fiestas (DESIGN.md sección 28). Una vez por
 // sesión; comparte el corte de fecha con el resto de los adornos de Navidad.
 import * as Dialog from "@radix-ui/react-dialog";
-import { X } from "@phosphor-icons/react";
+import { X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { usePrefersReducedMotion } from "@/lib/use-prefers-reduced-motion";
 import { useNavidadVigente } from "./navidad";
@@ -12,7 +12,7 @@ import styles from "./navidad-popup.module.css";
 // sessionStorage y no localStorage ni cookies: no es seguimiento y no depende
 // del consentimiento.
 const CLAVE = "navidad-popup-2026";
-const DURACION = 20_000;
+const POPUP_AUTOCLOSE_MS = 45_000;
 const POSTER = "/navidad/felices-fiestas-poster.jpg";
 const DESCRIPCION =
   "Felices Fiestas. Que no falten los encuentros, las risas y los buenos momentos. ¡Un abrazo de parte de todo el equipo! Del Carpio";
@@ -41,9 +41,9 @@ export function PopupNavidad() {
   const [abierto, setAbierto] = useState(false);
   const [cursorEncima, setCursorEncima] = useState(false);
   const [focoDelUsuario, setFocoDelUsuario] = useState(false);
-  const cerrarRef = useRef<HTMLButtonElement>(null);
+  const popupRef = useRef<HTMLDivElement>(null);
   const focoPrevioRef = useRef<HTMLElement | null>(null);
-  const restanteRef = useRef(DURACION);
+  const restanteRef = useRef(POPUP_AUTOCLOSE_MS);
 
   // Espera `load`, luego un momento libre del navegador y por último el
   // poster, para no competir con la carga de la página.
@@ -124,12 +124,14 @@ export function PopupNavidad() {
       <Dialog.Portal>
         <Dialog.Overlay className={styles.fondo} />
         <Dialog.Content
+          ref={popupRef}
+          tabIndex={-1}
           className={styles.popup}
           aria-modal="true"
           aria-describedby={undefined}
           onOpenAutoFocus={(event) => {
             event.preventDefault();
-            cerrarRef.current?.focus();
+            popupRef.current?.focus();
           }}
           onCloseAutoFocus={(event) => {
             event.preventDefault();
@@ -141,7 +143,7 @@ export function PopupNavidad() {
           }}
           onPointerEnter={() => setCursorEncima(true)}
           onPointerLeave={() => setCursorEncima(false)}
-          // El foco automático en la X no pausa: si lo hiciera, el saludo no se
+          // El foco automático no pausa: si lo hiciera, el saludo no se
           // cerraría nunca. Pausa cuando el usuario navega con el teclado.
           onKeyDown={(event) => {
             if (event.key === "Tab") setFocoDelUsuario(true);
@@ -179,12 +181,11 @@ export function PopupNavidad() {
           )}
 
           <Dialog.Close
-            ref={cerrarRef}
             type="button"
             className={styles.cerrar}
             aria-label="Cerrar mensaje de Felices Fiestas"
           >
-            <X aria-hidden="true" size={20} weight="bold" />
+            <X aria-hidden="true" className={styles.icono} strokeWidth={2} />
           </Dialog.Close>
         </Dialog.Content>
       </Dialog.Portal>

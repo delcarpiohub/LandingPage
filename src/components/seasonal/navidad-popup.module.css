@@ -6,27 +6,34 @@
   position: fixed;
   inset: 0 0 var(--cookie-bar-offset, 0px);
   z-index: 1100;
-  background: rgba(0, 0, 0, 0.6);
+  background: rgba(0, 0, 0, 0.7);
 }
 
-/* globals.css aplica `zoom: 0.9` a html desde 1024 px. Las medidas se dividen
-   por --zoom para que el centrado y los 44 px de la X sean los reales. */
+/* El popup mide lo mismo que el video; la X cuelga encima, fuera de él.
+   globals.css aplica `zoom: 0.9` a html desde 1024 px: las medidas se dividen
+   por --zoom para que el centrado y los píxeles sean los reales. */
 .popup {
   --zoom: 1;
-  --pantalla: calc(100dvh / var(--zoom));
-  --alto-libre: calc(var(--pantalla) - var(--cookie-bar-offset, 0px));
-  --alto-maximo: min(var(--pantalla) * 0.88, var(--alto-libre) - 16px);
+  --toque: calc(44px / var(--zoom));
+  --alto-libre: calc(100dvh / var(--zoom) - var(--cookie-bar-offset, 0px));
   position: fixed;
-  top: calc(var(--alto-libre) / 2);
+  /* Centra el conjunto X más video. */
+  top: calc((var(--alto-libre) + var(--toque)) / 2);
   left: 50%;
   z-index: 1110;
+  /* 720 px es el ancho nativo del video. Los 96 px libres son para la X y los
+     márgenes. */
   width: min(
-    92vw / var(--zoom),
-    420px / var(--zoom),
-    var(--alto-maximo) * 720 / 924
+    96vw / var(--zoom),
+    720px / var(--zoom),
+    (var(--alto-libre) - 96px / var(--zoom)) * 720 / 924
   );
   aspect-ratio: 720 / 924;
   transform: translate(-50%, -50%);
+}
+
+.popup:focus,
+.popup:focus-visible {
   outline: none;
 }
 
@@ -45,21 +52,29 @@
 
 .cerrar {
   position: absolute;
-  top: 0;
   right: 0;
+  bottom: 100%;
   display: flex;
-  width: calc(44px / var(--zoom));
-  height: calc(44px / var(--zoom));
+  width: var(--toque);
+  height: var(--toque);
   align-items: center;
   justify-content: center;
-  background: #4a5560;
+  border: 0;
+  background: transparent;
   color: #fff;
   cursor: pointer;
 }
 
 .cerrar:focus-visible {
-  outline: 2px solid #fff;
-  outline-offset: -5px;
+  /* El navegador trunca a píxeles enteros: 2.01 evita que con zoom quede en 1. */
+  outline: calc(2.01px / var(--zoom)) solid #fff;
+  outline-offset: calc(2.01px / var(--zoom));
+}
+
+/* 24 px reales: el trazo de 2 unidades queda en 2 px. */
+.icono {
+  width: calc(24px / var(--zoom));
+  height: calc(24px / var(--zoom));
 }
 
 .fondo,
