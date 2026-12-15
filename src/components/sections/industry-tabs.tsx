@@ -1,16 +1,15 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { motion, useInView, useReducedMotion } from "motion/react";
+import { motion, useReducedMotion } from "motion/react";
 
 type IndustryColumn = {
   title: string;
   description: string;
   href: string;
   posterSrc: string;
-  videoSrc: string;
 };
 
 // Enlaza directo al catálogo filtrado por la categoría de cada sector. Las
@@ -26,39 +25,32 @@ const industries: IndustryColumn[] = [
     description: "Matrices complejas para control y exportación.",
     href: `/productos?filtro=${encodeURIComponent("Alimentos")}`,
     posterSrc: "/fotos/industrias/alimentos.jpg",
-    videoSrc: "/videos/industrias/alimentos.mp4",
   },
   {
     title: "Minería",
     description: "Trazabilidad elemental para operación crítica.",
     href: `/productos?filtro=${encodeURIComponent("Minería")}`,
     posterSrc: "/fotos/industrias/mineria.jpg",
-    videoSrc: "/videos/industrias/mineria.mp4",
   },
   {
     title: "Farmacéutica",
     description: "Validación analítica con exigencia regulatoria.",
     href: `/productos?filtro=${encodeURIComponent("Área farmacéutica")}`,
     posterSrc: "/fotos/industrias/farmaceutica.jpg",
-    videoSrc: "/videos/industrias/farmaceutica.mp4",
   },
   {
     title: "Ambiente",
     description: "Monitoreo técnico para matrices ambientales.",
     href: `/productos?filtro=${encodeURIComponent("Ambiental")}`,
     posterSrc: "/fotos/industrias/ambiente.jpg",
-    videoSrc: "/videos/industrias/ambiente.mp4",
   },
   {
     title: "Academia/I+D",
     description: "Soporte instrumental para investigación aplicada.",
     href: `/productos?filtro=${encodeURIComponent("Academia / I+D")}`,
     posterSrc: "/fotos/industrias/academia-id.jpg",
-    videoSrc: "/videos/industrias/academia-id.mp4",
   },
 ];
-
-const INDUSTRY_VIDEO_READY_TIMEOUT_MS = 5000;
 
 function useIsDesktopViewport() {
   const [isDesktop, setIsDesktop] = useState(false);
@@ -75,105 +67,28 @@ function useIsDesktopViewport() {
   return isDesktop;
 }
 
+// Solo imagen fija: los videos de industria se quitaron el 2026-12-15 porque
+// afectaban la carga de la página.
 function IndustryMedia({
-  videoSrc,
   posterSrc,
   title,
-  shouldPlay,
-  mediaRef,
-  canMountVideo,
+  isActive,
 }: {
-  videoSrc: string;
   posterSrc: string;
   title: string;
-  shouldPlay: boolean;
-  mediaRef: React.RefObject<HTMLDivElement | null>;
-  canMountVideo: boolean;
+  isActive: boolean;
 }) {
-  const videoRef = useRef<HTMLVideoElement>(null);
-  const [hasVideoFailed, setHasVideoFailed] = useState(false);
-  const shouldRenderVideo = canMountVideo && !hasVideoFailed;
-
-  useEffect(() => {
-    const video = videoRef.current;
-
-    if (!video || hasVideoFailed) {
-      return;
-    }
-
-    if (!shouldPlay) {
-      video.pause();
-      video.currentTime = 0;
-      return;
-    }
-
-    let didReachCanPlay = video.readyState >= HTMLMediaElement.HAVE_FUTURE_DATA;
-    const handleCanPlay = () => {
-      didReachCanPlay = true;
-    };
-    const handleFailure = () => {
-      video.pause();
-      setHasVideoFailed(true);
-    };
-    const timeoutId = window.setTimeout(() => {
-      if (!didReachCanPlay) {
-        handleFailure();
-      }
-    }, INDUSTRY_VIDEO_READY_TIMEOUT_MS);
-
-    video.addEventListener("canplay", handleCanPlay, { once: true });
-    video.addEventListener("error", handleFailure, { once: true });
-    video.currentTime = 0;
-    const playPromise = video.play();
-
-    if (playPromise !== undefined) {
-      void playPromise.catch(handleFailure);
-    }
-
-    return () => {
-      window.clearTimeout(timeoutId);
-      video.removeEventListener("canplay", handleCanPlay);
-      video.removeEventListener("error", handleFailure);
-      video.pause();
-      video.currentTime = 0;
-    };
-    // shouldRenderVideo (no solo shouldPlay) es dependencia a propósito: si el
-    // hover llega antes de que useInView monte el <video> (la tarjeta aún no
-    // había cruzado el 30% de visibilidad), shouldPlay ya queda en true con
-    // videoRef.current todavía null — sin esta dependencia el efecto nunca
-    // se vuelve a correr cuando el <video> aparece después, y el play() no
-    // se llama nunca (se queda pausado en el poster, parece foto fija).
-  }, [hasVideoFailed, shouldPlay, shouldRenderVideo, videoSrc]);
-
-  const sharedClassName = `pointer-events-none absolute inset-0 h-full w-full object-cover transition-all duration-500 ease-out group-hover:scale-[1.03] group-focus-visible:scale-[1.03] ${
-    shouldPlay ? "opacity-58" : "opacity-44"
-  }`;
-
   return (
-    <div ref={mediaRef} className="absolute inset-0">
-      {shouldRenderVideo ? (
-        <video
-          ref={videoRef}
-          src={videoSrc}
-          poster={posterSrc}
-          muted
-          loop
-          playsInline
-          preload="none"
-          className={sharedClassName}
-          aria-hidden="true"
-        >
-          Tu navegador no soporta video HTML5.
-        </video>
-      ) : (
-        <Image
-          src={posterSrc}
-          alt={`Industria ${title} atendida por Del Carpio`}
-          fill
-          sizes="(min-width: 1024px) 20vw, 50vw"
-          className={sharedClassName}
-        />
-      )}
+    <div className="absolute inset-0">
+      <Image
+        src={posterSrc}
+        alt={`Industria ${title} atendida por Del Carpio`}
+        fill
+        sizes="(min-width: 1024px) 20vw, 50vw"
+        className={`pointer-events-none object-cover transition-all duration-500 ease-out group-hover:scale-[1.03] group-focus-visible:scale-[1.03] ${
+          isActive ? "opacity-58" : "opacity-44"
+        }`}
+      />
     </div>
   );
 }
@@ -193,8 +108,6 @@ function IndustryCard({
   isDesktop: boolean;
   onActivate: () => void;
 }) {
-  const mediaRef = useRef<HTMLDivElement>(null);
-  const inView = useInView(mediaRef, { once: true, amount: 0.3 });
   const flexGrow = !isAnyActive ? 1 : isActive ? 2.55 : 0.64;
 
   return (
@@ -210,12 +123,9 @@ function IndustryCard({
       className="group relative min-h-[178px] overflow-hidden border border-[#4A5560]/12 bg-[#4A5560] outline-none focus-within:z-10 focus-within:ring-2 focus-within:ring-[#D6532B] focus-within:ring-offset-2 focus-within:ring-offset-white sm:min-h-[210px] lg:min-w-0 lg:basis-0 lg:border-r-0 lg:last:border-r"
     >
       <IndustryMedia
-        videoSrc={industry.videoSrc}
         posterSrc={industry.posterSrc}
         title={industry.title}
-        shouldPlay={isActive && !reduceMotion}
-        mediaRef={mediaRef}
-        canMountVideo={isDesktop && inView}
+        isActive={isActive && !reduceMotion}
       />
       <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(16,24,32,0.42),rgba(16,24,32,0.84))]" />
       <div className="absolute inset-y-0 left-0 w-px bg-white/14" />
