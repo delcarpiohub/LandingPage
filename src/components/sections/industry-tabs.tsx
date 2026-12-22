@@ -24,31 +24,31 @@ const industries: IndustryColumn[] = [
     title: "Alimentos",
     description: "Matrices complejas para control y exportación.",
     href: `/productos?filtro=${encodeURIComponent("Alimentos")}`,
-    posterSrc: "/fotos/industrias/alimentos.jpg",
+    posterSrc: "/fotos/industrias/alimentos-sector.jpg",
   },
   {
     title: "Minería",
     description: "Trazabilidad elemental para operación crítica.",
     href: `/productos?filtro=${encodeURIComponent("Minería")}`,
-    posterSrc: "/fotos/industrias/mineria.jpg",
+    posterSrc: "/fotos/industrias/mineria-sector.jpg",
   },
   {
     title: "Farmacéutica",
     description: "Validación analítica con exigencia regulatoria.",
     href: `/productos?filtro=${encodeURIComponent("Área farmacéutica")}`,
-    posterSrc: "/fotos/industrias/farmaceutica.jpg",
+    posterSrc: "/fotos/industrias/farmaceutica-sector.jpg",
   },
   {
     title: "Ambiente",
     description: "Monitoreo técnico para matrices ambientales.",
     href: `/productos?filtro=${encodeURIComponent("Ambiental")}`,
-    posterSrc: "/fotos/industrias/ambiente.jpg",
+    posterSrc: "/fotos/industrias/ambiente-sector.jpg",
   },
   {
     title: "Academia/I+D",
     description: "Soporte instrumental para investigación aplicada.",
     href: `/productos?filtro=${encodeURIComponent("Academia / I+D")}`,
-    posterSrc: "/fotos/industrias/academia-id.jpg",
+    posterSrc: "/fotos/industrias/academia-id-sector.jpg",
   },
 ];
 
@@ -84,9 +84,12 @@ function IndustryMedia({
         src={posterSrc}
         alt={`Industria ${title} atendida por Del Carpio`}
         fill
-        sizes="(min-width: 1024px) 20vw, 50vw"
+        // La tarjeta es vertical y la foto 16:9: con object-cover se pinta
+        // mucho más ancha que la tarjeta, así que sizes sigue a la foto.
+        sizes="(min-width: 1024px) 800px, 100vw"
+        quality={90}
         className={`pointer-events-none object-cover transition-all duration-500 ease-out group-hover:scale-[1.03] group-focus-visible:scale-[1.03] ${
-          isActive ? "opacity-58" : "opacity-44"
+          isActive ? "opacity-88" : "opacity-78"
         }`}
       />
     </div>
@@ -127,7 +130,7 @@ function IndustryCard({
         title={industry.title}
         isActive={isActive && !reduceMotion}
       />
-      <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(16,24,32,0.42),rgba(16,24,32,0.84))]" />
+      <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(16,24,32,0.32),rgba(16,24,32,0.78))]" />
       <div className="absolute inset-y-0 left-0 w-px bg-white/14" />
       <div
         className="absolute inset-x-0 top-0 h-[3px] origin-left scale-x-0 transition-transform duration-300 ease-out group-hover:scale-x-100 group-focus-within:scale-x-100"

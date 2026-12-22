@@ -102,6 +102,10 @@ const pdfSecurityHeaders = securityHeaders.map((header) => {
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
+  // 90: fotos de industria, que con el 75 por defecto se veían degradadas.
+  images: {
+    qualities: [75, 90],
+  },
   // Las 586 URLs del WordPress viejo (ver src/content/wordpress-legacy-redirects.ts)
   // siempre llevan slash final. Sin este flag, Next.js resuelve el slash
   // final ANTES de que corra `proxy.ts` (308 propio quitando la barra), y

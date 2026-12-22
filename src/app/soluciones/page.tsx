@@ -8,12 +8,12 @@ import { Navigation } from "@/components/sections/navigation";
 import { industries } from "@/content/site";
 
 const industryPhotos: Record<string, string> = {
-  alimentos: "/fotos/industrias/alimentos.jpg",
-  mineria: "/fotos/industrias/mineria.jpg",
-  farmaceutica: "/fotos/industrias/farmaceutica.jpg",
+  alimentos: "/fotos/industrias/alimentos-sector.jpg",
+  mineria: "/fotos/industrias/mineria-sector.jpg",
+  farmaceutica: "/fotos/industrias/farmaceutica-sector.jpg",
   aguas: "/fotos/laboratorio-frascos-procesos.jpg",
-  ambiental: "/fotos/industrias/ambiente.jpg",
-  "academia-id": "/fotos/industrias/academia-id.jpg",
+  ambiental: "/fotos/industrias/ambiente-sector.jpg",
+  "academia-id": "/fotos/industrias/academia-id-sector.jpg",
 };
 
 export const metadata: Metadata = {
@@ -52,10 +52,11 @@ export default function SolucionesPage() {
                       src={industryPhotos[industry.slug]}
                       alt={industry.name}
                       fill
-                      sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                      sizes="(max-width: 640px) 100vw, 640px"
+                      quality={90}
                       className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
                     />
-                    <div className="absolute inset-0 bg-gradient-to-t from-[#101820]/95 via-[#101820]/50 to-[#101820]/20 transition-opacity duration-300 group-hover:from-[#101820]/90" />
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#101820]/85 via-[#101820]/35 to-[#101820]/5 transition-opacity duration-300 group-hover:from-[#101820]/80" />
                   </div>
 
                   {/* Bottom Area: Title Only */}
