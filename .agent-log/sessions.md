@@ -6648,3 +6648,9 @@ animation-iteration-count: 1 !important; ... } }`) cubre cualquier animación CS
 - Verificado en build de producción: `tsc`, `eslint`, build y 189 comprobaciones con Playwright. 307×394 en 320×568 y 229×294 en 844×390.
 - Para pruebas con reloj simulado: la salida del banner (motion con WAAPI) no termina; borrar `Element.prototype.animate` en el test.
 - Sin push.
+
+## 2026-12-22 — Claude Code — fotos nuevas por industria (`feature/ethos-equipos-sobre-produccion`)
+
+- Encargo de Christofer: 5 fotos nuevas (originales, `*-sector.jpg`) en home y `/soluciones`, menos sombra y sin pixelado (calidad 90, `sizes` corregido). Aguas sin foto nueva.
+- Verificado en `npm run dev`: `tsc`, `eslint` y capturas con Playwright. Sin build de producción.
+- Sin push.
