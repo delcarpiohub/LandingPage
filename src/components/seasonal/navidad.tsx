@@ -12,33 +12,40 @@ const FIN = Date.parse("2026-12-25T00:00:00-03:00");
 // setTimeout desborda sobre ~24,8 días y dispararía de inmediato.
 const MAX_ESPERA = 2_147_483_647;
 
-function suscribir(alCambiar: () => void) {
-  let temporizador: number | undefined;
+// El popup del saludo dura más: hasta el 03-01-2027 inclusive (sección 28).
+const FIN_POPUP = Date.parse("2027-01-04T00:00:00-03:00");
 
-  const esperar = () => {
-    const resta = FIN - Date.now();
-    if (resta <= 0) return;
+function crearVigencia(fin: number) {
+  const suscribir = (alCambiar: () => void) => {
+    let temporizador: number | undefined;
 
-    temporizador = window.setTimeout(
-      () => {
-        alCambiar();
-        esperar();
-      },
-      Math.min(resta, MAX_ESPERA),
-    );
+    const esperar = () => {
+      const resta = fin - Date.now();
+      if (resta <= 0) return;
+
+      temporizador = window.setTimeout(
+        () => {
+          alCambiar();
+          esperar();
+        },
+        Math.min(resta, MAX_ESPERA),
+      );
+    };
+
+    esperar();
+    return () => window.clearTimeout(temporizador);
   };
+  const enNavegador = () => Date.now() < fin;
+  // El HTML estático no debe fijar la fecha del build: decide el visitante.
+  const enServidor = () => false;
 
-  esperar();
-  return () => window.clearTimeout(temporizador);
+  return function useVigencia() {
+    return useSyncExternalStore(suscribir, enNavegador, enServidor);
+  };
 }
 
-const enNavegador = () => Date.now() < FIN;
-// El HTML estático no debe fijar la fecha del build: decide el visitante.
-const enServidor = () => false;
-
-export function useNavidadVigente() {
-  return useSyncExternalStore(suscribir, enNavegador, enServidor);
-}
+export const useNavidadVigente = crearVigencia(FIN);
+export const usePopupNavidadVigente = crearVigencia(FIN_POPUP);
 
 /** Dibujo del gorro en una caja de 100 x 84, con la punta caída a la derecha. */
 function DibujoGorro() {

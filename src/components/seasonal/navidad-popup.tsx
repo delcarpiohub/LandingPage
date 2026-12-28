@@ -1,13 +1,13 @@
 "use client";
 
 // Saludo emergente de Felices Fiestas (DESIGN.md sección 28). Una vez por
-// sesión; comparte el corte de fecha con el resto de los adornos de Navidad.
+// sesión; tiene su propio corte de fecha, posterior al de los demás adornos.
 import * as Dialog from "@radix-ui/react-dialog";
 import { X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { getStoredConsent } from "@/lib/cookie-consent";
 import { usePrefersReducedMotion } from "@/lib/use-prefers-reduced-motion";
-import { useNavidadVigente } from "./navidad";
+import { usePopupNavidadVigente } from "./navidad";
 import styles from "./navidad-popup.module.css";
 
 // sessionStorage y no localStorage ni cookies: no es seguimiento y no depende
@@ -55,7 +55,7 @@ function marcarMostrado() {
 }
 
 export function PopupNavidad() {
-  const vigente = useNavidadVigente();
+  const vigente = usePopupNavidadVigente();
   const reducirMovimiento = usePrefersReducedMotion();
   const [abierto, setAbierto] = useState(false);
   const [cursorEncima, setCursorEncima] = useState(false);
