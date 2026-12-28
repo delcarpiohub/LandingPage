@@ -6654,3 +6654,9 @@ animation-iteration-count: 1 !important; ... } }`) cubre cualquier animación CS
 - Encargo de Christofer: 5 fotos nuevas (originales, `*-sector.jpg`) en home y `/soluciones`, menos sombra y sin pixelado (calidad 90, `sizes` corregido). Aguas sin foto nueva.
 - Verificado en `npm run dev`: `tsc`, `eslint` y capturas con Playwright. Sin build de producción.
 - Sin push.
+
+## 2026-12-28 — Claude Code — vuelve el popup de Felices Fiestas (`feature/ethos-equipos-sobre-produccion`)
+
+- Encargo de Christofer: solo el popup, hasta el 4-01-2027 (`DESIGN.md` §28). Se había apagado con el corte del 25-12; los demás adornos siguen apagados.
+- Verificado en build de producción: `tsc`, `eslint`, build y Playwright con fecha simulada (28-12 y 3-01 visible, 4-01 no).
+- Sin push.
