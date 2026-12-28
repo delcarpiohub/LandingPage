@@ -609,7 +609,7 @@ Christofer aprueba la vista previa y las recomendaciones. Implementa Claude Code
 
 **Pieza.** `public/navidad/felices-fiestas.{webm,mp4}` y su poster, 720×924, 5 s en bucle, mudo. El texto y el logo van dentro del video; no se agrega texto, título visible ni botón alrededor. Con movimiento reducido se muestra solo el poster.
 
-**Vigencia y frecuencia.** Mismo corte y mismo reloj del visitante que el §24. Una vez por sesión (`sessionStorage`, clave `navidad-popup-2026`), en la primera página a la que se llegue, después de `load`, de un momento libre del navegador y de la carga del poster.
+**Vigencia y frecuencia.** Corte propio desde el 2026-12-28 (pedido de Christofer): hasta el 3-01-2027 a las 23:59:59, hora de Chile (`2027-01-04T00:00:00-03:00`). Los adornos del §24 siguen con su corte del 25-12. Mismo reloj del visitante que el §24. Una vez por sesión (`sessionStorage`, clave `navidad-popup-2026`), en la primera página a la que se llegue, después de `load`, de un momento libre del navegador y de la carga del poster.
 
 **Forma (ajustada el 2026-12-11 a pedido de Christofer).** El video usa el alto disponible menos 96 px, conservando 720/924, con tope de 720 px de ancho (su tamaño nativo) y 96vw. Sin marco, radio ni sombra. Fondo sólido `rgba(0,0,0,0.7)`. La X va fuera de la pieza, sobre el fondo oscuro, encima de la esquina superior derecha: solo el ícono blanco de trazo 2 px, sin caja, con área de toque transparente de 44×44 px. Única animación: aparición de 150 ms, sin ella con movimiento reducido.
 
