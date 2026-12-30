@@ -20,7 +20,6 @@ export const compatibleEquipmentByIndustry: Record<string, string[]> = {
     "hanon-sox606",
     "hanon-sox406",
     "hanon-sh220f",
-    "decent-mezclador-tipo-v",
   ],
   mineria: [
     "decent-cargador-electrico-crisoles",
@@ -47,7 +46,6 @@ export const compatibleEquipmentByIndustry: Record<string, string[]> = {
     "hanon-sh220f",
     "hanon-sh420f",
     "hanon-sh520",
-    "decent-mezclador-tipo-v",
   ],
   aguas: [
     "te-instruments-xplorer-aox-tox",

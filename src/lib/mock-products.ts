@@ -7283,7 +7283,7 @@ export const mockProducts: Product[] = [
     slug: "decent-mezclador-tipo-v",
     name: "Mezclador tipo V DVM",
     category: "Preparación de muestras",
-    filters: ["Marcas", "Preparación de muestras", "Alimentos"],
+    filters: ["Marcas", "Preparación de muestras", "Minería"],
     description:
       "Mezclador tipo V para polvos secos y materiales granulares. Está indicado en minería, farmacia, industria química y alimentos; el barril en V mezcla los materiales mediante movimiento rotativo en distintas direcciones.",
     features: [
