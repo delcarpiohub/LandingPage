@@ -44,7 +44,7 @@ const BRAND_FILTERS = [
   "Thermo Scientific",
   "Sievers",
   "NCS Germany",
-  "PEAK Instruments",
+  "EWAI",
 ] as const;
 type BrandFilter = (typeof BRAND_FILTERS)[number];
 type SelectedFilter = ProductCategory | typeof ALL_FILTERS | BrandFilter;
