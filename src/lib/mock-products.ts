@@ -21972,6 +21972,345 @@ export const mockProducts: Product[] = [
       ]
     }
   },
+  {
+    id: "ewai-aa-7050d",
+    slug: "ewai-aa-7050d",
+    name: "Espectrofotómetro de absorción atómica AA-7050D",
+    category: "Análisis elemental",
+    filters: [
+      "Marcas",
+      "Análisis elemental",
+      "Equipamiento analítico",
+      "Alimentos",
+      "Minería",
+      "Área farmacéutica",
+      "Ambiental",
+      "Academia / I+D"
+    ],
+    description: "Espectrofotómetro de absorción atómica de doble haz con sistema óptico de reflexión total, torreta de 8 lámparas y corrección de fondo por deuterio y autoinversión. Permite analizar más de 70 elementos en niveles micro y traza.",
+    features: [
+      "Doble haz con sistema óptico de reflexión total",
+      "Torreta de 8 lámparas controlada por computador",
+      "Corrección de fondo por deuterio y autoinversión"
+    ],
+    imageUrl: "/productos/ewai-aa-7050d/aa-7050d.webp",
+    tags: [
+      "EWAI",
+      "AA-7050D",
+      "absorción atómica",
+      "AAS",
+      "espectrofotómetro",
+      "análisis elemental",
+      "llama",
+      "doble haz"
+    ],
+    relatedProducts: [
+      "ewai-aa-7050",
+      "ewai-aa-7095",
+      "ewai-aa-7090"
+    ],
+    detail: {
+      brand: "EWAI",
+      model: "AA-7050D",
+      fullTitle: "Espectrofotómetro de absorción atómica AA-7050D",
+      subtitle: "Espectrofotómetro de absorción atómica de doble haz con sistema óptico de reflexión total, torreta de 8 lámparas y corrección de fondo por deuterio y autoinversión. Permite analizar más de 70 elementos en niveles micro y traza.",
+      highlights: [
+        "Doble haz con corrección en tiempo real de la deriva de la lámpara",
+        "Torreta de 8 lámparas con selección automática",
+        "Límite de detección en llama para Cu < 0,003 µg/ml",
+        "Más de 70 elementos analizables"
+      ],
+      advantages: [
+        "Corrige en tiempo real la deriva de la lámpara, compensa automáticamente la línea base e incluye función de emisión de llama.",
+        "Según la longitud de onda del elemento seleccionado, realiza en forma automática el retorno a cero, el barrido, la posición de la lámpara, el ajuste del espejo y el balance de energía.",
+        "Precalienta automáticamente la lámpara del elemento siguiente y admite el funcionamiento simultáneo de 2 lámparas.",
+        "Usa un tubo fotomultiplicador de amplio rango y alta sensibilidad."
+      ],
+      technicalParameters: [
+        {
+          leftParameter: "Tipo óptico",
+          leftValue: "Doble haz, reflexión total",
+          rightParameter: "Portalámparas",
+          rightValue: "Torreta de 8 lámparas"
+        },
+        {
+          leftParameter: "Anchos de banda espectral",
+          leftValue: "0,1; 0,2; 0,4; 0,7; 1,0 y 2,0 nm (automáticos)",
+          rightParameter: "Resolución",
+          rightValue: "Mejor que 0,1 nm"
+        },
+        {
+          leftParameter: "Exactitud de longitud de onda",
+          leftValue: "± 0,1 nm",
+          rightParameter: "Repetibilidad de longitud de onda",
+          rightValue: "≤ 0,05 nm"
+        },
+        {
+          leftParameter: "Corrección de fondo",
+          leftValue: "Deuterio y autoinversión",
+          rightParameter: "Detector",
+          rightValue: "Fotomultiplicador de amplio rango"
+        },
+        {
+          leftParameter: "Deriva dinámica de la línea base",
+          leftValue: "≤ 0,003 A/30 min",
+          rightParameter: "Deriva estática de la línea base",
+          rightValue: "≤ 0,002 A/30 min"
+        },
+        {
+          leftParameter: "Concentración característica (Cu, llama)",
+          leftValue: "< 0,02 µg/ml",
+          rightParameter: "Límite de detección (Cu, llama)",
+          rightValue: "< 0,003 µg/ml"
+        },
+        {
+          leftParameter: "Repetibilidad (llama)",
+          leftValue: "RSD ≤ 0,45 %",
+          rightParameter: "Elementos analizables",
+          rightValue: "Más de 70"
+        }
+      ],
+      comparisonSpecs: [
+        {
+          key: "tipo",
+          label: "Tipo",
+          value: "Espectrofotómetro de absorción atómica de llama (doble haz)",
+          group: "Especificaciones técnicas"
+        },
+        {
+          key: "exactitud-longitud-onda",
+          label: "Exactitud de longitud de onda",
+          value: "± 0,1 nm",
+          group: "Especificaciones técnicas"
+        },
+        {
+          key: "repetibilidad-longitud-onda",
+          label: "Repetibilidad de longitud de onda",
+          value: "≤ 0,05 nm",
+          group: "Especificaciones técnicas"
+        },
+        {
+          key: "portalamparas",
+          label: "Portalámparas",
+          value: "Torreta de 8 lámparas",
+          group: "Especificaciones técnicas"
+        },
+        {
+          key: "correccion-fondo",
+          label: "Corrección de fondo",
+          value: "Deuterio y autoinversión",
+          group: "Especificaciones técnicas"
+        },
+        {
+          key: "limite-deteccion-cu",
+          label: "Límite de detección (Cu)",
+          value: "< 0,003 µg/ml",
+          group: "Especificaciones técnicas"
+        },
+        {
+          key: "repetibilidad-cu",
+          label: "Repetibilidad (llama)",
+          value: "RSD ≤ 0,45 %",
+          group: "Especificaciones técnicas"
+        }
+      ],
+      detailBlocks: [
+        {
+          title: "Óptica y medición",
+          tone: "blue",
+          items: [
+            "Sistema óptico de doble haz y reflexión total.",
+            "Seis anchos de banda espectral automáticos.",
+            "Corrección de fondo por deuterio y autoinversión."
+          ]
+        },
+        {
+          title: "Automatización",
+          tone: "green",
+          items: [
+            "Búsqueda automática de picos y balance de energía.",
+            "Torreta de 8 lámparas con posicionamiento rápido y selección automática."
+          ]
+        }
+      ],
+      specificationNotes: [
+        {
+          title: "Alcance de la información",
+          items: [
+            "Información tomada de la página oficial del AA-7050D en ewai-group.com. El fabricante no publica en ella un folleto descargable; solicite a Del Carpio los datos que no figuren aquí."
+          ]
+        }
+      ],
+      descriptionImage: {
+        src: "/productos/ewai-aa-7050d/aa-7050d.webp",
+        alt: "Espectrofotómetro de absorción atómica EWAI AA-7050D",
+        title: "EWAI AA-7050D",
+        caption: "Imagen oficial del AA-7050D publicada por EWAI."
+      },
+      applicationNotes: [
+        {
+          label: "Sectores de aplicación",
+          text: "El fabricante señala metalurgia, petroquímica, geología, medicina, protección ambiental, investigación científica, agricultura (suelos y fertilizantes), control de enfermedades, seguridad alimentaria, ciencia de materiales e inspección de productos."
+        }
+      ],
+      complianceNotes: [
+        {
+          title: "Normas y certificaciones",
+          text: "La página oficial del fabricante no documenta normas ni certificaciones de cumplimiento para este equipo. Consulte a Del Carpio por la documentación aplicable a su método."
+        }
+      ]
+    }
+  },
+  {
+    id: "ewai-aa-7050",
+    slug: "ewai-aa-7050",
+    name: "Espectrofotómetro de absorción atómica AA-7050",
+    category: "Análisis elemental",
+    filters: [
+      "Marcas",
+      "Análisis elemental",
+      "Equipamiento analítico"
+    ],
+    description: "Espectrofotómetro de absorción atómica de llama y horno de grafito, con torreta automática de 8 lámparas, quemador de elevación automática y sistema de visualización del horno.",
+    features: [
+      "Torreta automática de 8 lámparas",
+      "Horno de grafito con calentamiento de hasta 3000 °C/s",
+      "Elevación automática del quemador y ajuste de la altura de llama"
+    ],
+    imageUrl: "/productos/ewai-aa-7050/aa-7050.webp",
+    tags: [
+      "EWAI",
+      "AA-7050",
+      "absorción atómica",
+      "AAS",
+      "espectrofotómetro",
+      "horno de grafito",
+      "análisis elemental",
+      "llama"
+    ],
+    relatedProducts: [
+      "ewai-aa-7050d",
+      "ewai-aa-7090",
+      "ewai-aa-7095"
+    ],
+    detail: {
+      brand: "EWAI",
+      model: "AA-7050",
+      fullTitle: "Espectrofotómetro de absorción atómica AA-7050",
+      subtitle: "Espectrofotómetro de absorción atómica de llama y horno de grafito, con torreta automática de 8 lámparas, quemador de elevación automática y sistema de visualización del horno.",
+      highlights: [
+        "Torreta automática de 8 lámparas",
+        "Horno de grafito con control de temperatura óptico y por potencia",
+        "Sistema de visualización del horno de grafito",
+        "Quemador de titanio de 10 cm"
+      ],
+      advantages: [
+        "El sistema de visualización facilita posicionar la jeringa, observar la muestra en tiempo real y desarrollar el programa de temperatura.",
+        "El modo de ahorro de gas mejora el aprovechamiento del gas protector.",
+        "El horno tiene doble paso de gas interno y admite un gas auxiliar además del protector, para ayudar a la calcinación de la muestra.",
+        "Incluye corrección de temperatura del tubo de grafito.",
+        "El software identifica la frecuencia de la red eléctrica y se ajusta a ella.",
+        "Con el muestreador automático AS-600 puede configurarse la determinación automática de varios elementos."
+      ],
+      technicalParameters: [
+        {
+          leftParameter: "Portalámparas",
+          leftValue: "Torreta automática de 8 lámparas",
+          rightParameter: "Absorbancia de Cu (1 ppm)",
+          rightValue: "Mejor que 0,15 Abs"
+        },
+        {
+          leftParameter: "Calentamiento del horno",
+          leftValue: "Control óptico y por potencia",
+          rightParameter: "Velocidad de calentamiento",
+          rightValue: "Hasta 3000 °C/s"
+        },
+        {
+          leftParameter: "Gas del horno",
+          leftValue: "Doble paso interno, con gas auxiliar",
+          rightParameter: "Quemador",
+          rightValue: "Titanio, ranura de 10 cm"
+        },
+        {
+          leftParameter: "Quemador y llama",
+          leftValue: "Elevación y ajuste de altura automáticos",
+          rightParameter: "Muestreador automático",
+          rightValue: "AS-600, configurable"
+        }
+      ],
+      comparisonSpecs: [
+        {
+          key: "tipo",
+          label: "Tipo",
+          value: "Espectrofotómetro de absorción atómica con llama y horno de grafito",
+          group: "Especificaciones técnicas"
+        },
+        {
+          key: "portalamparas",
+          label: "Portalámparas",
+          value: "Torreta automática de 8 lámparas",
+          group: "Especificaciones técnicas"
+        },
+        {
+          key: "velocidad-calentamiento",
+          label: "Velocidad de calentamiento",
+          value: "Hasta 3000 °C/s",
+          group: "Especificaciones técnicas"
+        },
+        {
+          key: "quemador",
+          label: "Quemador",
+          value: "Titanio, 10 cm",
+          group: "Especificaciones técnicas"
+        }
+      ],
+      detailBlocks: [
+        {
+          title: "Horno de grafito",
+          tone: "red",
+          items: [
+            "Calentamiento con control óptico, hasta 3000 °C/s.",
+            "Corrección de temperatura del tubo de grafito.",
+            "Modo de ahorro de gas y gas auxiliar."
+          ]
+        },
+        {
+          title: "Llama",
+          tone: "blue",
+          items: [
+            "Quemador de titanio con ranura de 10 cm, resistente a la corrosión y a altas concentraciones de sales.",
+            "Elevación automática del quemador y ajuste de la altura de llama."
+          ]
+        }
+      ],
+      specificationNotes: [
+        {
+          title: "Alcance de la información",
+          items: [
+            "Información tomada de la página oficial del AA-7050 en ewai-group.com. El fabricante no publica en ella un folleto descargable; solicite a Del Carpio los datos que no figuren aquí."
+          ]
+        }
+      ],
+      descriptionImage: {
+        src: "/productos/ewai-aa-7050/aa-7050.webp",
+        alt: "Espectrofotómetro de absorción atómica EWAI AA-7050",
+        title: "EWAI AA-7050",
+        caption: "Imagen oficial del AA-7050 publicada por EWAI."
+      },
+      applicationNotes: [
+        {
+          label: "Aplicaciones publicadas por el fabricante",
+          text: "Determinación de plomo, cadmio, cromo, manganeso, hierro y zinc en gasolina."
+        }
+      ],
+      complianceNotes: [
+        {
+          title: "Normas y certificaciones",
+          text: "La página oficial del fabricante no documenta normas ni certificaciones de cumplimiento para este equipo. Consulte a Del Carpio por la documentación aplicable a su método."
+        }
+      ]
+    }
+  },
 ];
 
 /** Subconjunto público: excluye fichas `status === "borrador"` (importadas

@@ -110,6 +110,8 @@ const HERO_LABELS_BY_SLUG: Record<string, [string, string]> = {
   "ncs-combustion-master-cs": ["Analizador de gases", "C y S"],
   "ewai-aa-7095": ["Absorción atómica", "Horno de grafito"],
   "ewai-aa-7090": ["Absorción atómica", "Llama y horno de grafito"],
+  "ewai-aa-7050d": ["Absorción atómica", "De llama y doble haz"],
+  "ewai-aa-7050": ["Absorción atómica", "Llama y horno de grafito"],
   "thermo-vanquish-core": ["Cromatografía líquida", "Sistema HPLC"],
   "thermo-vanquish-duo": ["Cromatografía líquida", "Sistema UHPLC 2 en 1"],
   "thermo-tsq-9610": ["Espectrómetro de masa", "GC-MS/MS triple cuadrupolo"],

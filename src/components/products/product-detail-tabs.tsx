@@ -1427,6 +1427,8 @@ export function ProductDetailTabs({
       "ncs-combustion-master-cs",
       "ewai-aa-7095",
       "ewai-aa-7090",
+      "ewai-aa-7050d",
+      "ewai-aa-7050",
       "sievers-m5310-c-laboratorio",
       "sievers-m5310-c-en-linea",
       "sievers-m5310-c-portatil",
