@@ -50,6 +50,14 @@ export const brands: Brand[] = [
     height: 246,
   },
   {
+    name: "EWAI",
+    logo: "/marcas/marca-ewai.png",
+    website: "https://www.ewai-group.com/en/",
+    width: 800,
+    height: 243,
+    scale: 0.86,
+  },
+  {
     name: "Hanon",
     logo: "/marcas/hanon-logo-20261203.png",
     website: "https://www.hanonlab.com/",
