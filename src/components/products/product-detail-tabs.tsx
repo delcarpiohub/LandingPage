@@ -1429,6 +1429,8 @@ export function ProductDetailTabs({
       "ewai-aa-7090",
       "ewai-aa-7050d",
       "ewai-aa-7050",
+      "ewai-aa-7003",
+      "ewai-aa-7020",
       "sievers-m5310-c-laboratorio",
       "sievers-m5310-c-en-linea",
       "sievers-m5310-c-portatil",

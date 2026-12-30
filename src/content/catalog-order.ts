@@ -99,6 +99,8 @@ export const catalogCategoryOrder: Record<string, string[]> = {
     "ewai-aa-7090",
     "ewai-aa-7050d",
     "ewai-aa-7050",
+    "ewai-aa-7003",
+    "ewai-aa-7020",
     "eurovector-ea3100",
     "milestone-dma-80-evo-tricell",
     "hanon-e500",

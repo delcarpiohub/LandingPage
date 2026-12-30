@@ -22311,6 +22311,280 @@ export const mockProducts: Product[] = [
       ]
     }
   },
+  {
+    id: "ewai-aa-7003",
+    slug: "ewai-aa-7003",
+    name: "Espectrofotómetro de absorción atómica AA-7003",
+    category: "Análisis elemental",
+    filters: [
+      "Marcas",
+      "Análisis elemental",
+      "Equipamiento analítico"
+    ],
+    description: "Espectrofotómetro de absorción atómica con torreta de 6 lámparas controlada por computador y cuatro modos de medición: absorción de llama, emisión de llama, horno de grafito y generación de hidruros.",
+    features: [
+      "Torreta de 6 lámparas con selección automática",
+      "Medición por llama, horno de grafito y generación de hidruros",
+      "Sistema nebulizador y quemador íntegramente de titanio"
+    ],
+    imageUrl: "/productos/ewai-aa-7003/aa-7003.webp",
+    tags: [
+      "EWAI",
+      "AA-7003",
+      "absorción atómica",
+      "AAS",
+      "espectrofotómetro",
+      "horno de grafito",
+      "análisis elemental",
+      "llama"
+    ],
+    relatedProducts: [
+      "ewai-aa-7020",
+      "ewai-aa-7050",
+      "ewai-aa-7090"
+    ],
+    detail: {
+      brand: "EWAI",
+      model: "AA-7003",
+      fullTitle: "Espectrofotómetro de absorción atómica AA-7003",
+      subtitle: "Espectrofotómetro de absorción atómica con torreta de 6 lámparas controlada por computador y cuatro modos de medición: absorción de llama, emisión de llama, horno de grafito y generación de hidruros.",
+      highlights: [
+        "Torreta de 6 lámparas controlada por computador",
+        "Absorción y emisión de llama, horno de grafito e hidruros",
+        "Programa de temperatura de hasta 20 etapas",
+        "Velocidad de calentamiento de hasta 2000 °C/s"
+      ],
+      advantages: [
+        "La torreta controlada por computador permite un posicionamiento rápido y la selección automática de la lámpara.",
+        "El sistema nebulizador y quemador de titanio resiste la corrosión, la oxidación y las altas temperaturas, con mayor vida útil.",
+        "Calcula por ecuación lineal, ecuación no lineal y adición estándar.",
+        "Guarda e imprime en forma automática curvas de calibración, espectros, condiciones del instrumento, parámetros y resultados."
+      ],
+      technicalParameters: [
+        {
+          leftParameter: "Portalámparas",
+          leftValue: "Torreta de 6 lámparas",
+          rightParameter: "Modos de medición",
+          rightValue: "Absorción de llama, emisión de llama, horno de grafito e hidruros"
+        },
+        {
+          leftParameter: "Programa de temperatura",
+          leftValue: "Hasta 20 etapas",
+          rightParameter: "Modos de calentamiento",
+          rightValue: "Escalón, rampa y mantención"
+        },
+        {
+          leftParameter: "Velocidad de calentamiento",
+          leftValue: "Hasta 2000 °C/s",
+          rightParameter: "Control de calentamiento",
+          rightValue: "Por potencia; óptico opcional"
+        },
+        {
+          leftParameter: "Nebulizador y quemador",
+          leftValue: "Titanio",
+          rightParameter: "Métodos de análisis",
+          rightValue: "Ecuación lineal, no lineal y adición estándar"
+        }
+      ],
+      comparisonSpecs: [
+        {
+          key: "tipo",
+          label: "Tipo",
+          value: "Espectrofotómetro de absorción atómica con llama y horno de grafito",
+          group: "Especificaciones técnicas"
+        },
+        {
+          key: "portalamparas",
+          label: "Portalámparas",
+          value: "Torreta de 6 lámparas",
+          group: "Especificaciones técnicas"
+        },
+        {
+          key: "velocidad-calentamiento",
+          label: "Velocidad de calentamiento",
+          value: "Hasta 2000 °C/s",
+          group: "Especificaciones técnicas"
+        },
+        {
+          key: "quemador",
+          label: "Quemador",
+          value: "Titanio",
+          group: "Especificaciones técnicas"
+        }
+      ],
+      detailBlocks: [
+        {
+          title: "Medición",
+          tone: "blue",
+          items: [
+            "Absorción y emisión de llama, horno de grafito y generación de hidruros.",
+            "Calibración por ecuación lineal, no lineal o adición estándar."
+          ]
+        },
+        {
+          title: "Horno de grafito",
+          tone: "red",
+          items: [
+            "Hasta 20 etapas de calentamiento en escalón, rampa o mantención.",
+            "Calentamiento por potencia, con control óptico opcional, hasta 2000 °C/s."
+          ]
+        }
+      ],
+      specificationNotes: [
+        {
+          title: "Alcance de la información",
+          items: [
+            "Información tomada de la página oficial del AA-7003 en ewai-group.com. El fabricante no publica en ella un folleto descargable; solicite a Del Carpio los datos que no figuren aquí."
+          ]
+        }
+      ],
+      descriptionImage: {
+        src: "/productos/ewai-aa-7003/aa-7003.webp",
+        alt: "Espectrofotómetro de absorción atómica EWAI AA-7003",
+        title: "EWAI AA-7003",
+        caption: "Imagen oficial del AA-7003 publicada por EWAI."
+      },
+      applicationNotes: [
+        {
+          label: "Modos de medición",
+          text: "Absorción de llama, emisión de llama, horno de grafito y generación de hidruros."
+        }
+      ],
+      complianceNotes: [
+        {
+          title: "Normas y certificaciones",
+          text: "La página oficial del fabricante no documenta normas ni certificaciones de cumplimiento para este equipo. Consulte a Del Carpio por la documentación aplicable a su método."
+        }
+      ]
+    }
+  },
+  {
+    id: "ewai-aa-7020",
+    slug: "ewai-aa-7020",
+    name: "Espectrofotómetro de absorción atómica AA-7020",
+    category: "Análisis elemental",
+    filters: [
+      "Marcas",
+      "Análisis elemental",
+      "Equipamiento analítico",
+      "Área farmacéutica",
+      "Ambiental",
+      "Análisis de agua"
+    ],
+    description: "Espectrofotómetro de absorción atómica de llama y horno de grafito, con sistema óptico flotante, cambio automático entre ambos en 2 segundos y alarmas de seguridad.",
+    features: [
+      "Sistema óptico flotante",
+      "Cambio automático llama/horno en 2 segundos, sin realineación óptica",
+      "Compatible con generador de hidruros y muestreadores automáticos"
+    ],
+    imageUrl: "/productos/ewai-aa-7020/aa-7020.webp",
+    tags: [
+      "EWAI",
+      "AA-7020",
+      "absorción atómica",
+      "AAS",
+      "espectrofotómetro",
+      "horno de grafito",
+      "análisis elemental",
+      "llama"
+    ],
+    relatedProducts: [
+      "ewai-aa-7003",
+      "ewai-aa-7050",
+      "ewai-aa-7050d"
+    ],
+    detail: {
+      brand: "EWAI",
+      model: "AA-7020",
+      fullTitle: "Espectrofotómetro de absorción atómica AA-7020",
+      subtitle: "Espectrofotómetro de absorción atómica de llama y horno de grafito, con sistema óptico flotante, cambio automático entre ambos en 2 segundos y alarmas de seguridad.",
+      highlights: [
+        "Sistema óptico flotante frente a vibraciones y cambios de temperatura",
+        "Cambio llama/horno en 2 segundos",
+        "Sistema completo de alarmas de seguridad",
+        "Accesorios modulares"
+      ],
+      advantages: [
+        "El sistema óptico flotante minimiza el efecto de las vibraciones y de los cambios de temperatura ambiente en la estabilidad.",
+        "Cambia entre llama y horno de grafito en 2 segundos, sin realinear la óptica.",
+        "Protege contra sobrecorriente de la lámpara de cátodo hueco, baja presión de gases, fugas, sobretemperatura del horno y anomalías de llama.",
+        "Admite generador de hidruros, muestreadores automáticos integrados de llama y horno, y sistema de óxido nitroso/acetileno.",
+        "Como opción, incorpora ajuste automático de la altura del quemador y protección por sello de agua."
+      ],
+      technicalParameters: [
+        {
+          leftParameter: "Sistema óptico",
+          leftValue: "Flotante",
+          rightParameter: "Cambio llama/horno",
+          rightValue: "Automático, en 2 segundos"
+        },
+        {
+          leftParameter: "Accesorios compatibles",
+          leftValue: "Hidruros, muestreadores de llama y horno, óxido nitroso/acetileno",
+          rightParameter: "Funciones opcionales",
+          rightValue: "Altura automática del quemador y sello de agua"
+        },
+        {
+          leftParameter: "Protección de lámpara y gases",
+          leftValue: "Sobrecorriente, baja presión y alarma de fuga",
+          rightParameter: "Protección de horno y llama",
+          rightValue: "Sobretemperatura y falla de llama"
+        }
+      ],
+      comparisonSpecs: [
+        {
+          key: "tipo",
+          label: "Tipo",
+          value: "Espectrofotómetro de absorción atómica con llama y horno de grafito",
+          group: "Especificaciones técnicas"
+        }
+      ],
+      detailBlocks: [
+        {
+          title: "Óptica y operación",
+          tone: "blue",
+          items: [
+            "Sistema óptico flotante.",
+            "Cambio automático entre llama y horno en 2 segundos."
+          ]
+        },
+        {
+          title: "Seguridad",
+          tone: "red",
+          items: [
+            "Protección de lámpara de cátodo hueco y de presión de gases.",
+            "Alarma de fuga de gas, sobretemperatura del horno y monitoreo de llama."
+          ]
+        }
+      ],
+      specificationNotes: [
+        {
+          title: "Alcance de la información",
+          items: [
+            "Información tomada de la página oficial del AA-7020 en ewai-group.com. El fabricante no publica en ella un folleto descargable; solicite a Del Carpio los datos que no figuren aquí."
+          ]
+        }
+      ],
+      descriptionImage: {
+        src: "/productos/ewai-aa-7020/aa-7020.webp",
+        alt: "Espectrofotómetro de absorción atómica EWAI AA-7020",
+        title: "EWAI AA-7020",
+        caption: "Imagen oficial del AA-7020 publicada por EWAI."
+      },
+      applicationNotes: [
+        {
+          label: "Aplicaciones publicadas por el fabricante",
+          text: "Ocho elementos en polvo de talco (farmacéutica, junto con el AF-7550), estroncio y selenio en agua mineral (análisis ambiental), y Co en polvos y Fe en muestras líquidas (petroquímica)."
+        }
+      ],
+      complianceNotes: [
+        {
+          title: "Normas y certificaciones",
+          text: "La página oficial del fabricante no documenta normas ni certificaciones de cumplimiento para este equipo. Consulte a Del Carpio por la documentación aplicable a su método."
+        }
+      ]
+    }
+  },
 ];
 
 /** Subconjunto público: excluye fichas `status === "borrador"` (importadas
