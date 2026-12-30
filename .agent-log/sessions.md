@@ -6663,6 +6663,6 @@ animation-iteration-count: 1 !important; ... } }`) cubre cualquier animación CS
 
 ## 2026-12-30 — Claude Code — EWAI, retiro del AA2928 y mezclador a Minería (`feature/ethos-equipos-sobre-produccion`)
 
-- Encargo de Christofer: mezclador DVM solo en Minería; EWAI en marcas; alta de AA-7095 y AA-7090 (2 de 6, fuente ewai-group.com); retiro del PEAK AA2928.
+- Encargo de Christofer: mezclador DVM solo en Minería; EWAI en marcas; alta de AA-7095, AA-7090, AA-7050D y AA-7050 (4 de 6, fuente ewai-group.com); retiro del PEAK AA2928.
 - Sin PDF ni normas publicadas por el fabricante. PEAK Instruments sigue en marcas, sin productos (pendiente de decisión).
 - Verificado en `npm run dev`: `tsc` y capturas con Playwright. Sin build de producción. Sin push.
