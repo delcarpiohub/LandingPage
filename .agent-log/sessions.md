@@ -6660,3 +6660,9 @@ animation-iteration-count: 1 !important; ... } }`) cubre cualquier animación CS
 - Encargo de Christofer: solo el popup, hasta el 4-01-2027 (`DESIGN.md` §28). Se había apagado con el corte del 25-12; los demás adornos siguen apagados.
 - Verificado en build de producción: `tsc`, `eslint`, build y Playwright con fecha simulada (28-12 y 3-01 visible, 4-01 no).
 - Sin push.
+
+## 2026-12-30 — Claude Code — EWAI, retiro del AA2928 y mezclador a Minería (`feature/ethos-equipos-sobre-produccion`)
+
+- Encargo de Christofer: mezclador DVM solo en Minería; EWAI en marcas; alta de AA-7095 y AA-7090 (2 de 6, fuente ewai-group.com); retiro del PEAK AA2928.
+- Sin PDF ni normas publicadas por el fabricante. PEAK Instruments sigue en marcas, sin productos (pendiente de decisión).
+- Verificado en `npm run dev`: `tsc` y capturas con Playwright. Sin build de producción. Sin push.
