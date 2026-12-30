@@ -1245,7 +1245,7 @@ export function ProductDetailTabs({
     slug.startsWith("decent-") ||
     slug.startsWith("sievers-") ||
     slug.startsWith("ncs-") ||
-    slug.startsWith("peak-");
+    slug.startsWith("ewai-");
   const specialDescriptiveImages = SPECIAL_DESCRIPTIVE_IMAGES[slug] ?? [];
   const documentedDescriptionImages = [
     ...(descriptionImage ? [descriptionImage] : []),
@@ -1425,7 +1425,8 @@ export function ProductDetailTabs({
       "thermo-icap-mtx",
       "ncs-fusion-master-onh",
       "ncs-combustion-master-cs",
-      "peak-aa2928",
+      "ewai-aa-7095",
+      "ewai-aa-7090",
       "sievers-m5310-c-laboratorio",
       "sievers-m5310-c-en-linea",
       "sievers-m5310-c-portatil",
